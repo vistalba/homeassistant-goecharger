@@ -154,7 +154,7 @@ Ein Branch = ein PR. Gleiche Namen in beiden Repos vermeiden (Library-Branches i
 | 0.3 | Reviews zu #114 (unterstützen), #94/#100 (superseded), #91 (Flash-Problem, Alternativvorschlag) |
 | 0.4 | Bei Klären-Issues (#52, #78, #69, #84, #95) um Debug-Logs / `/status`-Dump bitten |
 
-### Phase 1 – Fundament (beide Repos, kein Verhalten geändert) — ✅ Branches bereit
+### Phase 1 – Fundament (beide Repos, kein Verhalten geändert) — ✅ Integration gemergt
 
 | Repo | Branch | Inhalt | Status |
 |---|---|---|---|
@@ -165,7 +165,7 @@ Ein Branch = ein PR. Gleiche Namen in beiden Repos vermeiden (Library-Branches i
 | Lib | ~~`chore/packaging-pyproject`~~ | verworfen: Maintainer müsste Release-Werkzeug ändern | nicht einreichen |
 | Lib | ~~`ci/publish-to-pypi`~~ | verworfen: Maintainer müsste PyPI-Einstellung ändern; dependency-transparency bleibt ⚠️ | nicht einreichen |
 
-### Phase 2 – Integration: Sofort-Bugfixes (unabhängig von Library) — ✅ Branches bereit
+### Phase 2 – Integration: Sofort-Bugfixes (unabhängig von Library) — ✅ gemergt (#126–#132)
 
 | Branch | Behebt | Verifikation |
 |---|---|---|
@@ -254,8 +254,7 @@ Library parallel: nur `ci/modernize-workflow`. Vollständige Übersicht: `docs/p
 4. Config-Entry-`unique_id`: Seriennummer statt Name.
 5. Max. Strom: `amx` (temporär) als Standard + optional `amp` (persistent)?
 6. Services langfristig zugunsten `number`/`select` deprecaten?
-7. Library: Release-Prozess via GitHub Actions/Trusted Publishing; Co-Maintainer für PyPI?
-8. Tests/Linter in beiden Repos akzeptiert?
+(Release-Prozess und Tests entfallen: kein Mehraufwand für Maintainer bzw. bereits gemergt.) Entwurf: `docs/pr-drafts/issues.md`.
 
 ## 8. Ausserhalb des Scopes / später
 

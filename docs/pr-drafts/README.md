@@ -38,7 +38,7 @@ Unabhängig von der Integration, kann jederzeit eröffnet werden.
 | L2 | `fix/nrg-float-values` | `fix: keep decimals of voltage, current, power and power factor values` | Spannung 234.67 V statt 234 V (neuere Firmware) |
 | L3 | `fix/missing-temperature-values` | `fix: report temperatures as unknown when the charger does not send them` | «unbekannt» statt falscher 0 °C (FW 060.x) |
 
-Texte: [`library.md`](library.md). Zuerst L1+L2, L3 nach deren Merge (max. 2 offen).
+Texte: [`library.md`](library.md). Issue-Kommentare + Roadmap: [`issues.md`](issues.md). Zuerst L1+L2, L3 nach deren Merge (max. 2 offen).
 
 Hinweis im PR: enthält dieselbe `requests`-Zeile wie Dependabot-PR #15 – beide sind konfliktfrei, #15 kann danach geschlossen werden.
 
