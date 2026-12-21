@@ -1,45 +1,44 @@
-# Triage: offene PRs und Issues upstream (Stand 21.12.2026, Release 0.29.0)
+# Triage: offene PRs und Issues upstream (Stand 21.12.2026, Release 0.30.0)
 
-Du kannst als Nicht-Maintainer nur kommentieren. Bei «Schliessen» bittet der Kommentar den Maintainer bzw. die Autorin oder den Autor, zu schliessen. Alle Kommentare sind auf Englisch und können direkt kopiert werden.
+Alles aus #122–#150 ist in [0.30.0](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.30.0) enthalten. Du schliesst selbst: Kommentar posten, dann schliessen. PRs als «Close pull request», Issues als **«Close as completed»** bzw. **«Close as not planned»** (Spalte «Grund»). Alle Kommentare sind auf Englisch und direkt kopierbar.
 
-## Übersicht PRs (5)
+## PRs (5): alle schliessen
 
-| PR | Inhalt | Stand bei uns | Vorgehen |
+| PR | Inhalt | Erledigt durch | Grund |
 |---|---|---|---|
-| #114 (fhuebner) | Units, Device-Classes, ENUM für `car_status` | vollständig in PR 25 übernommen (Co-Author), erweitert um ENUM-Optionen | **Kommentar jetzt**, schliessen nach Merge von PR 25 |
-| #100 (mpw96) | Deprecated Konstanten + `checkout@v3` | erledigt durch #103 und #123 | **Schliessen** |
-| #94 (Zoltan-Fehervari) | `''` → `None` für leere Werte | erledigt durch #114 bzw. PR 25 (Einheit `None`, Device-Classes) | **Schliessen** (nach Merge von PR 25) |
-| #91 (chises) | `amx` → `amp` (max. Strom) | `amx` funktioniert auf HW v3; `amp` schreibt bei jeder Änderung ins Flash | **Schliessen**, Thema bleibt in #84 |
-| #86 (yannik1015) | Options-Flow | Options-Crash gefixt (#126), Einstellungen über «Neu konfigurieren» (#144) | **Schliessen** |
+| #114 (fhuebner) | Units, Device-Classes, ENUM | #146 (Co-Author) | übernommen |
+| #100 (mpw96) | Deprecated Konstanten + CI | #103, #123 | übernommen |
+| #94 (Zoltan-Fehervari) | `''` → `None` | #146 | übernommen |
+| #91 (chises) | `amx` → `amp` | – (Flash-Verschleiss), weiter in #84 | abgelehnt |
+| #86 (yannik1015) | Options-Flow | #126, #144 (Reconfigure) | übernommen |
 
-## Übersicht Issues (22)
+## Issues (21 offen): 17 schliessen, 4 offen lassen
 
-| Issue | Thema | Stand | Vorgehen |
+| Issue | Thema | Erledigt durch | Aktion |
 |---|---|---|---|
-| #113 | `No module named 'goecharger'` | Rückfrage ohne Antwort; Installationsproblem von HA | **Schliessen** |
-| #106 | `Expecting value` (HW v4) | seit 0.28.0: Verbindungsprüfung beim Einrichten, «unavailable» statt Fehler-Spam | **Schliessen** |
-| #101 | Noch gepflegt? | ja: Releases 0.27.4–0.29.0 | **Schliessen** |
-| #95 | Max. Strom setzen, HW v2 FW 033 | gleiches Thema wie #84 | **Schliessen als Duplikat von #84** |
-| #84 | Max. Strom setzen, HW v2 FW 042 | funktioniert auf v3; Daten von HW v2 fehlen | **Offen lassen**, um Diagnose bitten |
-| #83 | `car_status` in Automationen | Beispiel; ENUM-Zustände ab PR 25 im Editor wählbar | **Beantworten + schliessen** |
-| #80 | Charger neu starten | API v1 hat keinen Neustart-Befehl | **Schliessen** (→ API v2, #40) |
-| #78 | Ladelimit wird nicht übernommen | Ladelimit wirkt nur mit Stoppmodus «kWh» → Select in PR 26 | **Kommentar jetzt**, nach Release von PR 26 schliessen |
-| #77 | Nur eine Entität (CM2, YAML) | alte Anleitung; Einrichtung über UI seit 0.2x, README neu (PR 29) | **Schliessen** |
-| #70 | Gemini funktioniert teilweise | Info; Gemini im README unter «Unterstützt» | **Schliessen**, um Aufnahme bitten |
-| #69 | Temperaturen vertauscht? | Reihenfolge `tma` ist von go-e nicht dokumentiert; FW 60.x sendet kein `tma` | **Schliessen** |
-| #60 | `float() … NoneType` (TMA) | Library-PR cathiele/goecharger#21 behebt fehlende Temperaturwerte | **Offen lassen** bis Library-Release |
-| #59 | Stoppmodus setzen | PR 26 | wird durch PR 26 automatisch geschlossen («Closes #59») |
-| #57 | `input_number` als Ganzzahl | seit 0.29.0 `number`-Entität mit Schritt 1 A | **Schliessen** |
-| #52 | Switch springt zurück | unklar, Daten fehlen (2021) | **Schliessen**, Diagnose anbieten |
-| #50 | `car_status` in Automationen | wie #83 | **Beantworten + schliessen** |
-| #49 | 1-/3-phasig umschalten | nur API v2 (`psm`) dokumentiert | **Offen lassen** (Feature, API v2) |
-| #42 | Charger nicht immer verbunden | seit 0.28.0 «unavailable» und automatische Wiederverbindung | **Schliessen** |
-| #41 | `Expecting value` (2021) | wie #106 | **Schliessen** |
-| #40 | API v2 | grösseres Projekt (neue Library oder Ausbau) | **Offen lassen** (Roadmap) |
-| #39 | `Unable to fetch state` (2021) | seit 0.28.0 Verbindungsprüfung + «unavailable» | **Schliessen** |
-| #32 | Max. Strom nach PV-Überschuss | `number`-Entität seit 0.29.0 + Beispiel | **Beantworten + schliessen** |
+| #113 | `No module named 'goecharger'` | – (HA-Installationsproblem, keine Antwort) | schliessen, not planned |
+| #106 | `Expecting value` (HW v4) | #133, #135 (0.28.0) | schliessen, completed |
+| #101 | Noch gepflegt? | Releases 0.27.4–0.30.0 | schliessen, completed |
+| #95 | Max. Strom, HW v2 FW 033 | Duplikat von #84 | schliessen, not planned (duplicate) |
+| #84 | Max. Strom, HW v2 FW 042 | Daten von HW v2 fehlen | **offen lassen**, Diagnose anfragen |
+| #83 | `car_status` in Automationen | #146, #150 | schliessen, completed |
+| #80 | Charger neu starten | nicht in API v1 | schliessen, not planned |
+| #78 | Ladelimit wirkt nicht | #147 (Stoppmodus) | schliessen, completed (Wiedereröffnen erbeten, falls weiterhin) |
+| #77 | Nur eine Entität | UI-Einrichtung, #150 | schliessen, completed |
+| #70 | Gemini teilweise | #150 (README: unterstützt) | schliessen, completed |
+| #69 | Temperaturen vertauscht? | `tma` undokumentiert, #148 (neutrale Namen) | schliessen, not planned |
+| #60 | `float() … NoneType` (TMA) | Library cathiele/goecharger#21, noch nicht released | **offen lassen** |
+| #57 | `input_number` als Ganzzahl | #144 | schliessen, completed |
+| #52 | Switch springt zurück | – (keine Daten seit 2021) | schliessen, not planned |
+| #50 | `car_status` in Automationen | #146, #150 | schliessen, completed |
+| #49 | 1-/3-phasig | nur API v2 | **offen lassen** |
+| #42 | Charger nicht immer erreichbar | #133 (0.28.0) | schliessen, completed |
+| #41 | `Expecting value` (2021) | #133, #135 | schliessen, completed |
+| #40 | API v2 | grösseres Projekt | **offen lassen** |
+| #39 | `Unable to fetch state` | #133, #135 | schliessen, completed |
+| #32 | Max. Strom nach PV-Überschuss | #144, #150 | schliessen, completed |
 
-Ergebnis: 17 schliessen (davon #59 automatisch, #78 nach Feedback), 5 offen: #84, #60, #49, #40 und vorerst #78.
+(#59 wurde durch #147 automatisch geschlossen.)
 
 ---
 
@@ -48,9 +47,7 @@ Ergebnis: 17 schliessen (davon #59 automatisch, #78 nach Feedback), 5 offen: #84
 ### #114
 
 ```markdown
-Thanks @fhuebner, this was a good basis! Your changes are now part of #146 (with you as co-author), extended by device classes for the remaining sensors and the `options` for the ENUM sensors (Home Assistant needs them for `ENUM`). I checked that the states of all sensors stay the same.
-
-Once #146 is merged, I think this PR can be closed.
+Thanks @fhuebner, this was the basis for #146 (with you as co-author), released in [0.30.0](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.30.0). It also adds device classes for the remaining sensors and the `options` for the ENUM sensors, which Home Assistant needs for `ENUM`. Closing this one.
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
@@ -59,7 +56,7 @@ _Generated by [Claude Code](https://claude.ai/code)_
 ### #100
 
 ```markdown
-Thanks @mpw96! Both parts are done in the meantime: the deprecated constants were replaced in #103, and the GitHub Actions were updated in #123 (`actions/checkout` and the CodeQL workflow). I think this PR can be closed.
+Thanks @mpw96! Both parts are done in the meantime: the deprecated constants were replaced in #103, and the GitHub Actions were updated in #123. Closing this one.
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
@@ -68,7 +65,7 @@ _Generated by [Claude Code](https://claude.ai/code)_
 ### #94
 
 ```markdown
-Thanks @Zoltan-Fehervari! Sensors without a unit use `None` instead of `''` with #146, and the numeric sensors get device classes and state classes, so the history shows graphs. I think this PR can be closed once #146 is merged.
+Thanks @Zoltan-Fehervari! Since #146 ([0.30.0](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.30.0)) sensors without a unit use `None` instead of `''`, and the numeric sensors have device and state classes, so the history shows graphs. Closing this one.
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
@@ -77,9 +74,9 @@ _Generated by [Claude Code](https://claude.ai/code)_
 ### #91
 
 ```markdown
-Thanks @chises! I would not switch to `amp`: the charger writes `amp` to its flash memory on every change, which wears it out when the current is adjusted often (e.g. solar surplus charging). `amx` is the temporary value meant for this.
+Thanks @chises! We keep `amx`: the charger writes `amp` to its flash memory on every change, which wears it out when the current is adjusted often (e.g. solar surplus charging). `amx` is the temporary value meant for this.
 
-Recordings of hardware v3 / firmware 60.6 show that `amx` works there and the charger also updates `amp` (see #84). The problem seems limited to hardware v2 with firmware 042. I asked for data from such a charger in #84 to find a fix for those chargers without writing to flash on every change. I think this PR can be closed; let's continue in #84.
+On hardware v3 / firmware 60.6 `amx` works and the charger also updates `amp`, so the problem seems limited to hardware v2 with firmware 042. Let's find a fix for those chargers in #84 (data from such a charger is needed). Closing this one.
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
@@ -88,11 +85,7 @@ _Generated by [Claude Code](https://claude.ai/code)_
 ### #86
 
 ```markdown
-Thanks @yannik1015! In the meantime:
-- the crash of the options dialog was fixed in #126
-- the settings (address, poll interval, correction factor, highest current) can be changed with **Reconfigure** since 0.29.0 (#144)
-
-I think this PR can be closed.
+Thanks @yannik1015! The crash of the options dialog was fixed in #126, and since [0.29.0](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.29.0) the settings (address, poll interval, correction factor, highest current) can be changed with **Reconfigure** (#144). Closing this one.
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
@@ -102,56 +95,56 @@ _Generated by [Claude Code](https://claude.ai/code)_
 
 ## Kommentare zu Issues
 
-### #113 – `No module named 'goecharger'`
+### #113 – `No module named 'goecharger'` · not planned
 
 ```markdown
-No reply since July, so I assume it works again. The error means Home Assistant could not install the `goecharger` library, usually a temporary network or pip problem during startup; a restart normally fixes it. I think this can be closed – please reopen with the log lines before the error if it happens again with the current release.
+No reply since July, so I assume it works again. The error means Home Assistant could not install the `goecharger` library, usually a temporary network or pip problem during startup; a restart normally fixes it. Closing – please reopen with the log lines before the error if it happens again with [0.30.0](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.30.0).
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
 ```
 
-### #106 – `Expecting value: line 1 column 1 (char 0)`
+### #106 – `Expecting value: line 1 column 1 (char 0)` · completed
 
 ```markdown
 This error means the charger did not answer with JSON on `http://<charger>/status`. On hardware v4 this is almost always because the **local HTTP API v1** is not enabled in the go-e app.
 
 Since [0.28.0](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.28.0):
-- the charger is checked when it is added in the UI ("Unable to connect … check that the local HTTP API (API v1) is enabled")
+- the charger is checked when it is added ("Unable to connect … check that the local HTTP API (API v1) is enabled")
 - if it does not answer, the entities become unavailable and the error is logged once instead of every 20 seconds
 
-I think this can be closed. If it still happens with API v1 enabled, please reopen with the diagnostics file (Settings → Devices & services → go-eCharger → ⋮ → Download diagnostics).
+Closing. If it still happens with API v1 enabled, please reopen with the diagnostics file (Settings → Devices & services → go-eCharger → ⋮ → Download diagnostics).
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
 ```
 
-### #101 – Is this project still maintained?
+### #101 – Is this project still maintained? · completed
 
 ```markdown
-Yes: releases [0.27.4](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.27.4) to [0.29.0](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.29.0) fixed the known crashes and added tests, diagnostics, a device page, entities for the settings and more. More is in the works. I think this can be closed.
+Yes: releases [0.27.4](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.27.4) to [0.30.0](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.30.0) fixed the known crashes and added tests, diagnostics, a device page, entities for all settings, translations, the import of the YAML configuration and a new README. Closing.
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
 ```
 
-### #95 – set max current does not work with firmware 033
+### #95 – set max current does not work with firmware 033 · not planned (duplicate)
 
 ```markdown
-This looks like the same problem as #84 (hardware v2, max current set by the integration has no effect). To keep it in one place, I suggest closing this one and continuing in #84.
+This is the same problem as #84 (hardware v2, max current set by the integration has no effect). Closing as duplicate, let's continue in #84.
 
-Since 0.29.0 there is also `number.goecharger_<name>_max_current`, so the `input_select` and the automations are no longer needed. If you still have the hardware v2 charger, the diagnostics before and after changing the max current would help a lot (see #84).
+Since 0.29.0 there is `number.goecharger_<name>_max_current`, so the `input_select` and the automations are no longer needed. If you still have the hardware v2 charger, the diagnostics before and after changing the max current would help a lot (see #84).
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
 ```
 
-### #84 – Changing the Max Current Value is not possible anymore
+### #84 – Changing the Max Current Value is not possible anymore · offen lassen
 
 ```markdown
 Update: since [0.29.0](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.29.0) the max current can be set with `number.goecharger_<name>_max_current`, and the diagnostics show what was sent to the charger.
 
-To find a fix for hardware v2 / firmware 042, could someone with such a charger:
+To find a fix for hardware v2 / firmware 042 (and 033, see #95), could someone with such a charger:
 1. Settings → Devices & services → go-eCharger → ⋮ → **Download diagnostics**
 2. change the max current with the number entity
 3. download the diagnostics again
@@ -162,18 +155,18 @@ and attach both files? They are anonymized. `last_writes` shows what was sent, `
 _Generated by [Claude Code](https://claude.ai/code)_
 ```
 
-### #83 – car status for automation · #50 – Read car_status in automation
+### #83 – car status for automation · #50 – Read car_status in automation · completed
 
 (gleicher Text für beide)
 
-```markdown
+````markdown
 `sensor.goecharger_<name>_car_status` has one of these states:
 - `Charger ready, no vehicle`
 - `Waiting for vehicle` (car connected, not charging)
 - `charging`
 - `charging finished, vehicle still connected`
 
-Example: start charging when a car is connected:
+Since [0.30.0](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.30.0) the sensor has the `enum` device class, so the automation editor offers these states in a list. Example – start charging when a car is connected:
 
 ```yaml
 triggers:
@@ -186,91 +179,91 @@ actions:
       entity_id: switch.goecharger_wallbox_allow_charging
 ```
 
-With #146 the sensor gets the `enum` device class, so the automation editor offers these states in a list. I think this can be closed.
+More examples are in the [README](https://github.com/cathiele/homeassistant-goecharger#examples). Closing.
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
-```
+````
 
-### #80 – Restart of goecharger not possible
+### #80 – Restart of goecharger not possible · not planned
 
 ```markdown
-The local HTTP API v1, which this integration uses, has no command to restart the charger (only the API v2 has one). So this is not possible at the moment; it belongs to the switch to API v2 (#40). I think this can be closed.
+The local HTTP API v1, which this integration uses, has no command to restart the charger (only the API v2 has one). So this is not possible at the moment; it would come with the API v2 (#40). Closing.
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
 ```
 
-### #78 – KWh limit is not set on wallbox
+### #78 – KWh limit is not set on wallbox · completed
 
 ```markdown
-The charge limit (`dwo`) only stops charging when the stop mode of the charger is "kWh based" (`stp=2`); with the stop mode "manual" it has no effect. That is probably what you see.
+The charge limit (`dwo`) only stops charging when the stop mode of the charger is "kWh based" (`stp=2`); with the stop mode "manual" it has no effect.
 
-#147 adds `select.goecharger_<name>_stop_mode` to change the stop mode. Once it is released, could you set the stop mode to "Stop when the charge limit is reached", set the charge limit and check again? If the app still shows nothing, the diagnostics file before and after setting the limit would help.
+Since [0.30.0](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.30.0) the stop mode can be changed with `select.goecharger_<name>_stop_mode` (#147). Set it to "Stop when the charge limit is reached" and set the limit with `number.goecharger_<name>_charge_limit`. Closing – please reopen with the diagnostics file (before and after setting the limit) if it still does not work.
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
 ```
 
-### #77 – Keine Entitäten
+### #77 – Keine Entitäten · completed
 
 ```markdown
-The instructions with `configuration.yaml` and `automations.yaml` are outdated. Since then, chargers are added in the UI: Settings → Devices & services → Add integration → **go-eCharger**. All entities (sensors, switch, max current, charge limit, …) are created automatically and shown on the device page; no automations are needed. The README is being rewritten accordingly (#150).
+The instructions with `configuration.yaml` and `automations.yaml` were outdated. Chargers are added in the UI: Settings → Devices & services → Add integration → **go-eCharger**. All entities (sensors, switch, max current, charge limit, …) are created automatically and shown on the device page; no automations are needed. The [README](https://github.com/cathiele/homeassistant-goecharger#configuration) describes this now (#150), and chargers from `configuration.yaml` are imported automatically since [0.30.0](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.30.0).
 
-I think this can be closed. If entities are still missing with the current release, please reopen with the diagnostics file.
+Closing. If entities are still missing with 0.30.0, please reopen with the diagnostics file.
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
 ```
 
-### #70 – Gemini partly works with api v1 enabled
+### #70 – Gemini partly works with api v1 enabled · completed
 
 ```markdown
-Thanks for the report! Gemini with API v1 enabled is listed as supported in the README now (#150). Which values were missing? If you can, please attach the diagnostics file (Settings → Devices & services → go-eCharger → ⋮ → Download diagnostics, anonymized): its `fixture` block can be added to the tests, so the Gemini is tested with every change.
+Thanks for the report! Gemini with API v1 enabled is listed as supported in the [README](https://github.com/cathiele/homeassistant-goecharger#supported-chargers) now (#150). Closing.
 
-I think this can be closed; missing values can be reported as a new issue with the diagnostics.
+If values are missing, please open a new issue with the diagnostics file (Settings → Devices & services → go-eCharger → ⋮ → Download diagnostics, anonymized). Its `fixture` block can also be added to the tests, so the Gemini is tested with every change.
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
 ```
 
-### #69 – Temperature values seem to be swapped
+### #69 – Temperature values seem to be swapped · not planned
 
 ```markdown
-The integration shows the values of the `tma` array in the order the charger sends them; go-e does not document which sensor is which, so they are named "Temperature 0–3" without a phase (#148). Newer firmware (60.x) does not send `tma` anymore. Without documentation we cannot map them to phases reliably, so I think this can be closed.
+The integration shows the values of the `tma` array in the order the charger sends them. go-e does not document which sensor is which, so since [0.30.0](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.30.0) they are named "Temperature 0–3" without a phase (#148). Newer firmware (60.x) does not send `tma` anymore. Without documentation we cannot map them to phases reliably, so closing.
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
 ```
 
-### #60 – Error in HA Log with TMA
+### #60 – Error in HA Log with TMA · offen lassen
 
 ```markdown
-Since 0.28.0 such an error no longer breaks the integration (the entities become unavailable and the error is logged once). The cause, missing temperature values, is fixed in the library: cathiele/goecharger#21. Once it is released, the integration will update the library version and the temperatures will show "unknown" instead of an error. Keeping this open until then.
+Since [0.28.0](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.28.0) such an error no longer breaks the integration (the entities become unavailable and the error is logged once). The cause, missing temperature values, is fixed in the library: cathiele/goecharger#21. Once it is released, the integration will update the library and the temperatures will show "unknown" instead of an error. Keeping this open until then.
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
 ```
 
-### #57 – How input number show up as integer?
+### #57 – How input number show up as integer? · completed
 
 ```markdown
-Since [0.29.0](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.29.0) there is `number.goecharger_<name>_max_current` (steps of 1 A) and `number.goecharger_<name>_charge_limit`, so the `input_number` helpers are no longer needed. I think this can be closed.
+Since [0.29.0](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.29.0) there is `number.goecharger_<name>_max_current` (steps of 1 A) and `number.goecharger_<name>_charge_limit`, so the `input_number` helpers are no longer needed. Closing.
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
 ```
 
-### #52 – Start charging not possible
+### #52 – Start charging not possible · not planned
 
 ```markdown
-This is an old report and we could not reproduce it. One possible cause is the access control of the charger (RFID/app). I think this can be closed. If it still happens with the current release, please reopen with the diagnostics file downloaded right after the switch jumped back (Settings → Devices & services → go-eCharger → ⋮ → Download diagnostics).
+This is an old report and we could not reproduce it; one possible cause is the access control of the charger (RFID/app). Closing. If it still happens with [0.30.0](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.30.0), please reopen with the diagnostics file downloaded right after the switch jumped back (Settings → Devices & services → go-eCharger → ⋮ → Download diagnostics).
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
 ```
 
-### #49 – Allowing switching between 1-line or 3-line charging
+### #49 – Allowing switching between 1-line or 3-line charging · offen lassen
 
 ```markdown
 The API v1 used by this integration has no documented command to switch phases; the API v2 has one (`psm`), see #40. Keeping this open as a feature request for the API v2.
@@ -279,16 +272,16 @@ The API v1 used by this integration has no documented command to switch phases; 
 _Generated by [Claude Code](https://claude.ai/code)_
 ```
 
-### #42 – Configure charger which is not always connected
+### #42 – Configure charger which is not always connected · completed
 
 ```markdown
-No special configuration is needed anymore. Since [0.28.0](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.28.0) a charger that cannot be reached shows its entities as unavailable, logs this once, and continues automatically when it is back. Chargers are added in the UI (Settings → Devices & services → Add integration → go-eCharger). I think this can be closed.
+No special configuration is needed anymore. Since [0.28.0](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.28.0) a charger that cannot be reached shows its entities as unavailable, logs this once, and continues automatically when it is back. Chargers are added in the UI (Settings → Devices & services → Add integration → go-eCharger). Closing.
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
 ```
 
-### #41 – `Expecting value` · #39 – Unable to fetch state for Charger
+### #41 – `Expecting value` · #39 – Unable to fetch state for Charger · completed
 
 (gleicher Text für beide)
 
@@ -297,24 +290,24 @@ Since [0.28.0](https://github.com/cathiele/homeassistant-goecharger/releases/tag
 - the charger is checked when it is added in the UI
 - if it does not answer (or not with JSON, e.g. when the local HTTP API v1 is disabled), the entities become unavailable, the error is logged once, and the integration continues when the charger answers again
 
-I think this can be closed. If it still happens with the current release, please reopen with the diagnostics file.
+Closing. If it still happens with [0.30.0](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.30.0), please reopen with the diagnostics file.
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
 ```
 
-### #40 – Switch to API v2
+### #40 – Switch to API v2 · offen lassen
 
 ```markdown
-Status: the API v2 would bring a model detection (11/22 kW), switching phases (#49), restart (#80) and more values. It only exists on hardware v3 and newer, so the API v1 must stay for older chargers, and the `goecharger` library supports only v1. This is a bigger step that comes after the current work (tests, entities, documentation). Keeping this open.
+Status: the API v2 would bring a model detection (11/22 kW), switching phases (#49), restart (#80) and more values. It only exists on hardware v3 and newer, so the API v1 must stay for older chargers, and the `goecharger` library supports only v1. This is a bigger step; keeping this open.
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
 ```
 
-### #32 – automatically set max current for charging?
+### #32 – automatically set max current for charging? · completed
 
-```markdown
+````markdown
 Since [0.29.0](https://github.com/cathiele/homeassistant-goecharger/releases/tag/0.29.0) the max current is a number entity, so an automation can set it from the grid export:
 
 ```yaml
@@ -336,8 +329,8 @@ actions:
         {{ [6, [16, (surplus / 690) | int] | min] | max }}
 ```
 
-(`sensor.grid_export_power` in W; 690 W per ampere for 3-phase charging.) The max current is not written to the charger's flash, so it can be changed often. The example is also in the README (#150). I think this can be closed.
+(`sensor.grid_export_power` in W; 690 W per ampere for 3-phase charging.) The max current is not written to the charger's flash, so it can be changed often. The example is also in the [README](https://github.com/cathiele/homeassistant-goecharger#charge-with-solar-surplus). Closing.
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
-```
+````
