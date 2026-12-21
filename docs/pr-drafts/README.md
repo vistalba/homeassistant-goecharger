@@ -22,16 +22,16 @@ Regeln:
 | 6 ✅ #132 gemergt | 11 | `fix/blocking-call-in-setup` | `fix: avoid blocking HTTP request in the event loop` | Blockierender Aufruf beim Start |
 | 7 ✅ #133 gemergt | 12 | `refactor/per-entry-coordinator` | `refactor: one data update coordinator per charger` | «Nicht verfügbar» statt alter Werte, Log einmal statt alle 20 s, Scan-Intervall wirkt |
 | 7 ✅ #134 gemergt | 13 | `feat/sensor-state-classes` | `feat: add state class to measurement sensors` | Langzeitstatistik für Spannung, Strom, Leistung, Temperatur |
-| 8 📝 #135 Draft | 14 | `feat/config-flow-validation` | `feat: check the charger in the config flow` | Verbindung prüfen, Seriennummer als unique_id |
-| 8 📝 #136 Draft | 15 | `refactor/base-entity-device-info` | `refactor: base entity with firmware and link in device info` | Firmware + Link auf Geräteseite |
-| 8 📝 #137 Draft | 16 | `feat/service-validation` | `feat: report invalid service calls to the caller` | Fehlermeldungen statt stillem Log |
-| 9 📝 #138 Draft | 17 | `feat/diagnostics` | `feat: add diagnostics` | Diagnose-Download: Rohstatus als Fixture, letzte Schreibbefehle |
+| 8 ✅ #135 gemergt | 14 | `feat/config-flow-validation` | `feat: check the charger in the config flow` | Verbindung prüfen, Seriennummer als unique_id |
+| 8 ✅ #136 gemergt | 15 | `refactor/base-entity-device-info` | `refactor: base entity with firmware and link in device info` | Firmware + Link auf Geräteseite |
+| 8 ✅ #137 gemergt | 16 | `feat/service-validation` | `feat: report invalid service calls to the caller` | Fehlermeldungen statt stillem Log |
+| 9 ⏳ #138 offen | 17 | `feat/diagnostics` | `feat: add diagnostics` | Diagnose-Download: Rohstatus als Fixture, letzte Schreibbefehle |
 | 9 📝 #139 Draft | 18 | `feat/entity-categories` | `feat: mark technical sensors as diagnostic` | Technische Sensoren unter «Diagnose» |
-| 10 zuerst | 19 | `chore/raise-minimum-ha-version` | `chore: raise minimum Home Assistant version to 2025.1` | HA 2022.11 → 2025.1, danach Fallbacks entfernen |
+| 10 vor #139 | 19 | `chore/raise-minimum-ha-version` | `chore: raise minimum Home Assistant version to 2025.11 and test it` | HA 2022.11 → 2025.11, CI testet Mindest- und aktuelle Version |
 
 Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11), [`round-5.md`](round-5.md) (PR 12–13), [`round-6.md`](round-6.md) (PR 14–16), [`round-7.md`](round-7.md) (PR 17–18), [`round-8.md`](round-8.md) (PR 19).
 
-**#122–#134 gemergt** (Upstream-`main` `b5e718d`). #135–#139 sind darauf rebased (je 1 Commit, untereinander konfliktfrei, zusammen 85 Tests grün).
+**#122–#137 gemergt** (Upstream-`main` `8054bc7`). #138, #139 und PR 19 sind darauf rebased, untereinander konfliktfrei; zusammen 85 Tests grün auf HA 2025.11 und 2026.2.
 
 Direktlink-Muster zum Eröffnen:
 `https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:<branch>?expand=1`
