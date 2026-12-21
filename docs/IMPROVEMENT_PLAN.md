@@ -88,8 +88,9 @@ Legende Aktion: **schliessen** = Kommentar mit Verweis auf Fix, Maintainer um Sc
 | Aufnahme | Befund | Folge |
 |---|---|---|
 | v3, FW 60.6, idle | Kein `tmp`/`tma` im Status → Library meldet **alle Temperaturen als 0 °C** (falsch statt «unbekannt») | `lib: fix/missing-temperature-values` (→ `None`), Integration zeigt dann «unknown» |
-| v3, FW 60.6, idle | Spannungen kommen als Float (234.67), Library schneidet seit 2019 per `int()` ab (234) – kein Regress, betrifft auch Strom/Leistung/Leistungsfaktor | ✅ `lib: fix/nrg-float-values` (Ganzzahlen alter Firmware bleiben identisch). Skalierung von Strom/Leistung bei Float-Firmware mit `charging`-Aufnahme prüfen |
+| v3, FW 60.6, idle | Spannungen kommen als Float (234.67), Library schneidet seit 2019 per `int()` ab (234) – kein Regress, betrifft auch Strom/Leistung/Leistungsfaktor | ✅ `lib: fix/nrg-float-values` (Ganzzahlen alter Firmware bleiben identisch). Skalierung mit `charging`-Aufnahme bestätigt (234.36 V × 5.8 A × 0.949 ≈ 1.3 kW); FW 60.6 sendet nur Spannung und Leistungsfaktor als Float |
 | v3, FW 60.6, idle + connected | `amx = 0` (nicht gesetzt), `amp = 6`; `connected` = `car 3` («Waiting for vehicle»), sonst identisch | Basis für Analyse #84/#95 – Aufnahme beim Laden mit gesetztem `amx` nötig |
+| v3, FW 60.6, charging | `amx` springt beim Ladestart von 0 auf 6 (= `amp`) | #84: Test mit `set_max_current` (setzt `amx`) während des Ladens steht noch aus |
 | v3, FW 60.6, idle | Feld `fsp` vorhanden (Phasenumschaltung?) | prüfen, ob #49 via API v1 auf v3 möglich ist |
 
 ## 3. Eigene Code-Befunde (zusätzlich zu den Issues)

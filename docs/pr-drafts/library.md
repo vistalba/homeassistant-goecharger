@@ -1,0 +1,91 @@
+# PR-Entwürfe – Library `cathiele/goecharger`
+
+Unabhängig von der Integration. Beide gleichzeitig eröffnen (= 2 offen).
+
+Direktlinks:
+- https://github.com/cathiele/goecharger/compare/main...vistalba:goecharger:ci/modernize-workflow?expand=1
+- https://github.com/cathiele/goecharger/compare/main...vistalba:goecharger:fix/nrg-float-values?expand=1
+
+Hinweis: Damit die Integration vom Fix profitiert, braucht es später ein Library-Release durch den Maintainer und danach einen kleinen PR in der Integration (Versions-Pin). Das ist bei jedem Library-Fix so.
+
+---
+
+## PR L1 – `ci/modernize-workflow`
+
+**Titel**
+
+```
+ci: run the test workflow again and test current Python versions
+```
+
+**Beschreibung**
+
+```markdown
+## Problem
+
+The workflow `Python application` only triggers on `master`, but the default branch is `main`, so the tests never run for pushes or pull requests. It also uses Python 3.8 (end of life) and `actions/checkout@v2` / `actions/setup-python@v1`.
+
+## Change
+
+- Trigger on `main` for pushes and pull requests.
+- Test on Python 3.10, 3.11, 3.12 and 3.13.
+- `actions/checkout` v2 → v7, `actions/setup-python` v1 → v7.
+- `requirements.txt`: `requests` 2.22.0 → 2.31.0. requests 2.22 pulls in urllib3 1.25, which cannot be imported on Python ≥ 3.12, so the tests fail before they start. This is the same line as in dependabot PR #15; both can be merged in any order without conflict, #15 can be closed afterwards.
+
+No library code changes. `setup.py` (unpinned `requests`), `publish.sh` and the release process stay unchanged.
+
+## Testing
+
+`nose2` passes locally on Python 3.10, 3.12 and 3.13 with these requirements.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
+```
+
+---
+
+## PR L2 – `fix/nrg-float-values`
+
+**Titel**
+
+```
+fix: keep decimals of voltage, current, power and power factor values
+```
+
+**Beschreibung**
+
+```markdown
+## Problem
+
+The values of the `nrg` array are converted with `int()`. Older firmwares send integers there, but newer firmwares send floats for voltages and power factors. Example from a hardware v3 charger with firmware 60.6:
+
+| Value | Charger sends | Library returns today |
+|---|---|---|
+| Voltage L1 | `234.3600006` | `234` |
+| Voltage N | `2.789999962` | `2` |
+| Power factor L1 | `94.92147064` | `94` |
+
+So Home Assistant shows truncated voltages and power factors.
+
+## Change
+
+Convert the `nrg` values with `float()` and round to 3 decimals instead of truncating them with `int()`. The scaling stays the same (currents 0.1 A, power 0.1 kW, total power 0.01 kW).
+
+## Compatibility
+
+For integer input (older firmwares) the result is identical to before, including the type: voltages and power factors stay `int`, currents and power stay `float`. I checked this against the old implementation for all integers from 0 to 200 000 and 20 000 random values: no difference.
+
+## Testing
+
+New tests in `tests/test_goecharger_mapper.py`:
+- integer input (older firmware): same values and types as before
+- float input (firmware 60.6, idle)
+- values recorded while charging on hardware v3 / firmware 60.6. They also confirm the existing scaling: 234.36 V × 5.8 A × 0.949 ≈ 1.3 kW, which matches `p_l1` = 1.3 and `p_all` = 1.31.
+
+All existing tests pass unchanged.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
+```

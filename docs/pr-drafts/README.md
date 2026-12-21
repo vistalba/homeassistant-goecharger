@@ -35,7 +35,9 @@ Unabhängig von der Integration, kann jederzeit eröffnet werden.
 | Nr. | Branch | PR-Titel | Zweck |
 |---|---|---|---|
 | L1 | `ci/modernize-workflow` | `ci: run the test workflow again and test current Python versions` | CI lief nie (Branch `master` statt `main`); Python 3.10–3.13 |
-| L2 | `fix/nrg-float-values` | `fix: keep decimals of voltage, current, power and power factor values` | Spannung 234.67 V statt 234 V (neuere Firmware); Text folgt |
+| L2 | `fix/nrg-float-values` | `fix: keep decimals of voltage, current, power and power factor values` | Spannung 234.67 V statt 234 V (neuere Firmware) |
+
+Texte: [`library.md`](library.md). Beide gleichzeitig eröffnen.
 
 Hinweis im PR: enthält dieselbe `requests`-Zeile wie Dependabot-PR #15 – beide sind konfliktfrei, #15 kann danach geschlossen werden.
 
