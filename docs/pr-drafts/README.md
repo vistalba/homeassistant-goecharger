@@ -15,15 +15,15 @@ Regeln:
 | 2 ✅ #125 gemergt | 4 | `test/pytest-setup` | `test: add pytest setup with tests based on recorded charger data` | Testgrundlage |
 | 3 ✅ #126 gemergt | 5 | `fix/options-flow-crash` | `fix: remove broken options flow hook` | Fehler 500 bei «Konfigurieren» (#116) |
 | 3 ✅ #127 gemergt | 6 | `fix/unload-platforms` | `fix: unload sensor and switch platforms when unloading an entry` | Zombie-Entitäten |
-| 4 ⏳ #128 offen | 7 | `fix/sensor-missing-charger-data` | `fix: KeyError when a charger has no data yet` | Fixes #92 |
-| 4 ⏳ #129 offen | 8 | `fix/coordinator-dict-iteration` | `fix: RuntimeError 'dictionary changed size during iteration'` | Fixes #119, #72 |
-| 5 ⏳ #130 offen | 9 | `fix/service-handler-name-errors` | `fix: NameErrors in error paths of services and sensor setup` | Fehlerpfade der Services |
-| 5 ⏳ #131 offen | 10 | `fix/cable-lock-mode-string-input` | `fix: cable lock mode 1 ignored when passed as string` | Kabelverriegelung |
-| 6 ⏳ #132 offen | 11 | `fix/blocking-call-in-setup` | `fix: avoid blocking HTTP request in the event loop` | Blockierender Aufruf beim Start |
+| 4 ✅ #128 gemergt | 7 | `fix/sensor-missing-charger-data` | `fix: KeyError when a charger has no data yet` | Fixes #92 |
+| 4 ✅ #129 gemergt | 8 | `fix/coordinator-dict-iteration` | `fix: RuntimeError 'dictionary changed size during iteration'` | Fixes #119, #72 |
+| 5 ✅ #130 gemergt | 9 | `fix/service-handler-name-errors` | `fix: NameErrors in error paths of services and sensor setup` | Fehlerpfade der Services |
+| 5 ✅ #131 gemergt | 10 | `fix/cable-lock-mode-string-input` | `fix: cable lock mode 1 ignored when passed as string` | Kabelverriegelung |
+| 6 ✅ #132 gemergt | 11 | `fix/blocking-call-in-setup` | `fix: avoid blocking HTTP request in the event loop` | Blockierender Aufruf beim Start |
 
 Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11).
 
-Alle offenen Branches sind auf Upstream-`main` `1041650` (nach #127) rebased. Jeder Fix-Branch enthält einen Regressionstest. Die Texte für alle restlichen PRs stehen in `round-4.md`.
+**Alle 11 Integration-PRs gemergt** (Upstream-`main` `d08f993`, 22 Tests grün). Phase 1+2 abgeschlossen.
 
 Direktlink-Muster zum Eröffnen:
 `https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:<branch>?expand=1`
@@ -36,8 +36,9 @@ Unabhängig von der Integration, kann jederzeit eröffnet werden.
 |---|---|---|---|
 | L1 | `ci/modernize-workflow` | `ci: run the test workflow again and test current Python versions` | CI lief nie (Branch `master` statt `main`); Python 3.10–3.13 |
 | L2 | `fix/nrg-float-values` | `fix: keep decimals of voltage, current, power and power factor values` | Spannung 234.67 V statt 234 V (neuere Firmware) |
+| L3 | `fix/missing-temperature-values` | `fix: report temperatures as unknown when the charger does not send them` | «unbekannt» statt falscher 0 °C (FW 060.x) |
 
-Texte: [`library.md`](library.md). Beide gleichzeitig eröffnen.
+Texte: [`library.md`](library.md). Zuerst L1+L2, L3 nach deren Merge (max. 2 offen).
 
 Hinweis im PR: enthält dieselbe `requests`-Zeile wie Dependabot-PR #15 – beide sind konfliktfrei, #15 kann danach geschlossen werden.
 

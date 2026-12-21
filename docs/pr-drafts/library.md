@@ -89,3 +89,34 @@ All existing tests pass unchanged.
 
 https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
 ```
+
+---
+
+## L3 – `fix/missing-temperature-values`
+
+**Title:** `fix: report temperatures as unknown when the charger does not send them`
+
+```markdown
+## Problem
+
+Firmware 060.x on hardware v3 sends neither `tmp` nor `tma` in the API v1 `/status` response. The mapper falls back to `0` in that case, so Home Assistant shows a charger temperature of 0 °C (and 0.0 °C for `charger_temp0`–`charger_temp3`), which is wrong.
+
+Older firmwares only send `tmp`; for them `charger_temp0`–`charger_temp3` were also reported as `0.0` although no per-sensor values exist.
+
+## Change
+
+- Status without `tmp` and `tma`: `charger_temp` and `charger_temp0`–`charger_temp3` are `None`.
+- Status with only `tmp` (old firmware): `charger_temp` unchanged, `charger_temp0`–`charger_temp3` are `None`.
+- Status with `tma`: unchanged.
+- Empty status (charger not reachable): unchanged (`0` / `0.0`), so the existing tests and the unreachable path behave as before.
+
+In Home Assistant a `None` value is shown as "unknown" instead of a wrong 0 °C.
+
+## Testing
+
+New tests in `tests/test_goecharger_mapper.py` for all four cases. All existing tests pass unchanged.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
+```
