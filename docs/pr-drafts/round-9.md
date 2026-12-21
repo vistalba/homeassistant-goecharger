@@ -15,8 +15,6 @@ Direktlinks:
 **Titel:** `feat: show the serial number on the device page`
 
 ```markdown
-> Depends on #140 (minimum Home Assistant version) – this PR contains its commits. Only the last commit is new. I will rebase once #140 is merged.
-
 ## Change
 
 The device page shows the charger's serial number (`serial_number` in the device info, available since the minimum version set in #140).
@@ -41,8 +39,6 @@ https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
 **Titel:** `refactor: keep the coordinator in the config entry`
 
 ```markdown
-> Depends on #140 (minimum Home Assistant version) – this PR contains its commits. Only the last two commits are new. I will rebase once #140 is merged.
-
 ## Problem
 
 - Chargers set up in the UI keep their coordinator and library client in `hass.data`, and `async_unload_entry` has to remove them by hand. Home Assistant recommends `config_entry.runtime_data` (quality scale rule `runtime-data`).
@@ -81,8 +77,6 @@ https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
 **Titel:** `feat: translate error messages`
 
 ```markdown
-> Depends on #140 (minimum Home Assistant version) – this PR contains its commits. Only the last commit is new. I will rebase once #140 is merged.
-
 ## Problem
 
 The error messages of the services (unknown charger, invalid value, charger not reachable) and of the status update are fixed English strings. Home Assistant shows translated messages when exceptions use translation keys (quality scale rule `exception-translations`).

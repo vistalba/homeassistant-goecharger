@@ -13,7 +13,7 @@ Direktlink:
 **Titel:** `feat: add number and select entities for the charger settings`
 
 ```markdown
-> Depends on #142 (and #140) – this PR contains their commits. Only the last commit is new. I will rebase once they are merged.
+> Depends on #142 – this PR contains its two commits. Only the last commit is new. I will rebase once #142 is merged.
 
 ## Problem
 

@@ -27,15 +27,15 @@ Regeln:
 | 8 ✅ #137 gemergt | 16 | `feat/service-validation` | `feat: report invalid service calls to the caller` | Fehlermeldungen statt stillem Log |
 | 9 ✅ #138 gemergt | 17 | `feat/diagnostics` | `feat: add diagnostics` | Diagnose-Download: Rohstatus als Fixture, letzte Schreibbefehle |
 | 9 ✅ #139 gemergt | 18 | `feat/entity-categories` | `feat: mark technical sensors as diagnostic` | Technische Sensoren unter «Diagnose» |
-| 10 ⏳ #140 offen | 19 | `chore/raise-minimum-ha-version` | `chore: raise minimum Home Assistant version to 2025.11 and test it` | HA 2022.11 → 2025.11, CI testet HA 2025.11 (Mindestversion) und latest |
-| 11 ⏳ #141 offen (nach #140) | 20 | `feat/device-serial-number` | `feat: show the serial number on the device page` | Seriennummer auf Geräteseite |
+| 10 ✅ #140 gemergt | 19 | `chore/raise-minimum-ha-version` | `chore: raise minimum Home Assistant version to 2025.11 and test it` | HA 2022.11 → 2025.11, CI testet HA 2025.11 (Mindestversion) und latest |
+| 11 ⏳ #141 offen | 20 | `feat/device-serial-number` | `feat: show the serial number on the device page` | Seriennummer auf Geräteseite |
 | 11 📝 #142 Draft | 21 | `refactor/runtime-data` | `refactor: keep the coordinator in the config entry` | runtime_data + Config-Entry im Coordinator |
 | 11 📝 #143 Draft | 22 | `feat/exception-translations` | `feat: translate error messages` | Fehlermeldungen en/de |
 | 12 Draft (nach #142) | 23 | `feat/number-select-entities` | `feat: add number and select entities for the charger settings` | Max. Strom, abs. max. Strom, Ladelimit, Kabelverriegelung als Entitäten |
 
 Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11), [`round-5.md`](round-5.md) (PR 12–13), [`round-6.md`](round-6.md) (PR 14–16), [`round-7.md`](round-7.md) (PR 17–18), [`round-8.md`](round-8.md) (PR 19), [`round-9.md`](round-9.md) (PR 20–22), [`round-10.md`](round-10.md) (PR 23).
 
-**#122–#139 gemergt** (Upstream-`main` `1bb7aaa`). PR 19 basiert darauf (3 Commits, je 85 Tests grün auf HA 2025.11 und 2026.10).
+**#122–#140 gemergt** (Upstream-`main` `d2a79e4`). #141–#143 sind darauf rebased, PR 23 auf #142.
 
 Direktlink-Muster zum Eröffnen:
 `https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:<branch>?expand=1`
