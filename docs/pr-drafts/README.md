@@ -23,7 +23,7 @@ Regeln:
 
 Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11).
 
-Alle offenen Branches sind auf Upstream-`main` `edd7a00` (nach #125); jeder Fix-Branch enthält einen Regressionstest rebased. Für die weiteren Runden entwerfe ich die Texte jeweils, wenn die vorherige Runde durch ist (Nummern bereits gemergter PRs werden dann referenziert).
+Alle offenen Branches sind auf Upstream-`main` `edd7a00` (nach #125) rebased. Jeder Fix-Branch enthält einen Regressionstest. Die Texte für alle restlichen PRs stehen in `round-4.md`.
 
 Direktlink-Muster zum Eröffnen:
 `https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:<branch>?expand=1`
