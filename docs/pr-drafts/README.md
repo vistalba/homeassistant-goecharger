@@ -22,9 +22,9 @@ Regeln:
 | 6 ✅ #132 gemergt | 11 | `fix/blocking-call-in-setup` | `fix: avoid blocking HTTP request in the event loop` | Blockierender Aufruf beim Start |
 | 7 ⏳ #133 offen | 12 | `refactor/per-entry-coordinator` | `refactor: one data update coordinator per charger` | «Nicht verfügbar» statt alter Werte, Log einmal statt alle 20 s, Scan-Intervall wirkt |
 | 7 ⏳ #134 offen | 13 | `feat/sensor-state-classes` | `feat: add state class to measurement sensors` | Langzeitstatistik für Spannung, Strom, Leistung, Temperatur |
-| 8 Draft | 14 | `feat/config-flow-validation` | `feat: check the charger in the config flow` | Verbindung prüfen, Seriennummer als unique_id |
-| 8 Draft | 15 | `refactor/base-entity-device-info` | `refactor: base entity with firmware and link in device info` | Firmware + Link auf Geräteseite |
-| 8 Draft | 16 | `feat/service-validation` | `feat: report invalid service calls to the caller` | Fehlermeldungen statt stillem Log |
+| 8 📝 #135 Draft | 14 | `feat/config-flow-validation` | `feat: check the charger in the config flow` | Verbindung prüfen, Seriennummer als unique_id |
+| 8 📝 #136 Draft | 15 | `refactor/base-entity-device-info` | `refactor: base entity with firmware and link in device info` | Firmware + Link auf Geräteseite |
+| 8 📝 #137 Draft | 16 | `feat/service-validation` | `feat: report invalid service calls to the caller` | Fehlermeldungen statt stillem Log |
 
 Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11), [`round-5.md`](round-5.md) (PR 12–13), [`round-6.md`](round-6.md) (PR 14–16).
 
