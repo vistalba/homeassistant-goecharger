@@ -1,6 +1,6 @@
 # Runde 7 – Diagnose & Entitäts-Kategorien (Integration)
 
-Beide bauen auf #133 auf (enthalten dessen Commit), sind untereinander und zu #134–#137 konfliktfrei (zusammen mit PR 19: 85 Tests grün auf HA 2025.11 und 2026.2). Als **Draft** eröffnen; nach dem Merge von #133 rebase ich.
+Beide bauen auf #133 auf (enthalten dessen Commit), sind untereinander und zu #134–#137 konfliktfrei (zusammen mit PR 19: 85 Tests grün auf HA 2025.11 und 2026.10). Als **Draft** eröffnen; nach dem Merge von #133 rebase ich.
 
 Direktlinks:
 - `https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:feat/diagnostics?expand=1`

@@ -27,11 +27,11 @@ Regeln:
 | 8 ✅ #137 gemergt | 16 | `feat/service-validation` | `feat: report invalid service calls to the caller` | Fehlermeldungen statt stillem Log |
 | 9 ⏳ #138 offen | 17 | `feat/diagnostics` | `feat: add diagnostics` | Diagnose-Download: Rohstatus als Fixture, letzte Schreibbefehle |
 | 9 📝 #139 Draft | 18 | `feat/entity-categories` | `feat: mark technical sensors as diagnostic` | Technische Sensoren unter «Diagnose» |
-| 10 vor #139 | 19 | `chore/raise-minimum-ha-version` | `chore: raise minimum Home Assistant version to 2025.11 and test it` | HA 2022.11 → 2025.11, CI testet Mindest- und aktuelle Version |
+| 10 vor #138/#139 | 19 | `chore/raise-minimum-ha-version` | `chore: raise minimum Home Assistant version to 2025.11 and test it` | HA 2022.11 → 2025.11, CI testet HA 2025.11 (Mindestversion) und latest |
 
 Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11), [`round-5.md`](round-5.md) (PR 12–13), [`round-6.md`](round-6.md) (PR 14–16), [`round-7.md`](round-7.md) (PR 17–18), [`round-8.md`](round-8.md) (PR 19).
 
-**#122–#137 gemergt** (Upstream-`main` `8054bc7`). #138, #139 und PR 19 sind darauf rebased, untereinander konfliktfrei; zusammen 85 Tests grün auf HA 2025.11 und 2026.2.
+**#122–#137 gemergt** (Upstream-`main` `8054bc7`). #138, #139 und PR 19 sind darauf rebased, untereinander konfliktfrei; zusammen 85 Tests grün auf HA 2025.11 und 2026.10.
 
 Direktlink-Muster zum Eröffnen:
 `https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:<branch>?expand=1`
