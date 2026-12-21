@@ -1,7 +1,6 @@
 # Runde 10 – Number- und Select-Entitäten (Integration)
 
-Basiert auf main `54651b7` (#142 gemergt), 2 Commits. Konfliktfrei zu #143; zusammen 125 Tests grün auf HA 2025.11 und 2026.10.
-Falls #143 vorher gemergt ist, stelle ich die neue Fehlermeldung beim Rebase auf dessen Übersetzung um.
+**#144** – basiert auf main `0dc5ac0` (#143 gemergt), 2 Commits, 125 Tests grün auf HA 2025.11 und 2026.10.
 
 Direktlink:
 `https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:feat/number-select-entities?expand=1`
@@ -31,7 +30,7 @@ Max current, absolute max current, charge limit and cable lock mode can only be 
 - The values shown come from the charger's status, like the existing sensors.
 - The select options are translated (English, German).
 - Writes are listed in the diagnostics (`last_writes`), like the services.
-- A connection error is reported to the caller (`HomeAssistantError`).
+- A connection error is reported to the caller (`HomeAssistantError`, translated with the `update_failed` message from #143).
 - Values above the limit are rejected by Home Assistant before anything is sent to the charger.
 
 **2. Highest current of the charger (16 A / 32 A)**
