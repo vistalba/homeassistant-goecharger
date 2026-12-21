@@ -13,7 +13,7 @@ Basis: Upstream-`main` `bfa115d` (#144, Release 0.29.0). **Eine Kette, ein Commi
 
 Tests: 196 grün auf HA 2025.11 und 2026.10, Coverage 97 %. Hassfest grün; im Fork schlägt nur der HACS-Check «Issues/Topics» fehl, der betrifft den Fork, nicht upstream.
 
-**Vorgehen:** Alle 6 PRs gleich eröffnen: PR 24 als «Ready for review», 25–29 als **Draft**. Sobald der Vorgänger gemergt ist, den nächsten auf «Ready» setzen. Ein Rebase ist nicht nötig, solange in dieser Reihenfolge gemergt wird. Bis dahin zeigt ein PR auch die Commits der Vorgänger; das verschwindet nach deren Merge nicht von selbst, stört den Squash-Merge aber nicht.
+**Vorgehen:** Alle 6 PRs gleich eröffnen: PR 24 als «Ready for review», 25–29 als **Draft**. Sobald der Vorgänger gemergt ist, den nächsten auf «Ready» setzen. **Korrektur:** Nach jedem Squash-Merge braucht der nächste PR einen Rebase, sonst meldet GitHub Konflikte, wo benachbarte Zeilen geändert wurden (passiert bei #146 nach #145). Nach jedem Merge kurz Bescheid geben, ich rebase die restliche Kette (1 Befehl).
 
 Die Texte gehen von den PR-Nummern **#145–#150** aus. Falls GitHub andere Nummern vergibt, die Zeile «Depends on» anpassen (oder mir die Nummern geben).
 

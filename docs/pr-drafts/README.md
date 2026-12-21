@@ -32,7 +32,7 @@ Regeln:
 | 11 ✅ #142 gemergt | 21 | `refactor/runtime-data` | `refactor: keep the coordinator in the config entry` | runtime_data + Config-Entry im Coordinator |
 | 11 ✅ #143 gemergt | 22 | `feat/exception-translations` | `feat: translate error messages` | Fehlermeldungen en/de |
 | 12 ✅ #144 gemergt (0.29.0) | 23 | `feat/number-select-entities` | `feat: add number and select entities for the charger settings` | Max. Strom, abs. max. Strom, Ladelimit, Kabelverriegelung als Entitäten; höchster Strom 16/32 A + Reconfigure |
-| 13 ⏳ #145 offen | 24 | `chore/parallel-updates` | `chore: set PARALLEL_UPDATES on all platforms` | Silver: parallel-updates |
+| 13 ✅ #145 gemergt | 24 | `chore/parallel-updates` | `chore: set PARALLEL_UPDATES on all platforms` | Silver: parallel-updates |
 | 13 ⏳ #146 offen | 25 | `feat/sensor-device-classes` | `feat: add device classes to the sensors` | Device-Classes, ENUM, Units (basiert auf #114) |
 | 13 ⏳ #147 offen | 26 | `feat/stop-mode-select` | `feat: add a select for the stop mode` | Stoppmodus setzen (#59, #78) |
 | 13 ⏳ #148 offen | 27 | `feat/has-entity-name` | `feat: translate entity names and add icons` | Namen en/de, Icons, IDs unverändert |
@@ -41,7 +41,7 @@ Regeln:
 
 Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11), [`round-5.md`](round-5.md) (PR 12–13), [`round-6.md`](round-6.md) (PR 14–16), [`round-7.md`](round-7.md) (PR 17–18), [`round-8.md`](round-8.md) (PR 19), [`round-9.md`](round-9.md) (PR 20–22), [`round-10.md`](round-10.md) (PR 23), [`round-11.md`](round-11.md) (PR 24–29, Kette). Triage offener PRs/Issues: [`triage.md`](triage.md).
 
-**#122–#144 gemergt** (Upstream-`main` `bfa115d`, Release 0.29.0). Runde 13 ist eine Kette (ein Commit pro Branch): in Reihenfolge mergen, dann ist kein Rebase nötig.
+**#122–#144 gemergt** (Upstream-`main` `bfa115d`, Release 0.29.0). Runde 13 ist eine Kette (ein Commit pro Branch): in Reihenfolge mergen; nach jedem Squash-Merge rebase ich den Rest. #145 gemergt, #146–#150 auf `a237af6` rebased.
 
 Direktlink-Muster zum Eröffnen:
 `https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:<branch>?expand=1`
