@@ -142,30 +142,48 @@ Ein Branch = ein PR. Gleiche Namen in beiden Repos vermeiden (Library-Branches i
 | 0.3 | Reviews zu #114 (unterstützen), #94/#100 (superseded), #91 (Flash-Problem, Alternativvorschlag) |
 | 0.4 | Bei Klären-Issues (#52, #78, #69, #84, #95) um Debug-Logs / `/status`-Dump bitten |
 
-### Phase 1 – Fundament (beide Repos, kein Verhalten geändert)
+### Phase 1 – Fundament (beide Repos, kein Verhalten geändert) — ✅ Branches bereit
 
-| Repo | Branch | Inhalt |
+| Repo | Branch | Inhalt | Status |
+|---|---|---|---|
+| Int | `ci/update-workflows` | CodeQL auf `main`, codeql-action v4, Autobuild entfernt; `checkout@v7` | gepusht |
+| Int | `chore/modernize-hacs-json` | `domains` entfernen (HACS-Validierung schlägt sonst fehl), `homeassistant: 2022.11.0` (tatsächliche Mindestversion), HACS-Workflow | gepusht |
+| Int | `test/pytest-setup` | `pytest-homeassistant-custom-component`, Tests für Config-Flow + Setup (Ist-Verhalten), Workflow | gepusht, CI grün |
+| Lib | `ci/modernize-workflow` | Trigger `main`, Python 3.10–3.13, `checkout@v7`/`setup-python@v7`, `requests==2.31.0` (identisch zu PR #15 → konfliktfrei) | gepusht, lokal 3.10/3.12/3.13 grün |
+| Lib | `chore/packaging-pyproject` | `pyproject.toml` statt `setup.py`, `python -m build`; Paket inhaltlich identisch zu 0.1.0 | gepusht |
+| Lib | `ci/publish-to-pypi` | Build in GitHub Actions, Upload via Trusted Publishing bei Release (dependency-transparency) | gepusht |
+
+### Phase 2 – Integration: Sofort-Bugfixes (unabhängig von Library) — ✅ Branches bereit
+
+| Branch | Behebt | Verifikation |
 |---|---|---|
-| Int | `ci/update-workflows` | `checkout@v4`, CodeQL v3 + Branch `main`, HACS-Action |
-| Int | `chore/modernize-hacs-json` | `domains` entfernen, `homeassistant`-Mindestversion |
-| Int | `test/pytest-setup` | `pytest-homeassistant-custom-component`, Smoke-Test Config-Flow, Workflow |
-| Lib | `ci/modernize-workflow` | Trigger auf `main`, Python 3.12/3.13-Matrix, `checkout@v4`, pytest statt nose2 |
-| Lib | `chore/packaging-pyproject` | `pyproject.toml`, `requests>=2.31` (ersetzt PR 15), Release via GitHub Actions + PyPI Trusted Publishing (→ dependency-transparency) |
+| `fix/translations-url-placeholder` | hassfest ist auf `main` **rot** (URL in Übersetzung) | Fork-CI |
+| `fix/options-flow-crash` | B1, Teil von #116 | pyflakes |
+| `fix/service-handler-name-errors` | B3, B5 | pyflakes |
+| `fix/cable-lock-mode-string-input` | B4 | Review |
+| `fix/coordinator-dict-iteration` | #119, #72 | Review |
+| `fix/sensor-missing-charger-data` | #92 | Test: vorher `KeyError`, nachher `unavailable` |
+| `fix/blocking-call-in-setup` | B9 | Review |
+| `fix/unload-platforms` | B8 (Basis: tloetzer, Co-Author) | Test: vorher bleiben Entitäten aktiv, nachher sauber entladen + Reload |
 
-### Phase 2 – Integration: Sofort-Bugfixes (unabhängig von Library)
+Alle Branches basieren auf `upstream/main`, mergen untereinander konfliktfrei und bestehen zusammen die Tests.
 
-| Branch | Behebt |
-|---|---|
-| `fix/options-flow-crash` | B1, Teil von #116 |
-| `fix/service-handler-name-errors` | B3, B5 |
-| `fix/cable-lock-mode-string-input` | B4 |
-| `fix/coordinator-dict-iteration` | #119, #72 (`list(...)` beim Iterieren) |
-| `fix/sensor-missing-charger-data` | #92 (`available`/`.get()`) |
-| `fix/switch-entity-name` | B7 |
-| `fix/sensor-native-value` | B11 |
-| `fix/blocking-call-in-setup` | B9 |
-| `fix/unload-platforms` | B8 + `await async_forward_entry_setups(entry, PLATFORMS)` (Basis: tloetzer) |
-| (PR #114) | B6, Device-Classes – via Review statt eigenem Branch |
+**Bewusst zurückgestellt (wären nicht ohne Verhaltensänderung möglich):**
+- `fix/sensor-native-value` (B11): Mit `native_value` prüft HA bei `state_class=''` jeden Sensor auf Zahlenwerte → Text-Sensoren (`car_status` …) würden fehlschlagen. Erst nach PR #114 (`''` → `None`) als kleiner Folge-PR.
+- `fix/switch-entity-name` (B7): Ändert den Anzeigenamen des Switches. Wird mit `feat/has-entity-name` (Phase 4) gelöst.
+- PR #114 (B6, Device-Classes): ändert Einheiten-Attribute/History-Darstellung → per Review begleiten, nicht selbst einreichen.
+
+**Fork-CI:** HACS-Validierung meldet im Fork nur «Issues deaktiviert» und «keine Topics» – im Upstream erfüllt.
+
+**Empfohlene Einreichungs-Reihenfolge** (max. 2 offen):
+1. `fix/translations-url-placeholder` + `ci/update-workflows` (CI wieder grün)
+2. `chore/modernize-hacs-json` + `test/pytest-setup`
+3. `fix/options-flow-crash` + `fix/unload-platforms`
+4. `fix/sensor-missing-charger-data` + `fix/coordinator-dict-iteration`
+5. `fix/service-handler-name-errors` + `fix/cable-lock-mode-string-input`
+6. `fix/blocking-call-in-setup`
+
+Library parallel: `ci/modernize-workflow` → `chore/packaging-pyproject` → `ci/publish-to-pypi`.
 
 ### Phase 3 – Library: Fixes & Release (parallel zu Phase 2)
 
@@ -208,6 +226,8 @@ Ein Branch = ein PR. Gleiche Namen in beiden Repos vermeiden (Library-Branches i
 | `feat/reconfigure-flow` | Host/IP ändern | reconfiguration-flow |
 | `feat/diagnostics` | Rohstatus, Serial/SSID redacted | diagnostics |
 | `feat/restart-button` | nur falls API v1 es unterstützt | #80 |
+| `chore/brand-assets-in-repo` | `custom_components/goecharger/brand/icon.png` (HACS-Hinweis; Fallback auf brands-Repo funktioniert) | brands |
+| `chore/manifest-categories` | Kategorien im Manifest (HACS-Hinweis) | – |
 
 ### Phase 6 – Dokumentation (laufend)
 
