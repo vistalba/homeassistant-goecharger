@@ -27,7 +27,7 @@ Regeln:
 | 8 ✅ #137 gemergt | 16 | `feat/service-validation` | `feat: report invalid service calls to the caller` | Fehlermeldungen statt stillem Log |
 | 9 ✅ #138 gemergt | 17 | `feat/diagnostics` | `feat: add diagnostics` | Diagnose-Download: Rohstatus als Fixture, letzte Schreibbefehle |
 | 9 ✅ #139 gemergt | 18 | `feat/entity-categories` | `feat: mark technical sensors as diagnostic` | Technische Sensoren unter «Diagnose» |
-| 10 | 19 | `chore/raise-minimum-ha-version` | `chore: raise minimum Home Assistant version to 2025.11 and test it` | HA 2022.11 → 2025.11, CI testet HA 2025.11 (Mindestversion) und latest |
+| 10 ⏳ #140 offen | 19 | `chore/raise-minimum-ha-version` | `chore: raise minimum Home Assistant version to 2025.11 and test it` | HA 2022.11 → 2025.11, CI testet HA 2025.11 (Mindestversion) und latest |
 
 Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11), [`round-5.md`](round-5.md) (PR 12–13), [`round-6.md`](round-6.md) (PR 14–16), [`round-7.md`](round-7.md) (PR 17–18), [`round-8.md`](round-8.md) (PR 19).
 
