@@ -32,7 +32,7 @@ Regeln:
 | 11 ✅ #142 gemergt | 21 | `refactor/runtime-data` | `refactor: keep the coordinator in the config entry` | runtime_data + Config-Entry im Coordinator |
 | 11 ✅ #143 gemergt | 22 | `feat/exception-translations` | `feat: translate error messages` | Fehlermeldungen en/de |
 | 12 ✅ #144 gemergt (0.29.0) | 23 | `feat/number-select-entities` | `feat: add number and select entities for the charger settings` | Max. Strom, abs. max. Strom, Ladelimit, Kabelverriegelung als Entitäten; höchster Strom 16/32 A + Reconfigure |
-| 13 | 24 | `chore/parallel-updates` | `chore: set PARALLEL_UPDATES on all platforms` | Silver: parallel-updates |
+| 13 ⏳ #145 offen | 24 | `chore/parallel-updates` | `chore: set PARALLEL_UPDATES on all platforms` | Silver: parallel-updates |
 | 13 ⏳ #146 offen | 25 | `feat/sensor-device-classes` | `feat: add device classes to the sensors` | Device-Classes, ENUM, Units (basiert auf #114) |
 | 13 ⏳ #147 offen | 26 | `feat/stop-mode-select` | `feat: add a select for the stop mode` | Stoppmodus setzen (#59, #78) |
 | 13 ⏳ #148 offen | 27 | `feat/has-entity-name` | `feat: translate entity names and add icons` | Namen en/de, Icons, IDs unverändert |
