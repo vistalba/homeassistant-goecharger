@@ -36,11 +36,14 @@ Redacted: host (also inside error messages), serial number, Wi-Fi name and keys,
 
 The settings are recorded by a thin wrapper around the library client (`RecordingGoeCharger` in `coordinator.py`) that passes every public `set…` method through unchanged. No library change is needed.
 
-`tests/fixtures/README.md` explains how to create a fixture from the diagnostics.
+Documentation:
+- `README.md`: new section "Troubleshooting and reporting issues" (diagnostics, debug log, what to attach to an issue, how to contribute recordings).
+- `.github/ISSUE_TEMPLATE/bug_report.md`: asks for the diagnostics file (before and after for problems with settings) and the debug log.
+- `tests/fixtures/README.md`: how to create a fixture from the diagnostics.
 
 ## Compatibility
 
-No changes to entities, services or configuration.
+No changes to entities, services or configuration. Diagnostics are only available for chargers set up in the UI; YAML chargers have no config entry (the README points to `script/record_status.py` for them).
 
 ## Testing
 
