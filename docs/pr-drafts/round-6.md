@@ -15,8 +15,6 @@ Direktlinks:
 **Titel:** `feat: check the charger in the config flow`
 
 ```markdown
-> Depends on #133 – this PR contains its commit. Only the last commit is new. I will rebase once #133 is merged.
-
 ## Problem
 
 - The config flow creates an entry for any address, even if no charger answers there. Typos are only noticed later through unavailable entities.
@@ -52,8 +50,6 @@ https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
 **Titel:** `refactor: base entity with firmware and link in device info`
 
 ```markdown
-> Depends on #133 – this PR contains its commit. Only the last commit is new. I will rebase once #133 is merged.
-
 ## Problem
 
 The device page shows neither the firmware version nor a link to the charger. Sensors and the switch each have their own copy of the device info and availability code.
@@ -85,8 +81,6 @@ https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
 **Titel:** `feat: report invalid service calls to the caller`
 
 ```markdown
-> Depends on #133 – this PR contains its commit. Only the last commit is new. I will rebase once #133 is merged.
-
 ## Problem
 
 When a service call cannot be executed, the caller does not notice:

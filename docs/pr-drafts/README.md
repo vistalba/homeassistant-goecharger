@@ -20,17 +20,17 @@ Regeln:
 | 5 ✅ #130 gemergt | 9 | `fix/service-handler-name-errors` | `fix: NameErrors in error paths of services and sensor setup` | Fehlerpfade der Services |
 | 5 ✅ #131 gemergt | 10 | `fix/cable-lock-mode-string-input` | `fix: cable lock mode 1 ignored when passed as string` | Kabelverriegelung |
 | 6 ✅ #132 gemergt | 11 | `fix/blocking-call-in-setup` | `fix: avoid blocking HTTP request in the event loop` | Blockierender Aufruf beim Start |
-| 7 ⏳ #133 offen | 12 | `refactor/per-entry-coordinator` | `refactor: one data update coordinator per charger` | «Nicht verfügbar» statt alter Werte, Log einmal statt alle 20 s, Scan-Intervall wirkt |
-| 7 ⏳ #134 offen | 13 | `feat/sensor-state-classes` | `feat: add state class to measurement sensors` | Langzeitstatistik für Spannung, Strom, Leistung, Temperatur |
+| 7 ✅ #133 gemergt | 12 | `refactor/per-entry-coordinator` | `refactor: one data update coordinator per charger` | «Nicht verfügbar» statt alter Werte, Log einmal statt alle 20 s, Scan-Intervall wirkt |
+| 7 ✅ #134 gemergt | 13 | `feat/sensor-state-classes` | `feat: add state class to measurement sensors` | Langzeitstatistik für Spannung, Strom, Leistung, Temperatur |
 | 8 📝 #135 Draft | 14 | `feat/config-flow-validation` | `feat: check the charger in the config flow` | Verbindung prüfen, Seriennummer als unique_id |
 | 8 📝 #136 Draft | 15 | `refactor/base-entity-device-info` | `refactor: base entity with firmware and link in device info` | Firmware + Link auf Geräteseite |
 | 8 📝 #137 Draft | 16 | `feat/service-validation` | `feat: report invalid service calls to the caller` | Fehlermeldungen statt stillem Log |
-| 9 Draft | 17 | `feat/diagnostics` | `feat: add diagnostics` | Diagnose-Download: Rohstatus als Fixture, letzte Schreibbefehle |
-| 9 Draft | 18 | `feat/entity-categories` | `feat: mark technical sensors as diagnostic` | Technische Sensoren unter «Diagnose» |
+| 9 📝 #138 Draft | 17 | `feat/diagnostics` | `feat: add diagnostics` | Diagnose-Download: Rohstatus als Fixture, letzte Schreibbefehle |
+| 9 📝 #139 Draft | 18 | `feat/entity-categories` | `feat: mark technical sensors as diagnostic` | Technische Sensoren unter «Diagnose» |
 
 Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11), [`round-5.md`](round-5.md) (PR 12–13), [`round-6.md`](round-6.md) (PR 14–16), [`round-7.md`](round-7.md) (PR 17–18).
 
-**Alle 11 Integration-PRs gemergt** (Upstream-`main` `d08f993`, 22 Tests grün). Phase 1+2 abgeschlossen.
+**#122–#134 gemergt** (Upstream-`main` `b5e718d`). #135–#139 sind darauf rebased (je 1 Commit, untereinander konfliktfrei, zusammen 85 Tests grün).
 
 Direktlink-Muster zum Eröffnen:
 `https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:<branch>?expand=1`

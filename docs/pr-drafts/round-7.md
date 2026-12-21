@@ -13,8 +13,6 @@ Direktlinks:
 **Titel:** `feat: add diagnostics`
 
 ```markdown
-> Depends on #133 – this PR contains its commit. Only the last commit is new. I will rebase once #133 is merged.
-
 ## Problem
 
 Many issues need the charger's status to be analysed (e.g. #84, #69, #78, #52). Today users have to call `http://<charger>/status` themselves and remove personal data by hand, and nobody can see which settings the integration actually sent to the charger.
@@ -66,8 +64,6 @@ https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
 **Titel:** `feat: mark technical sensors as diagnostic`
 
 ```markdown
-> Depends on #133 – this PR contains its commit. Only the last commit is new. I will rebase once #133 is merged.
-
 ## Problem
 
 Each charger creates 50 entities. Technical details like contactor states or the time zone offset end up on automatically generated dashboards next to the charging status and power.
