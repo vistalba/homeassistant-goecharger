@@ -28,8 +28,11 @@ Regeln:
 | 9 ✅ #138 gemergt | 17 | `feat/diagnostics` | `feat: add diagnostics` | Diagnose-Download: Rohstatus als Fixture, letzte Schreibbefehle |
 | 9 ✅ #139 gemergt | 18 | `feat/entity-categories` | `feat: mark technical sensors as diagnostic` | Technische Sensoren unter «Diagnose» |
 | 10 ⏳ #140 offen | 19 | `chore/raise-minimum-ha-version` | `chore: raise minimum Home Assistant version to 2025.11 and test it` | HA 2022.11 → 2025.11, CI testet HA 2025.11 (Mindestversion) und latest |
+| 11 Draft (nach #140) | 20 | `feat/device-serial-number` | `feat: show the serial number on the device page` | Seriennummer auf Geräteseite |
+| 11 Draft (nach #140) | 21 | `refactor/runtime-data` | `refactor: keep the coordinator in the config entry` | runtime_data + Config-Entry im Coordinator |
+| 11 Draft (nach #140) | 22 | `feat/exception-translations` | `feat: translate error messages` | Fehlermeldungen en/de |
 
-Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11), [`round-5.md`](round-5.md) (PR 12–13), [`round-6.md`](round-6.md) (PR 14–16), [`round-7.md`](round-7.md) (PR 17–18), [`round-8.md`](round-8.md) (PR 19).
+Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11), [`round-5.md`](round-5.md) (PR 12–13), [`round-6.md`](round-6.md) (PR 14–16), [`round-7.md`](round-7.md) (PR 17–18), [`round-8.md`](round-8.md) (PR 19), [`round-9.md`](round-9.md) (PR 20–22).
 
 **#122–#139 gemergt** (Upstream-`main` `1bb7aaa`). PR 19 basiert darauf (3 Commits, je 85 Tests grün auf HA 2025.11 und 2026.10).
 
