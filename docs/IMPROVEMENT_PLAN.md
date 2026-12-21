@@ -1,170 +1,240 @@
-# go-eCharger Integration – Qualitäts-Review & Upstream-Plan
+# go-eCharger – Qualitäts-Review & Upstream-Plan (v2)
 
-Stand: 2026-12-21 · Basis: `cathiele/homeassistant-goecharger@8a5defd` (v0.27.0, `goecharger==0.0.16`)
+Stand: 2026-12-21
+Basis:
+- Integration `cathiele/homeassistant-goecharger@8a5defd` (v0.27.0, pinnt `goecharger==0.0.16`)
+- Library `cathiele/goecharger@dfa1a6a` (v0.1.0 auf PyPI, letzter Commit 2022)
+- Forks: `vistalba/homeassistant-goecharger`, `vistalba/goecharger`
+
 Referenzen: [HA Integration Quality Scale](https://contributors.home-assistant.io/core/quality-scale/), Skill `ha-integration-dev` (aurora-smart-home)
 
 ---
 
 ## 1. Ausgangslage
 
-- ~950 Zeilen Code, 2 Plattformen (`sensor`, `switch`), 4 Services, Config-Flow **und** YAML parallel.
-- Library `goecharger` (vom selben Maintainer) ist synchron (`requests`), API v1, schluckt Verbindungsfehler und liefert `car_status: "unknown"` als Fehler-Sentinel.
-- Maintainer reagiert sporadisch (Merges 01/2025, 06/2025, 12/2026). → Kleine, isolierte PRs; max. 1–2 offen gleichzeitig.
-- Keine Tests, kein Linter, CI-Actions veraltet.
-
-## 2. Gefundene Bugs (heute schon fehlerhaft)
-
-| # | Ort | Problem | Auswirkung |
-|---|-----|---------|------------|
-| B1 | `config_flow.py:21-24` | `OptionsFlowHandler` existiert nicht; Methode zusätzlich `async` + `@callback` | Klick auf «Konfigurieren» → Exception |
-| B2 | `config_flow.py` | `scan_interval` wird abgefragt, aber nie verwendet (globaler Coordinator) | Einstellung wirkungslos |
-| B3 | `__init__.py` (alle 4 Services, `except KeyError`) | Log nutzt undefinierte Variable `chargerName` | Unbekannter Charger-Name → `NameError` statt Fehlermeldung |
-| B4 | `__init__.py:265` | `cableLockModeInput == 1` statt `cableLockMode` | String `"1"` setzt falschen Modus |
-| B5 | `sensor.py:193` | Tippfehler `__LOGGER` | `NameError` im Fehlerpfad |
-| B6 | `sensor.py:22` | `UnitOfEnergy.KILO_WATT = 'kW'` – Monkeypatch eines HA-Enums; Leistung als Energie-Einheit | Global wirksamer Seiteneffekt; falsche Einheitsklasse |
-| B7 | `switch.py:113` / `:95` | `name` liefert Charger-Name statt «Charging allowed»; `device_info.name` nutzt `self.name` | Switch heisst wie das Gerät |
-| B8 | `__init__.py:78-81` | `async_unload_entry` entlädt keine Plattformen | Reload/Entfernen hinterlässt Zombie-Entitäten |
-| B9 | `__init__.py:127` | `goeCharger.requestStatus()` (blocking HTTP) im Event-Loop; zudem toter Code (`serial` default `"unknown"`) | Blockiert HA beim Start (YAML `host:`) |
-| B10 | `sensor.py:245` / `switch.py:123` | `coordinator.data[name]` ohne Absicherung | `KeyError`, falls Charger beim Start offline |
-| B11 | `__init__.py:94-99` | Fehler → alte Daten bleiben, Error-Log alle 20 s | Veraltete Werte ohne «unavailable», Log-Spam |
-| B12 | `sensor.py` | Deprecated `state` / `unit_of_measurement` statt `native_*` | Deprecation, keine Einheitenumrechnung |
-
-## 3. Quality-Scale-Einschätzung
-
-Legende: ✅ erfüllt · ⚠️ teilweise · ❌ fehlt · ➖ nicht anwendbar (exempt)
-
-### Bronze
-| Regel | Status | Bemerkung |
+| | Integration | Library |
 |---|---|---|
-| action-setup | ✅ | Services in `async_setup` |
-| appropriate-polling | ✅ | 20 s, min. 10 s |
-| brands | ✅ | `brands/custom_integrations/goecharger` vorhanden |
-| common-modules | ❌ | kein `coordinator.py` / `entity.py` |
-| config-flow | ⚠️ | vorhanden, aber YAML parallel, kein `data_description` |
-| config-flow-test-coverage | ❌ | keine Tests |
-| dependency-transparency | ⚠️ | PyPI + Open Source; Release nicht via CI gebaut |
-| docs-actions | ⚠️ | Services nur via Beispiele |
-| docs-high-level-description | ✅ | |
-| docs-installation-instructions | ⚠️ | nur YAML/manuell, kein HACS/UI |
-| docs-removal-instructions | ❌ | |
-| entity-event-setup | ➖ | |
-| entity-unique-id | ✅ | `{name}_{attribute}` |
-| has-entity-name | ❌ | `entity_id` hart gesetzt |
-| runtime-data | ❌ | `hass.data[DOMAIN]` global |
-| test-before-configure | ❌ | Flow prüft Verbindung nicht |
-| test-before-setup | ❌ | kein `ConfigEntryNotReady` |
-| unique-config-entry | ❌ | gleicher Charger mehrfach anlegbar |
+| Code | ~950 Zeilen, `sensor` + `switch`, 4 Services, Config-Flow **und** YAML | 1 Modul, synchron (`requests`), API v1 |
+| Tests | keine | 2 Testdateien (nose2) |
+| CI | hassfest, CodeQL (läuft nie: Branch `master` statt `main`), `checkout@v2` | Python 3.8, `checkout@v2`, nur `master` |
+| Offen | 30 Issues, 5 PRs | 2 Issues, 2 PRs |
 
-### Silver
-| Regel | Status | Bemerkung |
-|---|---|---|
-| action-exceptions | ❌ | nur Logs, keine `ServiceValidationError` |
-| config-entry-unloading | ❌ | B8 |
-| docs-configuration-parameters | ❌ | |
-| docs-installation-parameters | ⚠️ | |
-| entity-unavailable | ❌ | B11 |
-| integration-owner | ✅ | `@cathiele` |
-| log-when-unavailable | ❌ | B11 |
-| parallel-updates | ❌ | |
-| reauthentication-flow | ➖ | keine Authentifizierung |
-| test-coverage | ❌ | |
+**Maintainer-Aktivität:** Lange Pausen, aber **am 20.12.2026 aktiv** (Merge #120, Copilot-Review auf #100 angefordert). Guter Zeitpunkt für einen Anlauf – aber weiterhin nur kleine Häppchen.
 
-### Gold (Auswahl)
-devices ⚠️ (kein sw_version/serial/configuration_url) · diagnostics ❌ · entity-category ❌ · entity-device-class ❌ (nur Energie) · entity-disabled-by-default ❌ (~50 Sensoren aktiv) · entity-translations ❌ · icon-translations ❌ · reconfiguration-flow ❌ · repair-issues ❌ · discovery ❌ · exception-translations ❌
+**Community-Forks** mit relevanten Fixes: `mpw96/homeassistant-goecharger` (+ eigene Library `mpw96/goecharger@0.1.1`), `tloetzer/homeassistant-goecharger`. Wo möglich deren Arbeit übernehmen (mit `Co-authored-by`), statt neu zu schreiben.
 
-### Platinum
-❌ – Library synchron (`requests`). Nur via Library-Umbau (aiohttp) erreichbar → ausserhalb des Scopes.
+## 2. Triage der offenen Issues & PRs
 
-**Realistisches Ziel: Silver vollständig, Gold teilweise.**
+### 2.1 Integration – Issues
 
-## 4. Leitplanken für die PRs
+Legende Aktion: **schliessen** = Kommentar mit Verweis auf Fix, Maintainer um Schliessung bitten · **Fix** / **Feature** = im Plan · **Doku** = durch README-Überarbeitung · **Klären** = Reproduktion/Hardware nötig · **out** = ausserhalb Scope
 
-1. **Ein Thema pro PR**, Ziel < 200 Zeilen Diff (Refactor-PRs max. ~400).
-2. **Keine Formatierungs-Änderungen** in Logik-PRs. Kein Massen-Reformat.
-3. **Keine Version-Bumps** in `manifest.json` – macht der Maintainer.
-4. Titel im bestehenden Stil: `fix: …`, `chore: …`, `feat: …`, `refactor: …`.
-5. PR-Beschreibung: Problem → Lösung → Auswirkung für User (Breaking? Migration?) → Test.
-6. **Rückwärtskompatibilität**: `unique_id`-Format (`{name}_{attr}`), Service-Namen und -Parameter bleiben. Bestehende Entity-IDs bleiben dank Entity-Registry erhalten.
-7. Jeder PR basiert auf `upstream/main`, unabhängig mergebar, wo möglich. Abhängigkeiten explizit nennen.
-8. Max. 2 offene PRs gleichzeitig; nächste erst nach Merge/Feedback.
-9. **Vorab ein Roadmap-Issue** in Upstream eröffnen (diesen Plan kurz zusammengefasst) und die Grundsatzentscheide (Kap. 6) klären.
-
-## 5. PR-Reihenfolge
-
-### Phase 0 – Fundament (kein Verhalten geändert)
-
-| PR | Titel | Inhalt | Rule |
+| # | Thema | Ursache / Stand | Aktion → Branch |
 |---|---|---|---|
-| 0.1 | `chore: update CI workflows` | `actions/checkout@v4`, CodeQL v3 + Branch `master`→`main` (läuft heute nie), HACS-Action ergänzen | – |
-| 0.2 | `chore: modernize hacs.json` | deprecated `domains` entfernen, `homeassistant`-Mindestversion setzen | – |
-| 0.3 | `test: add pytest setup` | `pytest-homeassistant-custom-component`, `requirements_test.txt`, `tests/conftest.py`, 1 Smoke-Test für Config-Flow, Workflow `tests.yaml` | config-flow-test-coverage (Start) |
+| 116, (117) | Keine Verbindung ab HA 2026.2 | Ungültige Entity-IDs (Gross-/Sonderzeichen im Namen) | **schliessen** – gefixt durch #120 (slugify). Zusätzlich 500er im Options-Dialog → `fix/options-flow-crash` |
+| 102 | Keine Verbindung ab HA 2025.1 | `TEMP_CELSIUS` entfernt | **schliessen** – gefixt durch #103 (v0.26.0) |
+| 93 | Deprecated Constants | dito | **schliessen** – #103 |
+| 65, 67 | `expected float … correction_factor` | gefixt in 0.25.2 (`dfeade4`) | **schliessen** |
+| 113 | `No module named 'goecharger'` | Requirement-Installation fehlgeschlagen, keine Rückmeldung | **schliessen** nach Rückfrage |
+| 119, 72 | `dictionary changed size during iteration` | Iteration über globales Dict mit `await` | **Fix** → `fix/coordinator-dict-iteration` (Sofortfix), endgültig durch `refactor/per-entry-coordinator` |
+| 92 | `KeyError: 'Charger1'` | `coordinator.data[name]` ohne Absicherung | **Fix** → `fix/sensor-missing-charger-data` |
+| 39, 41, 106 | «Unable to fetch» / `Expecting value` | Library schluckt/wirft Fehler uneinheitlich; Integration kennt kein «unavailable» | **Fix** → `lib: fix/request-error-handling` + `refactor/per-entry-coordinator` |
+| 60 | `float() … NoneType` | Mapper in Library nicht robust | **Fix** → `lib: fix/status-mapper-none-values` |
+| 84, 95 | Max. Strom setzen wirkt nicht (FW ≥ 042) | Integration setzt `amx`, Sensor liest `amp`; FW 042 spiegelt `amx` nicht mehr in `amp` | **Klären + Fix** → siehe 2.3 |
+| 52 | Switch springt zurück | unklar | **Klären** (Debug-Log / Status-Dump anfordern) |
+| 78 | kWh-Limit nicht in App sichtbar | API v1 `dwo` (0.1 kWh) wird von App/FW evtl. ignoriert | **Klären**, sonst **Doku** (bekannte Einschränkung) |
+| 69 | Temperaturen vertauscht? | Mapping `tma`-Array unbekannt | **Klären** (go-e-Doku), evtl. **Doku** |
+| 59 | `stop_mode` setzen | Library hat `setAutoStop` | **Feature** → `feat/select-entities` |
+| 80 | Charger neu starten | API-v1-Unterstützung prüfen | **Klären**, ggf. `feat/restart-button` |
+| 32 | PV-Überschussladen | per Automation lösbar | **Doku** (Beispiel mit `number`-Entität) |
+| 50, 83, 57 | `car_status` in Automationen / Darstellung | ENUM-Device-Class fehlt, Doku | **Fix** (`feat/sensor-device-classes`) + **Doku** |
+| 42 | Charger nicht immer erreichbar | | **Doku** + «unavailable»-Handling |
+| 70, 77 | Gemini / CM2: nur Teilfunktion | API v1 muss aktiviert sein | **Doku** (unterstützte Geräte) |
+| 40, 49 | API v2, Phasenumschaltung | nur API v2 | **out** (eigenes Projekt, siehe Kap. 8) |
+| 101 | «Still maintained?» | | Beantwortet durch Roadmap-Issue |
 
-### Phase 1 – Bugfixes (klein, risikoarm, hohe Merge-Chance)
+### 2.2 Integration – offene PRs
 
-| PR | Titel | Bugs |
-|---|---|---|
-| 1.1 | `fix: options flow crash` | B1 – Methode entfernen (Options-Flow folgt in 3.6) |
-| 1.2 | `fix: NameErrors in service handlers and sensor setup` | B3, B5 |
-| 1.3 | `fix: cable lock mode for string input` | B4 |
-| 1.4 | `fix: remove monkeypatch of UnitOfEnergy, use UnitOfPower` | B6 |
-| 1.5 | `fix: switch entity name` | B7 |
-| 1.6 | `fix: use native_value / native_unit_of_measurement` | B12 |
-| 1.7 | `fix: avoid blocking I/O in async_setup` | B9 |
-| 1.8 | `fix: unload platforms on config entry unload` | B8 (+ `await async_forward_entry_setups(entry, PLATFORMS)` statt 2× `create_task`) |
-
-Jeweils mit Test, sobald 0.3 gemergt ist.
-
-### Phase 2 – Architektur (Bronze/Silver-Kern)
-
-| PR | Titel | Inhalt | Rules |
+| PR | Inhalt | Bewertung | Empfehlung |
 |---|---|---|---|
-| 2.1 | `feat: validate connection and set unique id in config flow` | Status abfragen, Seriennummer als `unique_id`, `_abort_if_unique_id_configured`, Fehler `cannot_connect`, `data_description`-Texte | test-before-configure, unique-config-entry |
-| 2.2 | `feat: import YAML configuration into config entries` | `async_step_import`; YAML-Charger werden automatisch als Config-Entries übernommen; Repair-Issue «YAML deprecated». Entity-IDs bleiben (gleiche `unique_id`). Legacy-`async_setup_platform` entfällt danach | config-flow, repair-issues |
-| 2.3 | `refactor: per-entry coordinator in coordinator.py` | `GoeChargerCoordinator(config_entry=entry)`, eigenes `scan_interval` pro Charger, `UpdateFailed` bei `car_status == unknown`, `async_config_entry_first_refresh`, `entry.runtime_data` (typisiert) | common-modules, runtime-data, test-before-setup, entity-unavailable, log-when-unavailable; behebt B2, B10, B11 |
-| 2.4 | `refactor: base entity with complete DeviceInfo` | `entity.py`, `DeviceInfo` (Serial, Firmware, `configuration_url`), Device-Identifier bleibt `(DOMAIN, name)` | common-modules, devices |
-| 2.5 | `feat: has_entity_name` | Hart gesetzte `entity_id` entfernen. Bestehende Installationen unverändert; neue erhalten `sensor.<gerät>_<name>` | has-entity-name |
-| 2.6 | `feat: service validation and exceptions` | `vol`-Schemas, `ServiceValidationError` (unbekannter Charger, ungültiger Wert), `HomeAssistantError` bei Kommunikationsfehler; `services.yaml` mit Selectors; Timeout/Fehler der Set-Calls abfangen | action-exceptions |
-| 2.7 | `chore: set PARALLEL_UPDATES` | sensor `0`, switch `1` | parallel-updates |
-| 2.8 | `test: raise coverage` | Coordinator, Setup/Unload, Services, Entities | test-coverage (> 95 %) |
+| #114 (fhuebner) | `UnitOf*`, Device-Classes, `None` statt `''`, ENUM für `car_status` | Beste Variante; behebt Monkeypatch `UnitOfEnergy.KILO_WATT`. ENUM ohne `options` ist unvollständig | **Unterstützen**: Review mit Hinweis auf `options` für ENUM; Rebase auf `main` anbieten. Falls Autor nicht reagiert: übernehmen mit Co-Author |
+| #94 (Zoltan-Fehervari) | `''` → `None` | Teilmenge von #114 | Als «superseded by #114» markieren lassen |
+| #100 (mpw96) | Deprecated Units + checkout v3 | Grösstenteils durch #103 erledigt; Copilot bemängelt v3 | Als «superseded» markieren lassen; CI-Teil → `ci/update-workflows` |
+| #91 (chises) | `setTmpMaxCurrent` → `setMaxCurrent` (`amx`→`amp`) | Funktioniert, aber `amp` schreibt Flash bei jeder Änderung (Verschleiss bei PV-Regelung) | **Nicht** so mergen – Lösung siehe 2.3 |
+| #86 (yannik1015) | Options-Flow implementiert + Update-Listener | Grundidee gut; nutzt deprecated `async_forward_entry_setup`, Konflikte | Basis für `feat/options-flow` (Co-Author), nach Coordinator-Refactor |
+
+### 2.3 Spezialfall «Max. Strom» (#84, #95, #91, lib #16, lib PR #17)
+
+- `amx` = temporär, kein Flash-Schreiben (bewusst so gewählt, PR #56 «no-flash-writing»). `amp` = persistent, Flash.
+- Ab FW 042 übernimmt der Charger `amx` nicht mehr in `amp`; ob `amx` selbst noch wirkt, ist widersprüchlich berichtet.
+- `mpw96` löst es mit zwei Services (temporär `amx` + persistent `amp`).
+
+**Vorschlag:**
+1. Library: `amx` im Status mappen (`charger_temporary_max_current`) → `lib: feat/map-amx-status` (Idee aus lib PR #17, ohne dessen Massen-Reformat).
+2. Integration: Sensor für `amx`; `set_max_current` bleibt `amx`; neuer Parameter/Service für persistentes `amp` → `feat/max-current-persistent-option`.
+3. **Vor Umsetzung mit realer Hardware (FW 041 vs. ≥ 042) verifizieren.** → Testgerät nötig.
+
+### 2.4 Library – Issues & PRs
+
+| # | Thema | Aktion |
+|---|---|---|
+| Issue 16 | FW 042 `amx`/`amp` | siehe 2.3 |
+| Issue 18 | HA-Deprecation-Warnung | gehört zur Integration, erledigt durch #103 → **schliessen** |
+| PR 15 (dependabot) | `requests` 2.22 → 2.31 (Security) | Ersetzen durch `chore/packaging-pyproject` (Mindestversion statt Pin) |
+| PR 17 (veista) | `amx` + Massen-Reformat | Inhalt in `feat/map-amx-status` übernehmen (Co-Author), Reformat weglassen |
+
+## 3. Eigene Code-Befunde (zusätzlich zu den Issues)
+
+| # | Ort | Problem | Branch |
+|---|---|---|---|
+| B1 | `config_flow.py:21-24` | `OptionsFlowHandler` existiert nicht; `async` + `@callback` → 500er beim «Konfigurieren» | `fix/options-flow-crash` |
+| B2 | `config_flow.py` | `scan_interval` wird nie verwendet | `refactor/per-entry-coordinator` |
+| B3 | `__init__.py` (4× `except KeyError`) | undefinierte Variable `chargerName` → `NameError` | `fix/service-handler-name-errors` |
+| B4 | `__init__.py:265` | `cableLockModeInput == 1` statt `cableLockMode` | `fix/cable-lock-mode-string-input` |
+| B5 | `sensor.py:193` | Tippfehler `__LOGGER` | `fix/service-handler-name-errors` |
+| B6 | `sensor.py:22` | Monkeypatch `UnitOfEnergy.KILO_WATT` | PR #114 |
+| B7 | `switch.py:113` / `:95` | Switch-Name = Gerätename | `fix/switch-entity-name` |
+| B8 | `__init__.py:78-81` | Plattformen werden beim Entladen nicht entladen | `fix/unload-platforms` (vgl. tloetzer) |
+| B9 | `__init__.py:127` | Blocking HTTP im Event-Loop (YAML `host:`), toter Code | `fix/blocking-call-in-setup` |
+| B10 | `__init__.py:94-99` | Fehler → veraltete Daten, Log-Spam alle 20 s | `refactor/per-entry-coordinator` |
+| B11 | `sensor.py` | deprecated `state` / `unit_of_measurement` | `fix/sensor-native-value` |
+| L1 | lib `__setParameter` | kein Timeout, keine Fehlerbehandlung | `lib: fix/request-error-handling` |
+| L2 | lib `requestStatus` | Fehler werden geschluckt (`{}` → `car_status: unknown`) | `lib: fix/request-error-handling` |
+
+## 4. Quality-Scale-Status (Integration)
+
+✅ erfüllt · ⚠️ teilweise · ❌ fehlt · ➖ exempt
+
+**Bronze:** action-setup ✅ · appropriate-polling ✅ · brands ✅ · common-modules ❌ · config-flow ⚠️ · config-flow-test-coverage ❌ · dependency-transparency ⚠️ (Library-Release nicht via CI) · docs-actions ⚠️ · docs-high-level-description ✅ · docs-installation-instructions ⚠️ · docs-removal-instructions ❌ · entity-event-setup ➖ · entity-unique-id ✅ · has-entity-name ❌ · runtime-data ❌ · test-before-configure ❌ · test-before-setup ❌ · unique-config-entry ❌
+
+**Silver:** action-exceptions ❌ · config-entry-unloading ❌ · docs-configuration-parameters ❌ · docs-installation-parameters ⚠️ · entity-unavailable ❌ · integration-owner ✅ · log-when-unavailable ❌ · parallel-updates ❌ · reauthentication-flow ➖ · test-coverage ❌
+
+**Gold (Auswahl):** devices ⚠️ · diagnostics ❌ · entity-category ❌ · entity-device-class ❌ · entity-disabled-by-default ❌ · entity-translations ❌ · icon-translations ❌ · reconfiguration-flow ❌ · repair-issues ❌
+
+**Platinum:** ❌ – nur mit async-Library (Kap. 8).
+
+**Ziel: Silver vollständig, Gold teilweise.**
+
+## 5. Leitplanken
+
+1. **Erst Issues/PRs prüfen, dann entwickeln.** Vor jedem Branch: gibt es ein Issue, einen offenen PR oder einen Fork-Commit dazu? Wenn ja: verlinken (`Fixes #…`), übernehmen (Co-Author) oder kommentieren statt duplizieren.
+2. **Ein Thema pro PR**, Ziel < 200 Zeilen Diff (Refactors max. ~400). Keine Formatierungs-Änderungen in Logik-PRs.
+3. **Keine Version-Bumps / Releases** – macht der Maintainer.
+4. Titel im bestehenden Stil: `fix: …`, `feat: …`, `refactor: …`, `chore: …`, `ci: …`, `test: …`, `docs: …`.
+5. PR-Beschreibung: Problem → Lösung → User-Auswirkung (Breaking? Migration?) → Test → verlinkte Issues.
+6. Rückwärtskompatibilität: `unique_id`-Format `{name}_{attr}`, Service-Namen/-Parameter, Library-API bleiben.
+7. Jeder PR basiert auf `upstream/main` (Library: `upstream/master`), unabhängig mergebar; Abhängigkeiten explizit nennen.
+8. Max. 2 offene PRs pro Repo gleichzeitig.
+
+### Branch-Konvention
+
+`<typ>/<kurzbeschreibung-in-kebab-case>` – Typ: `fix`, `feat`, `refactor`, `chore`, `ci`, `test`, `docs`.
+Ein Branch = ein PR. Gleiche Namen in beiden Repos vermeiden (Library-Branches im Plan mit `lib:` markiert; im Repo ohne Präfix).
+
+## 6. Plan
+
+### Phase 0 – Triage & Kommunikation (kein Code)
+
+| Schritt | Inhalt |
+|---|---|
+| 0.1 | **Roadmap-Issue** in `cathiele/homeassistant-goecharger`: Ziele, PR-Reihenfolge, Entscheide aus Kap. 7, Angebot als Co-Maintainer. Beantwortet #101 |
+| 0.2 | Kommentare in erledigten Issues mit Verweis auf Fix (#116/#117 → #120, #102/#93 → #103, #65/#67 → 0.25.2, lib #18) – Bitte um Schliessung |
+| 0.3 | Reviews zu #114 (unterstützen), #94/#100 (superseded), #91 (Flash-Problem, Alternativvorschlag) |
+| 0.4 | Bei Klären-Issues (#52, #78, #69, #84, #95) um Debug-Logs / `/status`-Dump bitten |
+
+### Phase 1 – Fundament (beide Repos, kein Verhalten geändert)
+
+| Repo | Branch | Inhalt |
+|---|---|---|
+| Int | `ci/update-workflows` | `checkout@v4`, CodeQL v3 + Branch `main`, HACS-Action |
+| Int | `chore/modernize-hacs-json` | `domains` entfernen, `homeassistant`-Mindestversion |
+| Int | `test/pytest-setup` | `pytest-homeassistant-custom-component`, Smoke-Test Config-Flow, Workflow |
+| Lib | `ci/modernize-workflow` | Python 3.12/3.13-Matrix, `checkout@v4`, pytest statt nose2 |
+| Lib | `chore/packaging-pyproject` | `pyproject.toml`, `requests>=2.31` (ersetzt PR 15), Release via GitHub Actions + PyPI Trusted Publishing (→ dependency-transparency) |
+
+### Phase 2 – Integration: Sofort-Bugfixes (unabhängig von Library)
+
+| Branch | Behebt |
+|---|---|
+| `fix/options-flow-crash` | B1, Teil von #116 |
+| `fix/service-handler-name-errors` | B3, B5 |
+| `fix/cable-lock-mode-string-input` | B4 |
+| `fix/coordinator-dict-iteration` | #119, #72 (`list(...)` beim Iterieren) |
+| `fix/sensor-missing-charger-data` | #92 (`available`/`.get()`) |
+| `fix/switch-entity-name` | B7 |
+| `fix/sensor-native-value` | B11 |
+| `fix/blocking-call-in-setup` | B9 |
+| `fix/unload-platforms` | B8 + `await async_forward_entry_setups(entry, PLATFORMS)` (Basis: tloetzer) |
+| (PR #114) | B6, Device-Classes – via Review statt eigenem Branch |
+
+### Phase 3 – Library: Fixes & Release (parallel zu Phase 2)
+
+| Branch | Inhalt | Issues |
+|---|---|---|
+| `fix/request-error-handling` | Timeout für Set-Calls; eigene Exceptions (`GoeChargerConnectionError`, `GoeChargerApiError`); **neue** Methode mit Exceptions, `requestStatus()` bleibt kompatibel | #39, #41, #106 |
+| `fix/status-mapper-none-values` | `None`-sichere Konvertierung | #60 |
+| `feat/map-amx-status` | `amx` → `charger_temporary_max_current` (Co-Author veista) | lib #16, lib PR 17 |
+| `feat/type-hints` | Typisierung, `py.typed` | Vorbereitung strict-typing |
+
+→ Release durch Maintainer (z. B. 0.2.0). Danach in der Integration: `chore/bump-goecharger-library`.
+
+### Phase 4 – Integration: Architektur (Bronze/Silver-Kern)
+
+| Branch | Inhalt | Rules / Issues |
+|---|---|---|
+| `feat/config-flow-validation` | Verbindung prüfen, Seriennummer als `unique_id`, `already_configured`, `cannot_connect`, `data_description` | test-before-configure, unique-config-entry |
+| `feat/yaml-import` | `async_step_import`, Repair-Issue «YAML deprecated»; Entity-IDs bleiben (gleiche `unique_id`). Basis: tloetzer «entities for YAML» | config-flow, repair-issues |
+| `refactor/per-entry-coordinator` | `coordinator.py`, Coordinator pro Charger mit `config_entry`, eigenes `scan_interval`, `UpdateFailed`, `async_config_entry_first_refresh`, typisiertes `runtime_data` (nutzt Library-Exceptions) | common-modules, runtime-data, test-before-setup, entity-unavailable, log-when-unavailable; #119, #39, #41, #106, #42; B2, B10 |
+| `refactor/base-entity-device-info` | `entity.py`, `DeviceInfo` (Serial, Firmware, `configuration_url`) | devices |
+| `feat/has-entity-name` | hart gesetzte `entity_id` entfernen (bestehende Installationen unverändert) | has-entity-name |
+| `feat/service-validation` | `vol`-Schemas, `ServiceValidationError` / `HomeAssistantError`, Selectors in `services.yaml` | action-exceptions |
+| `chore/parallel-updates` | `PARALLEL_UPDATES` | parallel-updates |
+| `test/increase-coverage` | > 95 % | test-coverage |
 
 → **Silver erreicht.**
 
-### Phase 3 – Entitäten & UX (Gold-Teil)
+### Phase 5 – Integration: Entitäten & UX (Gold-Teil)
 
-| PR | Titel | Inhalt | Rules |
-|---|---|---|---|
-| 3.1 | `refactor: sensors via EntityDescription` | `@dataclass(frozen=True, kw_only=True)`, `value_fn` (Korrekturfaktor sauber) – ohne Verhaltensänderung | – |
-| 3.2 | `feat: device and state classes` | POWER, VOLTAGE, CURRENT, TEMPERATURE, POWER_FACTOR + `MEASUREMENT` → Langzeitstatistik | entity-device-class |
-| 3.3 | `feat: entity categories and disabled-by-default` | Firmware, Serial, WLAN, Zeitzone → DIAGNOSTIC; Temp0–3, N-Leiter, Contactors → standardmässig deaktiviert (nur Neuinstallation) | entity-category, entity-disabled-by-default |
-| 3.4 | `feat: entity translations and icons` | `translation_key`, `strings.json`/`translations/{en,de}.json`, `icons.json` | entity-translations, icon-translations |
-| 3.5 | `feat: number/select entities for charger control` | `number`: max current, absolute max current, charge limit; `select`: cable lock mode. Services bleiben (später deprecaten) | – (grösster User-Nutzen) |
-| 3.6 | `feat: options flow` | `scan_interval`, `correction_factor` änderbar | docs-configuration-parameters |
-| 3.7 | `feat: reconfigure flow` | Host/IP ändern ohne Neuanlage | reconfiguration-flow |
-| 3.8 | `feat: diagnostics` | Rohstatus, WLAN-SSID/Serial redacted | diagnostics |
+| Branch | Inhalt | Rules / Issues |
+|---|---|---|
+| `refactor/sensor-entity-descriptions` | `EntityDescription` (`frozen=True, kw_only=True`), `value_fn` | – |
+| `feat/sensor-state-classes` | `MEASUREMENT`, ENUM-`options` für `car_status`/`stop_mode`/… (ergänzt #114) | entity-device-class; #50, #83, #57 |
+| `feat/entity-categories` | DIAGNOSTIC + disabled-by-default (nur Neuinstallationen) | entity-category, entity-disabled-by-default |
+| `feat/entity-translations` | `translation_key`, `strings.json`, en/de, `icons.json` | entity-translations, icon-translations |
+| `feat/number-entities` | max. Strom, abs. max. Strom, Ladelimit (Services bleiben) | #32, #57 |
+| `feat/max-current-persistent-option` | `amx`-Sensor + persistente Variante (`amp`) – erst nach Hardware-Test | #84, #95, #91 |
+| `feat/select-entities` | Kabelverriegelung, Stop-Modus | #59 |
+| `feat/options-flow` | `scan_interval`, `correction_factor` (Basis PR #86, Co-Author) | docs-configuration-parameters |
+| `feat/reconfigure-flow` | Host/IP ändern | reconfiguration-flow |
+| `feat/diagnostics` | Rohstatus, Serial/SSID redacted | diagnostics |
+| `feat/restart-button` | nur falls API v1 es unterstützt | #80 |
 
-### Phase 4 – Dokumentation (parallel, je kleiner PR)
+### Phase 6 – Dokumentation (laufend)
 
-README neu gliedern: HACS-Installation · Einrichtung via UI (alle Felder) · Optionen · Entitäten · Actions · Datenaktualisierung · Unterstützte Geräte (API v1, muss in der App aktiviert sein) · Bekannte Einschränkungen · Troubleshooting · Entfernen · Automations-Beispiele mit `action:` statt `service:`.
-Docs-Anpassungen jeweils im selben PR wie die Funktionsänderung; grosser README-Umbau als eigener PR nach Phase 2.
+- Doku-Anpassung jeweils im selben PR wie die Funktion.
+- `docs/readme-restructure` nach Phase 4: HACS-Installation · Einrichtung via UI · Optionen · Entitäten · Actions · Datenaktualisierung · **Unterstützte Geräte** (HW v2/v3/v4, Gemini; API v1 aktivieren) (#70, #77) · **Bekannte Einschränkungen** (API v1, `dwo`, FW 042) (#78) · Troubleshooting (#39, #41, #42) · Entfernen · Automations-Beispiele mit `action:` inkl. PV-Überschuss und `car_status` (#32, #50, #83).
 
-### Ausserhalb des Scopes / später
+## 7. Entscheide für den Maintainer (im Roadmap-Issue)
 
-- Async-Library (aiohttp, `inject-websession`) → Platinum; betrifft `cathiele/goecharger`.
-- Library-Bump auf `0.1.0` (`energy_by_token`) – eigener kleiner PR, falls gewünscht.
-- API v2 / neuere Hardware, Discovery (mDNS), `strict-typing`.
+1. YAML: Import + Deprecation (empfohlen) oder beibehalten?
+2. `has_entity_name`: Neue Installationen erhalten andere Entity-IDs (bestehende nicht). OK?
+3. HA-Mindestversion (Vorschlag 2025.1).
+4. Config-Entry-`unique_id`: Seriennummer statt Name.
+5. Max. Strom: `amx` (temporär) als Standard + optional `amp` (persistent)?
+6. Services langfristig zugunsten `number`/`select` deprecaten?
+7. Library: Release-Prozess via GitHub Actions/Trusted Publishing; Co-Maintainer für PyPI?
+8. Tests/Linter in beiden Repos akzeptiert?
 
-## 6. Entscheide, die der Maintainer treffen muss (im Roadmap-Issue)
+## 8. Ausserhalb des Scopes / später
 
-1. **YAML**: Import + Deprecation (empfohlen) oder YAML beibehalten?
-2. **has_entity_name**: Neue Installationen bekommen andere Entity-IDs (bestehende nicht). OK?
-3. **HA-Mindestversion** (Vorschlag: 2025.1 → `runtime_data`, `frozen` EntityDescription, `config_entry` im Coordinator).
-4. **Unique-ID der Config-Entry**: Seriennummer (empfohlen) statt frei gewähltem Namen.
-5. **Services vs. number/select**: Services behalten und langfristig deprecaten?
-6. **Tests/Linter** im Repo akzeptiert?
+- **API v2** (#40, #49 Phasenumschaltung, korrektes `dwo`): neue Library-Klasse oder separate Integration – erst nach Abschluss Phase 5 und Maintainer-Entscheid.
+- **Async-Library** (aiohttp, `inject-websession`) → Platinum.
+- Discovery (mDNS), `strict-typing` der Integration.
 
-## 7. Aufwand & Ablauf
+## 9. Ablauf
 
-- Phase 0+1: ~11 PRs à 10–80 Zeilen.
-- Phase 2: ~8 PRs, Kern 2.3 ist der grösste (~300 Zeilen).
-- Phase 3: ~8 PRs.
-- Arbeitsweise: alle Branches im Fork vorbereiten (`fix/…`, `feat/…`), lokal gegen `upstream/main` testen, sequenziell einreichen; nach jedem Merge die Folgebranches rebasen.
+1. Phase 0 sofort (nur Kommentare/Issue).
+2. Phasen 1–3 parallel (Integration und Library sind unabhängig), je max. 2 offene PRs pro Repo.
+3. Phase 4 startet, sobald Tests (Phase 1) gemergt sind; `refactor/per-entry-coordinator` idealerweise nach Library-Release.
+4. Alle Branches im Fork vorbereiten, nach jedem Merge die Folgebranches auf `upstream/main` rebasen.
+5. Benötigt: Testgerät (FW-Version notieren) für #84/#95/#52/#78.
