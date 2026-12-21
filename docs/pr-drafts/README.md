@@ -12,8 +12,8 @@ Regeln:
 | 1 ✅ #122 gemergt | 1 | `fix/translations-url-placeholder` | `fix: hassfest error for URL in config flow description` | hassfest auf `main` wieder grün |
 | 1 ✅ #123 gemergt | 2 | `ci/update-workflows` | `ci: update GitHub workflows` | CodeQL läuft wieder, aktuelle Actions |
 | 2 ✅ #124 gemergt | 3 | `chore/modernize-hacs-json` | `chore: modernize hacs.json and validate it in CI` | HACS-Validierung |
-| 2 ⏳ #125 offen | 4 | `test/pytest-setup` | `test: add pytest setup with tests based on recorded charger data` | Testgrundlage |
-| 3 | 5 | `fix/options-flow-crash` | `fix: remove broken options flow hook` | Fehler 500 bei «Konfigurieren» (#116) |
+| 2 ✅ #125 gemergt | 4 | `test/pytest-setup` | `test: add pytest setup with tests based on recorded charger data` | Testgrundlage |
+| 3 ⏳ #126 offen | 5 | `fix/options-flow-crash` | `fix: remove broken options flow hook` | Fehler 500 bei «Konfigurieren» (#116) |
 | 3 | 6 | `fix/unload-platforms` | `fix: unload sensor and switch platforms when unloading an entry` | Zombie-Entitäten |
 | 4 | 7 | `fix/sensor-missing-charger-data` | `fix: KeyError when a charger has no data yet` | Fixes #92 |
 | 4 | 8 | `fix/coordinator-dict-iteration` | `fix: RuntimeError 'dictionary changed size during iteration'` | Fixes #119, #72 |
@@ -21,9 +21,9 @@ Regeln:
 | 5 | 10 | `fix/cable-lock-mode-string-input` | `fix: cable lock mode 1 ignored when passed as string` | Kabelverriegelung |
 | 6 | 11 | `fix/blocking-call-in-setup` | `fix: avoid blocking HTTP request in the event loop` | Blockierender Aufruf beim Start |
 
-Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md).
+Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11).
 
-Alle offenen Branches sind auf Upstream-`main` `db32675` (nach #124) rebased. Für die weiteren Runden entwerfe ich die Texte jeweils, wenn die vorherige Runde durch ist (Nummern bereits gemergter PRs werden dann referenziert).
+Alle offenen Branches sind auf Upstream-`main` `edd7a00` (nach #125); jeder Fix-Branch enthält einen Regressionstest rebased. Für die weiteren Runden entwerfe ich die Texte jeweils, wenn die vorherige Runde durch ist (Nummern bereits gemergter PRs werden dann referenziert).
 
 Direktlink-Muster zum Eröffnen:
 `https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:<branch>?expand=1`
