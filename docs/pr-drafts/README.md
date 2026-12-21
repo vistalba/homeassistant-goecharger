@@ -9,8 +9,8 @@ Regeln:
 
 | Runde | Nr. | Branch | PR-Titel | Zweck |
 |---|---|---|---|---|
-| 1 | 1 | `fix/translations-url-placeholder` | `fix: hassfest error for URL in config flow description` | hassfest auf `main` wieder grün |
-| 1 | 2 | `ci/update-workflows` | `ci: update GitHub workflows` | CodeQL läuft wieder, aktuelle Actions |
+| 1 ✅ #122 gemergt | 1 | `fix/translations-url-placeholder` | `fix: hassfest error for URL in config flow description` | hassfest auf `main` wieder grün |
+| 1 ⏳ #123 offen | 2 | `ci/update-workflows` | `ci: update GitHub workflows` | CodeQL läuft wieder, aktuelle Actions |
 | 2 | 3 | `chore/modernize-hacs-json` | `chore: modernize hacs.json and validate it in CI` | HACS-Validierung |
 | 2 | 4 | `test/pytest-setup` | `test: add pytest setup with first config flow and setup tests` | Testgrundlage |
 | 3 | 5 | `fix/options-flow-crash` | `fix: remove broken options flow hook` | Fehler 500 bei «Konfigurieren» (#116) |
@@ -21,7 +21,9 @@ Regeln:
 | 5 | 10 | `fix/cable-lock-mode-string-input` | `fix: cable lock mode 1 ignored when passed as string` | Kabelverriegelung |
 | 6 | 11 | `fix/blocking-call-in-setup` | `fix: avoid blocking HTTP request in the event loop` | Blockierender Aufruf beim Start |
 
-Texte für Runde 1: [`round-1.md`](round-1.md). Für die weiteren Runden entwerfe ich die Texte jeweils, wenn die vorherige Runde durch ist (Nummern bereits gemergter PRs werden dann referenziert).
+Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md).
+
+Alle offenen Branches sind auf Upstream-`main` `efa0116` (nach #122) rebased. Für die weiteren Runden entwerfe ich die Texte jeweils, wenn die vorherige Runde durch ist (Nummern bereits gemergter PRs werden dann referenziert).
 
 Direktlink-Muster zum Eröffnen:
 `https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:<branch>?expand=1`
