@@ -32,7 +32,7 @@ Direktlinks:
 
 ## Compatibility
 
-No changes to entity IDs, unique IDs of entities, devices or stored entry data. Existing entries, including duplicates, keep working.
+No changes to entity IDs, unique IDs of entities, devices or stored entry data. Existing entries, including duplicates, keep working. Works with the minimum Home Assistant version in `hacs.json` (2022.11).
 
 ## Testing
 
@@ -99,7 +99,7 @@ When a service call cannot be executed, the caller does not notice:
 
 ## Compatibility
 
-Valid calls behave exactly as before, including the limits (6–32 A, charge limit ≥ 0) and "no charger name = all chargers".
+Valid calls behave exactly as before, including the limits (6–32 A, charge limit ≥ 0) and "no charger name = all chargers". On Home Assistant versions before 2023.11, which have no `ServiceValidationError`, `HomeAssistantError` is raised instead.
 
 Calls that did nothing before (unknown charger, invalid value) now return an error instead of only logging it. This is the behaviour Home Assistant expects from actions (quality scale rule `action-exceptions`). An automation with such a call did not work before either; it now shows why.
 
