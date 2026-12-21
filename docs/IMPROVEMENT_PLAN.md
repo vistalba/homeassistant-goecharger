@@ -119,7 +119,7 @@ Legende Aktion: **schliessen** = Kommentar mit Verweis auf Fix, Maintainer um Sc
 
 1. **Erst Issues/PRs prüfen, dann entwickeln.** Vor jedem Branch: gibt es ein Issue, einen offenen PR oder einen Fork-Commit dazu? Wenn ja: verlinken (`Fixes #…`), übernehmen (Co-Author) oder kommentieren statt duplizieren.
 2. **Ein Thema pro PR**, Ziel < 200 Zeilen Diff (Refactors max. ~400). Keine Formatierungs-Änderungen in Logik-PRs.
-3. **Keine Version-Bumps / Releases** – macht der Maintainer.
+3. **Keine Version-Bumps / Releases** – macht der Maintainer. **Keine Änderungen, die vom Maintainer zusätzliche Arbeit verlangen** (Release-Ablauf, PyPI-/Repo-Einstellungen).
 4. Titel im bestehenden Stil: `fix: …`, `feat: …`, `refactor: …`, `chore: …`, `ci: …`, `test: …`, `docs: …`.
 5. PR-Beschreibung: Problem → Lösung → User-Auswirkung (Breaking? Migration?) → Test → verlinkte Issues.
 6. Rückwärtskompatibilität: `unique_id`-Format `{name}_{attr}`, Service-Namen/-Parameter, Library-API bleiben.
@@ -150,8 +150,8 @@ Ein Branch = ein PR. Gleiche Namen in beiden Repos vermeiden (Library-Branches i
 | Int | `chore/modernize-hacs-json` | `domains` entfernen (HACS-Validierung schlägt sonst fehl), `homeassistant: 2022.11.0` (tatsächliche Mindestversion), HACS-Workflow | gepusht |
 | Int | `test/pytest-setup` | `pytest-homeassistant-custom-component`, Tests für Config-Flow + Setup (Ist-Verhalten), Workflow | gepusht, CI grün |
 | Lib | `ci/modernize-workflow` | Trigger `main`, Python 3.10–3.13, `checkout@v7`/`setup-python@v7`, `requests==2.31.0` (identisch zu PR #15 → konfliktfrei) | gepusht, lokal 3.10/3.12/3.13 grün |
-| Lib | `chore/packaging-pyproject` | `pyproject.toml` statt `setup.py`, `python -m build`; Paket inhaltlich identisch zu 0.1.0 | gepusht |
-| Lib | `ci/publish-to-pypi` | Build in GitHub Actions, Upload via Trusted Publishing bei Release (dependency-transparency) | gepusht |
+| Lib | ~~`chore/packaging-pyproject`~~ | verworfen: Maintainer müsste Release-Werkzeug ändern | nicht einreichen |
+| Lib | ~~`ci/publish-to-pypi`~~ | verworfen: Maintainer müsste PyPI-Einstellung ändern; dependency-transparency bleibt ⚠️ | nicht einreichen |
 
 ### Phase 2 – Integration: Sofort-Bugfixes (unabhängig von Library) — ✅ Branches bereit
 
@@ -183,7 +183,7 @@ Alle Branches basieren auf `upstream/main`, mergen untereinander konfliktfrei un
 5. `fix/service-handler-name-errors` + `fix/cable-lock-mode-string-input`
 6. `fix/blocking-call-in-setup`
 
-Library parallel: `ci/modernize-workflow` → `chore/packaging-pyproject` → `ci/publish-to-pypi`.
+Library parallel: nur `ci/modernize-workflow`. Vollständige Übersicht: `docs/pr-drafts/README.md`.
 
 ### Phase 3 – Library: Fixes & Release (parallel zu Phase 2)
 

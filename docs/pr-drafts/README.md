@@ -1,0 +1,51 @@
+# PR-Übersicht: Branch → PR → Reihenfolge
+
+Regeln:
+- **Ein Branch = ein PR.** Quelle immer `vistalba/<repo>:<branch>`, Ziel immer `cathiele/<repo>:main`.
+- **Max. 2 PRs gleichzeitig offen pro Repo.** Nächste Runde erst nach Merge oder Feedback.
+- Alle Branches basieren auf dem aktuellen Upstream-`main` und sind voneinander unabhängig (keine Konflikte). Falls der Maintainer zwischendurch etwas anderes merged: Branch vor dem Eröffnen auf `upstream/main` rebasen (sag mir Bescheid).
+
+## Integration – `cathiele/homeassistant-goecharger`
+
+| Runde | Nr. | Branch | PR-Titel | Zweck |
+|---|---|---|---|---|
+| 1 | 1 | `fix/translations-url-placeholder` | `fix: hassfest error for URL in config flow description` | hassfest auf `main` wieder grün |
+| 1 | 2 | `ci/update-workflows` | `ci: update GitHub workflows` | CodeQL läuft wieder, aktuelle Actions |
+| 2 | 3 | `chore/modernize-hacs-json` | `chore: modernize hacs.json and validate it in CI` | HACS-Validierung |
+| 2 | 4 | `test/pytest-setup` | `test: add pytest setup with first config flow and setup tests` | Testgrundlage |
+| 3 | 5 | `fix/options-flow-crash` | `fix: remove broken options flow hook` | Fehler 500 bei «Konfigurieren» (#116) |
+| 3 | 6 | `fix/unload-platforms` | `fix: unload sensor and switch platforms when unloading an entry` | Zombie-Entitäten |
+| 4 | 7 | `fix/sensor-missing-charger-data` | `fix: KeyError when a charger has no data yet` | Fixes #92 |
+| 4 | 8 | `fix/coordinator-dict-iteration` | `fix: RuntimeError 'dictionary changed size during iteration'` | Fixes #119, #72 |
+| 5 | 9 | `fix/service-handler-name-errors` | `fix: NameErrors in error paths of services and sensor setup` | Fehlerpfade der Services |
+| 5 | 10 | `fix/cable-lock-mode-string-input` | `fix: cable lock mode 1 ignored when passed as string` | Kabelverriegelung |
+| 6 | 11 | `fix/blocking-call-in-setup` | `fix: avoid blocking HTTP request in the event loop` | Blockierender Aufruf beim Start |
+
+Texte für Runde 1: [`round-1.md`](round-1.md). Für die weiteren Runden entwerfe ich die Texte jeweils, wenn die vorherige Runde durch ist (Nummern bereits gemergter PRs werden dann referenziert).
+
+Direktlink-Muster zum Eröffnen:
+`https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:<branch>?expand=1`
+
+## Library – `cathiele/goecharger`
+
+Unabhängig von der Integration, kann jederzeit eröffnet werden.
+
+| Nr. | Branch | PR-Titel | Zweck |
+|---|---|---|---|
+| L1 | `ci/modernize-workflow` | `ci: run the test workflow again and test current Python versions` | CI lief nie (Branch `master` statt `main`); Python 3.10–3.13 |
+
+Hinweis im PR: enthält dieselbe `requests`-Zeile wie Dependabot-PR #15 – beide sind konfliktfrei, #15 kann danach geschlossen werden.
+
+Direktlink:
+`https://github.com/cathiele/goecharger/compare/main...vistalba:goecharger:ci/modernize-workflow?expand=1`
+
+## Nicht einreichen (im Fork bitte löschen)
+
+Diese Branches würden vom Maintainer Änderungen an seinem Release-Ablauf verlangen:
+
+| Branch | Grund |
+|---|---|
+| `chore/packaging-pyproject` | Maintainer müsste lokal das Tool `build` installieren, `publish.sh` ändert sich |
+| `ci/publish-to-pypi` | Maintainer müsste auf PyPI «Trusted Publishing» einrichten; ohne Einrichtung schlägt der Job bei jedem GitHub-Release fehl |
+
+Löschen: https://github.com/vistalba/goecharger/branches (Papierkorb-Symbol beim jeweiligen Branch).
