@@ -1,6 +1,6 @@
 # Runde 7 – Diagnose & Entitäts-Kategorien (Integration)
 
-Beide bauen auf #133 auf (enthalten dessen Commit), sind untereinander und zu #134–#137 konfliktfrei (alle zusammen 82 Tests grün). Als **Draft** eröffnen; nach dem Merge von #133 rebase ich.
+Beide bauen auf #133 auf (enthalten dessen Commit), sind untereinander und zu #134–#137 konfliktfrei (alle zusammen 85 Tests grün). Als **Draft** eröffnen; nach dem Merge von #133 rebase ich.
 
 Direktlinks:
 - `https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:feat/diagnostics?expand=1`
@@ -17,25 +17,39 @@ Direktlinks:
 
 ## Problem
 
-Many issues need the charger's status to be analysed (e.g. #84, #69, #78, #52). Today users have to call `http://<charger>/status` themselves and remove personal data by hand.
+Many issues need the charger's status to be analysed (e.g. #84, #69, #78, #52). Today users have to call `http://<charger>/status` themselves and remove personal data by hand, and nobody can see which settings the integration actually sent to the charger.
 
 ## Change
 
 New `diagnostics.py`: "Download diagnostics" on the integration's entry. It contains:
-- the config entry (host redacted)
-- whether the last update succeeded and the update interval
-- the status as shown by the sensors
-- the unmapped API v1 `/status` response, read when downloading; if the charger is not reachable, the error instead
 
-Redacted: host, serial number, Wi-Fi name and keys, RFID card IDs and names, MQTT/cloud credentials and any key containing `pass`, `pwd`, `key`, `token` or `secret` (same rules as `script/record_status.py`).
+- `entry`: the config entry (host redacted)
+- `coordinator`: whether the last update succeeded and the update interval
+- `status`: the status as shown by the sensors
+- `last_writes`: the last 10 settings written to the charger by the services and the switch, with time, call and result, e.g.
+  `{"time": "...", "call": "setTmpMaxCurrent(10)", "result": "ok"}`
+- `fixture`: the raw API v1 `/status` response, read when downloading. It has the same format and placeholders as `script/record_status.py`, so it can be saved directly as a test fixture in `tests/fixtures/` (only `_meta.hardware` and `_meta.label` need to be filled in; API v1 does not report the hardware version). If the charger is not reachable, the error instead.
+
+To record what a setting changes: download diagnostics, call the service, download again. API v1 answers a write with the full status after the change, which is the same as the next `/status`.
+
+Redacted: host (also inside error messages), serial number, Wi-Fi name and keys, RFID card IDs and names, MQTT/cloud credentials and any key containing `pass`, `pwd`, `key`, `token` or `secret`.
+
+The settings are recorded by a thin wrapper around the library client (`RecordingGoeCharger` in `coordinator.py`) that passes every public `set…` method through unchanged. No library change is needed.
+
+`tests/fixtures/README.md` explains how to create a fixture from the diagnostics.
 
 ## Compatibility
 
-Only adds a file. No changes to entities or configuration.
+No changes to entities, services or configuration.
 
 ## Testing
 
-`tests/test_diagnostics.py`: content and redaction (with a status containing personal data), charger not reachable, download through Home Assistant's diagnostics endpoint.
+`tests/test_diagnostics.py`:
+- content and redaction, with a status containing personal data
+- `fixture` is identical to a recorded fixture for the same response (same `_meta` keys and status)
+- charger not reachable (host removed from the error)
+- `last_writes` for services, the switch and a failed write, and the limit of 10 entries
+- download through Home Assistant's diagnostics endpoint
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
