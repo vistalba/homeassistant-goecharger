@@ -31,8 +31,9 @@ Regeln:
 | 11 ⏳ #141 offen (nach #140) | 20 | `feat/device-serial-number` | `feat: show the serial number on the device page` | Seriennummer auf Geräteseite |
 | 11 📝 #142 Draft | 21 | `refactor/runtime-data` | `refactor: keep the coordinator in the config entry` | runtime_data + Config-Entry im Coordinator |
 | 11 📝 #143 Draft | 22 | `feat/exception-translations` | `feat: translate error messages` | Fehlermeldungen en/de |
+| 12 Draft (nach #142) | 23 | `feat/number-select-entities` | `feat: add number and select entities for the charger settings` | Max. Strom, abs. max. Strom, Ladelimit, Kabelverriegelung als Entitäten |
 
-Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11), [`round-5.md`](round-5.md) (PR 12–13), [`round-6.md`](round-6.md) (PR 14–16), [`round-7.md`](round-7.md) (PR 17–18), [`round-8.md`](round-8.md) (PR 19), [`round-9.md`](round-9.md) (PR 20–22).
+Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11), [`round-5.md`](round-5.md) (PR 12–13), [`round-6.md`](round-6.md) (PR 14–16), [`round-7.md`](round-7.md) (PR 17–18), [`round-8.md`](round-8.md) (PR 19), [`round-9.md`](round-9.md) (PR 20–22), [`round-10.md`](round-10.md) (PR 23).
 
 **#122–#139 gemergt** (Upstream-`main` `1bb7aaa`). PR 19 basiert darauf (3 Commits, je 85 Tests grün auf HA 2025.11 und 2026.10).
 
