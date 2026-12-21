@@ -28,14 +28,14 @@ Regeln:
 | 9 ✅ #138 gemergt | 17 | `feat/diagnostics` | `feat: add diagnostics` | Diagnose-Download: Rohstatus als Fixture, letzte Schreibbefehle |
 | 9 ✅ #139 gemergt | 18 | `feat/entity-categories` | `feat: mark technical sensors as diagnostic` | Technische Sensoren unter «Diagnose» |
 | 10 ✅ #140 gemergt | 19 | `chore/raise-minimum-ha-version` | `chore: raise minimum Home Assistant version to 2025.11 and test it` | HA 2022.11 → 2025.11, CI testet HA 2025.11 (Mindestversion) und latest |
-| 11 ⏳ #141 offen | 20 | `feat/device-serial-number` | `feat: show the serial number on the device page` | Seriennummer auf Geräteseite |
-| 11 📝 #142 Draft | 21 | `refactor/runtime-data` | `refactor: keep the coordinator in the config entry` | runtime_data + Config-Entry im Coordinator |
-| 11 📝 #143 Draft | 22 | `feat/exception-translations` | `feat: translate error messages` | Fehlermeldungen en/de |
-| 12 Draft (nach #142) | 23 | `feat/number-select-entities` | `feat: add number and select entities for the charger settings` | Max. Strom, abs. max. Strom, Ladelimit, Kabelverriegelung als Entitäten |
+| 11 ✅ #141 gemergt | 20 | `feat/device-serial-number` | `feat: show the serial number on the device page` | Seriennummer auf Geräteseite |
+| 11 ✅ #142 gemergt | 21 | `refactor/runtime-data` | `refactor: keep the coordinator in the config entry` | runtime_data + Config-Entry im Coordinator |
+| 11 ⏳ #143 bereit (Hassfest-Fix) | 22 | `feat/exception-translations` | `feat: translate error messages` | Fehlermeldungen en/de |
+| 12 offen | 23 | `feat/number-select-entities` | `feat: add number and select entities for the charger settings` | Max. Strom, abs. max. Strom, Ladelimit, Kabelverriegelung als Entitäten; höchster Strom 16/32 A + Reconfigure |
 
 Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11), [`round-5.md`](round-5.md) (PR 12–13), [`round-6.md`](round-6.md) (PR 14–16), [`round-7.md`](round-7.md) (PR 17–18), [`round-8.md`](round-8.md) (PR 19), [`round-9.md`](round-9.md) (PR 20–22), [`round-10.md`](round-10.md) (PR 23).
 
-**#122–#140 gemergt** (Upstream-`main` `d2a79e4`). #141–#143 sind darauf rebased, PR 23 auf #142.
+**#122–#142 gemergt** (Upstream-`main` `54651b7`). #143 und PR 23 sind darauf rebased. #143: Platzhalter in Übersetzungen ohne einfache Anführungszeichen (Hassfest). HACS-Fehler «issues/topics» betrifft nur den Fork.
 
 Direktlink-Muster zum Eröffnen:
 `https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:<branch>?expand=1`
