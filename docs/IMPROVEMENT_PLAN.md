@@ -16,7 +16,7 @@ Referenzen: [HA Integration Quality Scale](https://contributors.home-assistant.i
 |---|---|---|
 | Code | ~950 Zeilen, `sensor` + `switch`, 4 Services, Config-Flow **und** YAML | 1 Modul, synchron (`requests`), API v1 |
 | Tests | keine | 2 Testdateien (nose2) |
-| CI | hassfest, CodeQL (läuft nie: Branch `master` statt `main`), `checkout@v2` | Python 3.8, `checkout@v2`, nur `master` |
+| CI | hassfest, CodeQL (läuft nie: Branch `master` statt `main`), `checkout@v2` | Python 3.8, `checkout@v2`; läuft nie (Trigger `master`, Default-Branch `main`) |
 | Offen | 30 Issues, 5 PRs | 2 Issues, 2 PRs |
 
 **Maintainer-Aktivität:** Lange Pausen, aber **am 20.12.2026 aktiv** (Merge #120, Copilot-Review auf #100 angefordert). Guter Zeitpunkt für einen Anlauf – aber weiterhin nur kleine Häppchen.
@@ -123,7 +123,7 @@ Legende Aktion: **schliessen** = Kommentar mit Verweis auf Fix, Maintainer um Sc
 4. Titel im bestehenden Stil: `fix: …`, `feat: …`, `refactor: …`, `chore: …`, `ci: …`, `test: …`, `docs: …`.
 5. PR-Beschreibung: Problem → Lösung → User-Auswirkung (Breaking? Migration?) → Test → verlinkte Issues.
 6. Rückwärtskompatibilität: `unique_id`-Format `{name}_{attr}`, Service-Namen/-Parameter, Library-API bleiben.
-7. Jeder PR basiert auf `upstream/main` (Library: `upstream/master`), unabhängig mergebar; Abhängigkeiten explizit nennen.
+7. Jeder PR basiert auf `upstream/main` (gilt auch für die Library), unabhängig mergebar; Abhängigkeiten explizit nennen.
 8. Max. 2 offene PRs pro Repo gleichzeitig.
 
 ### Branch-Konvention
@@ -149,7 +149,7 @@ Ein Branch = ein PR. Gleiche Namen in beiden Repos vermeiden (Library-Branches i
 | Int | `ci/update-workflows` | `checkout@v4`, CodeQL v3 + Branch `main`, HACS-Action |
 | Int | `chore/modernize-hacs-json` | `domains` entfernen, `homeassistant`-Mindestversion |
 | Int | `test/pytest-setup` | `pytest-homeassistant-custom-component`, Smoke-Test Config-Flow, Workflow |
-| Lib | `ci/modernize-workflow` | Python 3.12/3.13-Matrix, `checkout@v4`, pytest statt nose2 |
+| Lib | `ci/modernize-workflow` | Trigger auf `main`, Python 3.12/3.13-Matrix, `checkout@v4`, pytest statt nose2 |
 | Lib | `chore/packaging-pyproject` | `pyproject.toml`, `requests>=2.31` (ersetzt PR 15), Release via GitHub Actions + PyPI Trusted Publishing (→ dependency-transparency) |
 
 ### Phase 2 – Integration: Sofort-Bugfixes (unabhängig von Library)
