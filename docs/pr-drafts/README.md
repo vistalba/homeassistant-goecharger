@@ -25,8 +25,10 @@ Regeln:
 | 8 📝 #135 Draft | 14 | `feat/config-flow-validation` | `feat: check the charger in the config flow` | Verbindung prüfen, Seriennummer als unique_id |
 | 8 📝 #136 Draft | 15 | `refactor/base-entity-device-info` | `refactor: base entity with firmware and link in device info` | Firmware + Link auf Geräteseite |
 | 8 📝 #137 Draft | 16 | `feat/service-validation` | `feat: report invalid service calls to the caller` | Fehlermeldungen statt stillem Log |
+| 9 Draft | 17 | `feat/diagnostics` | `feat: add diagnostics` | Diagnose-Download mit Rohstatus, anonymisiert |
+| 9 Draft | 18 | `feat/entity-categories` | `feat: mark technical sensors as diagnostic` | Technische Sensoren unter «Diagnose» |
 
-Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11), [`round-5.md`](round-5.md) (PR 12–13), [`round-6.md`](round-6.md) (PR 14–16).
+Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11), [`round-5.md`](round-5.md) (PR 12–13), [`round-6.md`](round-6.md) (PR 14–16), [`round-7.md`](round-7.md) (PR 17–18).
 
 **Alle 11 Integration-PRs gemergt** (Upstream-`main` `d08f993`, 22 Tests grün). Phase 1+2 abgeschlossen.
 
