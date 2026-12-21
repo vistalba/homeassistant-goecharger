@@ -83,6 +83,15 @@ Legende Aktion: **schliessen** = Kommentar mit Verweis auf Fix, Maintainer um Sc
 | PR 15 (dependabot) | `requests` 2.22 → 2.31 (Security) | Ersetzen durch `chore/packaging-pyproject` (Mindestversion statt Pin) |
 | PR 17 (veista) | `amx` + Massen-Reformat | Inhalt in `feat/map-amx-status` übernehmen (Co-Author), Reformat weglassen |
 
+### 2.5 Befunde aus echten Daten (`tools/fixtures/`)
+
+| Aufnahme | Befund | Folge |
+|---|---|---|
+| v3, FW 60.6, idle | Kein `tmp`/`tma` im Status → Library meldet **alle Temperaturen als 0 °C** (falsch statt «unbekannt») | `lib: fix/missing-temperature-values` (→ `None`), Integration zeigt dann «unknown» |
+| v3, FW 60.6, idle | Spannungen kommen als Float (234.67), Library schneidet auf `int` ab (234) | niedrige Priorität, Library |
+| v3, FW 60.6, idle | `amx = 0` (nicht gesetzt), `amp = 6` | Basis für Analyse #84/#95 – Aufnahme beim Laden mit gesetztem `amx` nötig |
+| v3, FW 60.6, idle | Feld `fsp` vorhanden (Phasenumschaltung?) | prüfen, ob #49 via API v1 auf v3 möglich ist |
+
 ## 3. Eigene Code-Befunde (zusätzlich zu den Issues)
 
 | # | Ort | Problem | Branch |
