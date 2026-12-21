@@ -20,8 +20,10 @@ Regeln:
 | 5 ✅ #130 gemergt | 9 | `fix/service-handler-name-errors` | `fix: NameErrors in error paths of services and sensor setup` | Fehlerpfade der Services |
 | 5 ✅ #131 gemergt | 10 | `fix/cable-lock-mode-string-input` | `fix: cable lock mode 1 ignored when passed as string` | Kabelverriegelung |
 | 6 ✅ #132 gemergt | 11 | `fix/blocking-call-in-setup` | `fix: avoid blocking HTTP request in the event loop` | Blockierender Aufruf beim Start |
+| 7 | 12 | `refactor/per-entry-coordinator` | `refactor: one data update coordinator per charger` | «Nicht verfügbar» statt alter Werte, Log einmal statt alle 20 s, Scan-Intervall wirkt |
+| 7 (nach 12) | 13 | `feat/sensor-state-classes` | `feat: add state class to measurement sensors` | Langzeitstatistik für Spannung, Strom, Leistung, Temperatur |
 
-Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11).
+Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11), [`round-5.md`](round-5.md) (PR 12–13).
 
 **Alle 11 Integration-PRs gemergt** (Upstream-`main` `d08f993`, 22 Tests grün). Phase 1+2 abgeschlossen.
 
