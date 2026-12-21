@@ -53,7 +53,7 @@ https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
 
 ## Problem
 
-Each charger creates 51 entities. Technical details like contactor states or the time zone offset end up on automatically generated dashboards next to the charging status and power.
+Each charger creates 50 entities. Technical details like contactor states or the time zone offset end up on automatically generated dashboards next to the charging status and power.
 
 ## Change
 
