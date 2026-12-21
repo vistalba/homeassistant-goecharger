@@ -1,6 +1,6 @@
 # Runde 10 – Number- und Select-Entitäten (Integration)
 
-Baut auf #142 (runtime_data) und damit auf #140 auf. Konfliktfrei zu #141 und #143; alles zusammen 105 Tests grün auf HA 2025.11 und 2026.10.
+Baut auf #142 (runtime_data) und damit auf #140 auf. Konfliktfrei zu #141 und #143; alles zusammen 122 Tests grün auf HA 2025.11 und 2026.10.
 Als **Draft** eröffnen; nach dem Merge von #140 und #142 rebase ich. Falls #143 vorher gemergt ist, stelle ich die neue Fehlermeldung beim Rebase auf dessen Übersetzung um.
 
 Direktlink:
@@ -25,8 +25,8 @@ New entities for each charger (UI and YAML):
 
 | Entity | Type | Writes | Range |
 |---|---|---|---|
-| `number.goecharger_<name>_max_current` | number (slider) | `amx` (temporary, no flash write – same as `set_max_current`) | 6 A up to the absolute max current |
-| `number.goecharger_<name>_absolute_max_current` | number, configuration | `ama` | 6–32 A |
+| `number.goecharger_<name>_max_current` | number (slider) | `amx` (temporary, no flash write – same as `set_max_current`) | 6 A up to the lowest of: absolute max current, cable coding (`cbl`), 16 A with the 16 A adapter |
+| `number.goecharger_<name>_absolute_max_current` | number, configuration | `ama` | 6–16 A; 6–32 A if the charger already reports more than 16 A |
 | `number.goecharger_<name>_charge_limit` | number | `dwo` | 0–100 kWh in 0.1 kWh steps, 0 = no limit |
 | `select.goecharger_<name>_cable_lock_mode` | select, configuration | `ust` | locked while a car is connected / unlock when charging is finished / always locked |
 
@@ -34,6 +34,15 @@ New entities for each charger (UI and YAML):
 - The select options are translated (English, German).
 - Writes are listed in the diagnostics (`last_writes`), like the services.
 - A connection error is reported to the caller (`HomeAssistantError`).
+
+### Current limits
+
+The entities should not offer currents a charger does not support (e.g. 17–32 A on an 11 kW model). API v1 does not report whether a charger is an 11 kW (16 A) or a 22 kW (32 A) model, so:
+
+- **Absolute max current:** up to 16 A. Up to 32 A only if the charger already reports an absolute max current above 16 A, which only a 22 kW model can. A 22 kW charger that is currently set to 16 A or less can be raised above 16 A once with the existing `set_absolute_max_current` service (unchanged, still 6–32 A).
+- **Max current:** up to the absolute max current, the current coding of the connected cable and 16 A when the 16 A adapter is connected, whichever is lowest.
+
+Values above the limit are rejected by Home Assistant before anything is sent to the charger.
 
 ## Compatibility
 
@@ -44,7 +53,8 @@ Known limitation, same as the `set_max_current` service: on hardware v2 with fir
 ## Testing
 
 `tests/test_number_select.py`:
-- values and limits from recorded charger data (max current limited by the absolute max current)
+- values and limits from recorded charger data
+- current limits for 16 A and 32 A chargers, cable coding and adapter; values above the limit are rejected without a write
 - each number and each select option writes the expected parameter (`amx`, `ama`, `dwo`, `ust`)
 - entity categories and unique IDs
 - connection error
