@@ -56,7 +56,7 @@ https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
 **Titel**
 
 ```
-test: add pytest setup with first config flow and setup tests
+test: add pytest setup with tests based on recorded charger data
 ```
 
 **Beschreibung**
@@ -64,17 +64,18 @@ test: add pytest setup with first config flow and setup tests
 ```markdown
 ## Why
 
-There are no automated tests yet, so every change (including dependency or Home Assistant updates) has to be checked by hand on a real charger. This PR adds the basic test setup used by most custom integrations, so that upcoming fixes can come with a regression test.
+There are no automated tests yet, so every change (including dependency or Home Assistant updates) has to be checked by hand on a real charger. This PR adds the test setup used by most custom integrations, with data recorded from a real charger, so upcoming fixes can come with a regression test.
 
 ## Change
 
 No changes to the integration code. Adds:
 
-- `requirements_test.txt`: `pytest-homeassistant-custom-component` (pinned) and `goecharger`
-- `pytest.ini`
-- `tests/`: the goecharger library is mocked (sample status taken from the library's own tests), so no charger or network is needed
+- `requirements_test.txt` (`pytest-homeassistant-custom-component`, pinned, and `goecharger`), `pytest.ini`
+- `tests/fixtures/`: four `/status` responses recorded on a hardware v3 charger with firmware 60.6 (anonymized): idle, car connected, charging on one phase at 6 A, charging on three phases at 10 A
+- `tests/`: only the HTTP layer is mocked, so the goecharger library parses the recorded responses exactly like real ones
   - `test_config_flow.py`: the user step shows the form and creates an entry
-  - `test_init.py`: a config entry loads and creates the `car_status` / `energy_total` sensors and the `allow_charging` switch
+  - `test_init.py`: the entry loads; car status, the `allow_charging` switch, currents, power and contactor states match the recorded data
+- `script/record_status.py`: records and anonymizes a `/status` response (serial number, Wi-Fi name/keys, RFID cards and MQTT credentials are replaced). Users with other hardware/firmware can contribute recordings this way, e.g. for #84.
 - `.github/workflows/tests.yaml`: runs `pytest` on push and pull requests
 
 The tests describe the current behaviour, they do not change it.
@@ -88,9 +89,9 @@ The tests describe the current behaviour, they do not change it.
 
 None. Nothing under `custom_components/` changes.
 
-## Testing
+## Side note on #84
 
-Workflow run on my fork: https://github.com/vistalba/homeassistant-goecharger/actions/runs/50799231925
+The recordings show that on hardware v3 / firmware 60.6, `goecharger.set_max_current` (which sets `amx`) works: `amx` and `amp` both changed to 10 and the car charged with 9.6 A. #84 therefore seems limited to hardware v2 with firmware 042.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
