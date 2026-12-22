@@ -1,16 +1,14 @@
 # Runde 14 – Umstellung auf aiogoecharger (PR 32)
 
-Basis: PR 31 `chore/goecharger-0.2.1` (`2b0773a`). Ein neuer Commit.
+Basis: Upstream-`main` `80fa82f` (enthält #152–#155). Ein Commit.
 
 | Nr. | Branch | Baut auf | Commit |
 |---|---|---|---|
-| 32 | `feat/aiogoecharger` | 31 | `7c98d73` |
+| 32 | `feat/aiogoecharger` | `main` | `49b6a40` |
 
-Tests: 226 grün auf HA 2025.11 und 2026.10, mit `aiogoecharger` 0.1.0 von PyPI.
+Tests: 241 grün auf HA 2025.11 und 2026.10, mit `aiogoecharger` 0.1.0 und `goecharger` 0.2.1 von PyPI. Beim Rebase angepasst: Diagnose eines nicht geladenen Eintrags (#155) fragt den Charger über `aiogoecharger` ab.
 
-**Vorgehen:** Als **Draft** eröffnen. Die Frage an cathiele steht oben im Text. Auf «Ready for review» erst, wenn er sich für einen Weg entschieden hat und PR 31 gemergt ist (danach rebase ich diesen Branch).
-
-Die CI schlägt fehl, bis `goecharger` 0.2.1 auf PyPI ist (PR 31). `aiogoecharger` 0.1.0 ist auf PyPI. In der Zeile «Depends on» die Nummer von PR 31 eintragen.
+**Vorgehen:** Als **Draft** eröffnen. Die Frage an cathiele steht oben im Text. Auf «Ready for review» erst, wenn er sich für einen Weg entschieden hat. Alle Pakete sind auf PyPI, die CI sollte grün sein.
 
 Direktlink:
 `https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:feat/aiogoecharger?expand=1`
@@ -22,7 +20,7 @@ Direktlink:
 **Titel:** `feat: use the asynchronous library aiogoecharger`
 
 ```markdown
-> Draft: depends on #<PR 31> – only the last commit is new. Uses `aiogoecharger` 0.1.0 from PyPI.
+> Draft: uses `aiogoecharger` 0.1.0 from PyPI.
 
 > **Question before review:** do you want this change at all? It replaces `goecharger` with a new library, [`aiogoecharger`](https://github.com/vistalba/aiogoecharger) ([PyPI](https://pypi.org/project/aiogoecharger/), MIT, 100 % test coverage, published with Trusted Publishing). It is the base for the API v2: temperatures with firmware 60.x, detection of 11/22 kW, later phase switching. Possible ways:
 > 1. **The library stays with me.** I maintain and release it; you only review the integration.
@@ -41,7 +39,7 @@ Direktlink:
 - `goecharger` → `aiogoecharger` 0.1.0 (https://github.com/vistalba/aiogoecharger), which uses the HTTP session of Home Assistant.
 - Still the local HTTP API v1, with the same requests as before. API v2 follows in a separate PR.
 - `status.py` turns the status of `aiogoecharger` into the values of the sensors: same keys, texts, units and rounding as before.
-- Diagnostics read the raw status through the library; the recorded writes show the new method names (`async_set_current(10)`).
+- Diagnostics read the raw status through the library, also for a charger that is not set up (#155); the recorded writes show the new method names (`async_set_current(10)`).
 - `loggers` in the manifest: debug logging also logs `aiogoecharger`.
 
 `goecharger` stays a test requirement only, for `tests/test_status.py`.
@@ -57,7 +55,7 @@ Entity IDs, states, units and services stay the same. Two small differences:
 - `tests/test_status.py`: for all recorded fixtures (firmware 033 to 60.6), further variants, missing keys and 500 random measurements, the sensor values equal those of `goecharger` 0.2.1 (value and type).
 - The tests replace only the HTTP session; `aiogoecharger` sends real requests and parses the recorded answers. A setting changes the simulated status, as on the charger.
 - New tests: rejected setting, answer without the state of the car (config flow and coordinator), rounding of the charge limit.
-- 226 tests pass on HA 2025.11 and 2026.10.
+- 241 tests pass on HA 2025.11 and 2026.10.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 

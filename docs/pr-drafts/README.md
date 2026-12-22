@@ -39,8 +39,8 @@ Regeln:
 | 13 ✅ #149 gemergt | 28 | `feat/yaml-import` | `feat: import chargers from configuration.yaml into the UI` | YAML → Config-Entries, Repair-Issues |
 | 13 ✅ #150 gemergt | 29 | `docs/readme-user-guide` | `docs: rewrite the README as a user guide` | README komplett neu |
 | 14 ✅ #151 gemergt | 30 | `feat/disabled-by-default` | `feat: disable rarely needed diagnostic sensors by default` | Gold: entity-disabled-by-default |
-| 15 ⏳ Draft bis PyPI-Release | 31 | `chore/goecharger-0.2.1` | `chore: update goecharger to 0.2.1` | Dezimalstellen, Temperatur «unbekannt» statt 0 °C, Fixes #60 |
-| 16 ⏳ Draft, baut auf 31 | 32 | `feat/aiogoecharger` | `feat: use the asynchronous library aiogoecharger` | Platinum: async-dependency; Werte unverändert |
+| 15 ✅ #152 gemergt | 31 | `chore/goecharger-0.2.1` | `chore: update goecharger to 0.2.1` | Dezimalstellen, Temperatur «unbekannt» statt 0 °C, Fixes #60 |
+| 16 ⏳ Draft, Frage an Maintainer | 32 | `feat/aiogoecharger` | `feat: use the asynchronous library aiogoecharger` | Platinum: async-dependency; Werte unverändert |
 | 17 ⏳ #153 offen | 33 | `fix/sensor-display-precision` | `fix: show voltages and currents with fitting decimals` | Volt und gemessene Ströme 2 Dezimalstellen, Strom-Einstellungen 0 |
 | 18 ⏳ offen | 34 | `fix/refresh-after-setting` | `fix: show a changed setting at once, also several in a row` | Zweite Änderung innert 10 s wurde erst nach 10 s angezeigt |
 | 19 ⏳ offen | 35 | `fix/diagnostics-not-loaded` | `fix: diagnostics of a charger that is not set up` | Diagnose eines nicht eingerichteten Chargers: HTTP 500 |
