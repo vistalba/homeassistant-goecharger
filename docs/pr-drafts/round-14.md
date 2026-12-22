@@ -6,13 +6,11 @@ Basis: PR 31 `chore/goecharger-0.2.1` (`2b0773a`). Ein neuer Commit.
 |---|---|---|---|
 | 32 | `feat/aiogoecharger` | 31 | `7c98d73` |
 
-Tests: 226 grün auf HA 2025.11 und 2026.10, mit `aiogoecharger` vom Branch `feat/async-client`.
+Tests: 226 grün auf HA 2025.11 und 2026.10, mit `aiogoecharger` 0.1.0 von PyPI.
 
-**Vorgehen:** Als **Draft** eröffnen. Auf «Ready for review» erst, wenn:
-1. PR 31 gemergt ist (danach rebase ich diesen Branch), und
-2. `aiogoecharger` 0.1.0 auf PyPI ist (siehe [`aiogoecharger.md`](aiogoecharger.md)).
+**Vorgehen:** Als **Draft** eröffnen. Die Frage an cathiele steht oben im Text. Auf «Ready for review» erst, wenn er sich für einen Weg entschieden hat und PR 31 gemergt ist (danach rebase ich diesen Branch).
 
-Bis dahin schlägt die CI fehl (Pakete nicht auf PyPI). In der Zeile «Depends on» die Nummer von PR 31 eintragen (oder mir geben).
+Die CI schlägt fehl, bis `goecharger` 0.2.1 auf PyPI ist (PR 31). `aiogoecharger` 0.1.0 ist auf PyPI. In der Zeile «Depends on» die Nummer von PR 31 eintragen.
 
 Direktlink:
 `https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:feat/aiogoecharger?expand=1`
@@ -26,9 +24,11 @@ Direktlink:
 ```markdown
 > Draft: depends on #<PR 31> – only the last commit is new. Uses `aiogoecharger` 0.1.0 from PyPI.
 
-> **Question before review:** do you want this change at all? It replaces `goecharger` with a new library, `aiogoecharger` (my repository, published on PyPI with Trusted Publishing, MIT, 100 % test coverage). It is the base for the API v2 (temperatures with firmware 60.x, 11/22 kW detection, phase switching later). If you prefer, I can:
-> - move the library to a neutral place or add you as a maintainer of the repository and on PyPI, or
-> - keep `goecharger` and only fix it further.
+> **Question before review:** do you want this change at all? It replaces `goecharger` with a new library, [`aiogoecharger`](https://github.com/vistalba/aiogoecharger) ([PyPI](https://pypi.org/project/aiogoecharger/), MIT, 100 % test coverage, published with Trusted Publishing). It is the base for the API v2: temperatures with firmware 60.x, detection of 11/22 kW, later phase switching. Possible ways:
+> 1. **The library stays with me.** I maintain and release it; you only review the integration.
+> 2. **You become a co-maintainer** of the repository and of the PyPI project, so either of us can release.
+> 3. **You take it over:** I transfer the repository to you and make you owner on PyPI (you would then add your own trusted publisher). Then it is maintained like `goecharger` today.
+> 4. **No new library:** keep `goecharger` and only fix it further. The API v2 would then not come to this integration.
 >
 > Just tell me which way you prefer before you spend time on the review.
 
