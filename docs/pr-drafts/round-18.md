@@ -1,19 +1,19 @@
 # Runde 18 – Dependabot, Library 0.2.0 und weitere Funktionen der API v2 (PR 43–52)
 
-Basis: upstream `main` `e52bd78` (#160 gemergt). PR 44–52 sind eine Kette auf PR 42 (#163), ein Commit pro Branch. PR 43 (Dependabot) ist unabhängig.
+Basis: upstream `main` `5739103` (#161, #164 gemergt). PR 44–52 sind eine Kette auf PR 42 (#163), ein Commit pro Branch. PR 43 (Dependabot) ist unabhängig.
 
 | Nr. | Branch | Baut auf | Commit |
 |---|---|---|---|
 | 43 | `chore/dependabot` | main | `ab4b79f` |
-| 44 | `fix/charging-reasons-fw60.4` | 42 (#163) | `fc7f9cc` |
-| 45 | `chore/aiogoecharger-0.2.0` | 44 | `36828d5` |
-| 46 | `feat/charging-mode` | 45 | `ca409ec` |
-| 47 | `feat/eco-max-price` | 46 | `3749529` |
-| 48 | `feat/pv-surplus` | 47 | `f1de152` |
-| 49 | `feat/charging-details` | 48 | `9ea2c16` |
-| 50 | `feat/energy-by-source` | 49 | `46acff9` |
-| 51 | `feat/cable-lock-status` | 50 | `f3809ea` |
-| 52 | `feat/wifi-signal-grid-frequency` | 51 | `edec21f` |
+| 44 | `fix/charging-reasons-fw60.4` | 42 (#163) | `5526365` |
+| 45 | `chore/aiogoecharger-0.2.0` | 44 | `301a312` |
+| 46 | `feat/charging-mode` | 45 | `f874941` |
+| 47 | `feat/eco-max-price` | 46 | `5cf3459` |
+| 48 | `feat/pv-surplus` | 47 | `f2a8237` |
+| 49 | `feat/charging-details` | 48 | `9bf7e82` |
+| 50 | `feat/energy-by-source` | 49 | `5af4a6f` |
+| 51 | `feat/cable-lock-status` | 50 | `235bcda` |
+| 52 | `feat/wifi-signal-grid-frequency` | 51 | `cefc45d` |
 
 Library `vistalba/aiogoecharger`: Branch `feat/v2-modes-and-sensors` (`88e6978`), Version 0.2.0.
 
