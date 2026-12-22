@@ -1,6 +1,6 @@
 # Konzept: `aiogoecharger` und API v2
 
-Stand: 2026-12-22 · Status: Library umgesetzt (Branch `feat/async-client` in `vistalba/aiogoecharger`), Integration offen
+Stand: 2026-12-22 · Status: Library umgesetzt (Branch `feat/async-client` in `vistalba/aiogoecharger`), Integration I1 umgesetzt (Branch `feat/aiogoecharger`, PR 32)
 
 ## Ziel
 
