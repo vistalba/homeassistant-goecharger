@@ -4,15 +4,15 @@ Basis: PR 32 `feat/aiogoecharger` (#156, `49b6a40`). Kette mit einem Commit pro 
 
 | Nr. | Branch | Baut auf | Commit |
 |---|---|---|---|
-| 36 | `feat/api-v2` | 32 | `cbe461f` |
-| 37 | `feat/detect-max-current` | 36 | `7207e35` |
-| 38 | `test/end-to-end` | 37 | `34049ec` |
-| 39 | `feat/device-model-restart` | 38 | `261dfed` |
-| 40 | `feat/phase-switching` | 39 | `a6a0567` |
-| 41 | `feat/force-charging` | 40 | `863a5ca` |
-| 42 | `feat/charging-reason` | 41 | `9f5e2ad` |
+| 36 | `feat/api-v2` | 32 | `fce5d2c` |
+| 37 | `feat/detect-max-current` | 36 | `0a45177` |
+| 38 | `test/end-to-end` | 37 | `1dca806` |
+| 39 | `feat/device-model-restart` | 38 | `25e6ad9` |
+| 40 | `feat/phase-switching` | 39 | `245beee` |
+| 41 | `feat/force-charging` | 40 | `2f7cbcf` |
+| 42 | `feat/charging-reason` | 41 | `c824e89` |
 
-Tests: Unit-Tests auf jedem Branch grün auf HA 2025.11 und 2026.10 (252 / 256 / 256 / 259 / 268 / 277 / 281). End-to-end-Test ab PR 38 in GitHub Actions auf beiden HA-Versionen. Ruff: keine neuen Meldungen gegenüber der Basis. Der Test-Branch `test/aiogoecharger-v2` hat denselben Code wie PR 42 (nur die Test-Version im Manifest).
+Tests: Unit-Tests auf jedem Branch grün auf HA 2025.11 und 2026.10 (253 / 257 / 257 / 260 / 269 / 278 / 282). End-to-end-Test ab PR 38 in GitHub Actions auf beiden HA-Versionen. Ruff: keine neuen Meldungen gegenüber der Basis. Der Test-Branch `test/aiogoecharger-v2` hat denselben Code wie PR 42 (nur die Test-Version im Manifest).
 
 **Status: ⏳ alle als Draft eröffnet: #157 (36) … #163 (42), warten auf cathieles Antwort in #156.**
 
@@ -45,7 +45,7 @@ The integration only uses the local HTTP API v1. Chargers with firmware 60.x sen
   - *The charger also has the API v2*: for chargers added before this setting; fix flow *Automatic* or *Keep the API v1*.
   - *The API … does not answer*: the chosen API is disabled in the go-e app but the other one answers; disappears when it answers again, fix flow to switch.
 - Config flow: error *API not supported* when the chosen API does not answer but the other one does.
-- Diagnostics: API in use; the raw status of the API v2 is anonymized (Wi-Fi, cards, cloud URLs, serial number).
+- Diagnostics: API in use; the raw status of the API v2 is anonymized (Wi-Fi incl. MAC addresses, cards, cloud URLs, serial number).
 - README: API v1 and API v2, charge limit with both APIs, repairs.
 
 ## Compatibility
@@ -56,7 +56,7 @@ The integration only uses the local HTTP API v1. Chargers with firmware 60.x sen
 ## Testing
 
 - New `tests/test_api_version.py`: two chargers with different APIs, every setting, forced API not answering (config flow and repair), repairs and fix flows, legacy entries, YAML import, a recorded API v2 status (hardware v4, firmware 60.6).
-- 252 tests pass on HA 2025.11 and 2026.10.
+- 253 tests pass on HA 2025.11 and 2026.10.
 - Tested on a real charger (hardware v4, firmware 60.6) with API v1 and v2.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
@@ -90,7 +90,7 @@ API v1: unchanged. API v2: the upper limit of the number entities follows the ch
 ## Testing
 
 - Variant × setting × API in `tests/test_api_version.py` (11 kW with setting 32 A → 16 A, 22 kW with setting 16 A → 32 A, API v1 uses the setting).
-- 256 tests pass on HA 2025.11 and 2026.10.
+- 257 tests pass on HA 2025.11 and 2026.10.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
@@ -155,7 +155,7 @@ New entity with the API v2 only. Nothing changes with the API v1.
 ## Testing
 
 - `tests/test_device_model_restart.py`; end-to-end: model, restart (the simulated charger is unavailable for 3 s), no repair afterwards.
-- 259 tests pass on HA 2025.11 and 2026.10.
+- 260 tests pass on HA 2025.11 and 2026.10.
 
 Refs #40
 
@@ -190,7 +190,7 @@ New entity with the API v2 only.
 ## Testing
 
 - `tests/test_phase_switching.py`; end-to-end: 1 phase (L2 without current, power of 1 phase), 3 phases, forced 3 phases ignores a car on 1 phase, automatic follows the charger.
-- 268 tests pass on HA 2025.11 and 2026.10.
+- 269 tests pass on HA 2025.11 and 2026.10.
 
 Fixes #49
 
@@ -223,7 +223,7 @@ New entity with the API v2 only. The switch is unchanged.
 ## Testing
 
 - `tests/test_force_charging.py`; end-to-end: off stops charging, on charges, switch off/on sets off/neutral.
-- 277 tests pass on HA 2025.11 and 2026.10.
+- 278 tests pass on HA 2025.11 and 2026.10.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
@@ -254,7 +254,7 @@ New entity with the API v2 only.
 ## Testing
 
 - `tests/test_charging_reason.py`; end-to-end: default, forced off, back to default.
-- 281 tests pass on HA 2025.11 and 2026.10.
+- 282 tests pass on HA 2025.11 and 2026.10.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
