@@ -24,7 +24,7 @@ Direktlink:
 **Titel:** `feat: use the asynchronous library aiogoecharger`
 
 ```markdown
-> Draft: depends on #<PR 31> – only the last commit is new. Needs `aiogoecharger` 0.1.0 on PyPI; until then the CI fails.
+> Draft: depends on #<PR 31> – only the last commit is new. Uses `aiogoecharger` 0.1.0 from PyPI.
 
 > **Question before review:** do you want this change at all? It replaces `goecharger` with a new library, `aiogoecharger` (my repository, published on PyPI with Trusted Publishing, MIT, 100 % test coverage). It is the base for the API v2 (temperatures with firmware 60.x, 11/22 kW detection, phase switching later). If you prefer, I can:
 > - move the library to a neutral place or add you as a maintainer of the repository and on PyPI, or

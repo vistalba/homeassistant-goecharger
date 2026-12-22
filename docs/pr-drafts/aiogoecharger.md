@@ -1,5 +1,7 @@
 # PR-Entwurf – Library `vistalba/aiogoecharger`
 
+**Status: ✅ #1 gemergt, v0.1.0 auf PyPI (22.12.2026).** PR 32 kann eröffnet werden, sobald PR 31 gemergt ist; Tests mit dem PyPI-Paket: 226 grün.
+
 Eigenes Repo: du eröffnest und mergst selbst. Danach Release auf PyPI, erst dann kann die Integration umgestellt werden (PR 32, [`round-14.md`](round-14.md)).
 
 | Nr. | Branch | Baut auf | Commits |
