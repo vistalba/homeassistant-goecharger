@@ -24,7 +24,8 @@ Published on PyPI.
 - Typed results: `ChargerStatus` and enums, not raw values.
 - A key the charger does not send is `None`: older firmware keeps working.
 - The caller passes the `aiohttp` session.
-- Values stay compatible with the old library `goecharger` (parity test).
+- Values and requests stay stable; the integration checks its values with
+  its own tests.
 - **No breaking changes (preferred).** Public fields, methods, enums and
   their values stay. A breaking change needs a specific reason and explicit
   approval; it then needs a new major version (minor while below 1.0) and

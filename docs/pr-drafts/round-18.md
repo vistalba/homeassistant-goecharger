@@ -416,3 +416,40 @@ New values and settings of the API v2. All additions; nothing changes for existi
 
 New enums: `LogicMode`, `CableUnlockStatus`.
 ```
+
+---
+
+## Library – `vistalba/aiogoecharger`: `chore/remove-parity-test`
+
+Ersetzt den Dependabot-PR #6 (goecharger 0.0.16 → 0.1.0): #6 **ohne Merge schliessen**, mit Kommentar «Replaced by #<PR>: the parity test and goecharger are removed.» Unabhängig von `feat/v2-modes-and-sensors` (kein Konflikt), Commit `aacd4e2`, Basis `main`.
+
+**Titel:** `chore: remove the parity test with the old library goecharger`
+
+```markdown
+Replaces #6.
+
+## Problem
+
+`tests/test_parity.py` compares every result with the old library `goecharger` 0.0.16. It was the safety net for the switch of the integration to `aiogoecharger`, which is done (cathiele/homeassistant-goecharger#156). It compares with an outdated version (the integration last used 0.2.1, and checks its values against it itself), keeps `goecharger` and `requests` as development dependencies, and makes Dependabot propose updates of a library that is not used (#6).
+
+## Change
+
+- Remove `tests/test_parity.py` and `tests/legacy.py`.
+- Remove `goecharger` and `requests` from the development dependencies, and the mypy override for `goecharger`.
+- What the parity test checked is now tested on its own in `tests/test_client.py`:
+  - every request of the API v1, byte by byte (29 cases, with the intentional fixes: `lse` instead of `r2x`, charge limit rounded instead of cut off)
+  - values out of range raise `ValueError` and send nothing
+- README: the list of intentional differences to `goecharger` stays.
+
+## Compatibility
+
+Tests and development dependencies only; the published package does not change.
+
+## Testing
+
+198 tests, 100 % coverage, ruff, mypy (strict); Python 3.13 and 3.14, aiohttp 3.10.11 and latest.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
+```
