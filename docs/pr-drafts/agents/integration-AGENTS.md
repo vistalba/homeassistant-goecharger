@@ -21,9 +21,39 @@ with HACS.
 
 ## Principles
 
-- **No breaking changes.** Entity IDs, unique IDs, services, YAML
-  configuration and states stay as they are. Add, do not rename or remove.
-- Lowest supported Home Assistant: 2025.11. Test with it and with the latest.
+### No breaking changes (preferred)
+
+- Avoid breaking changes whenever possible: entity IDs, unique IDs,
+  services, YAML configuration, options and states stay as they are. Add,
+  do not rename or remove.
+- A breaking change needs a specific reason and must be **explicitly
+  approved** by the maintainer before it is implemented.
+- An approved breaking change MUST be named in all three places:
+  - the PR title, e.g. `feat!: BREAKING CHANGE - remove the YAML import`
+  - the PR description, in a `## Breaking change` section: what breaks, why,
+    and what users have to do
+  - the changelog / release notes
+
+### Lowest supported Home Assistant
+
+- Rule of thumb: the current release minus about one year (in 2026.12 the
+  lowest is 2025.11 or 2025.12).
+- Test with the lowest supported version and with the latest
+  (`requirements_test_min.txt` and `requirements_test.txt`).
+- Raise it regularly, in its own `chore:` PR, and remove the code that was
+  only needed for older versions. This keeps the code current and clean.
+
+### No drive-by fixes
+
+- Found an unrelated problem while working on something else? Do not fix it
+  in the same change.
+- Report it (in the PR or as an issue) and decide whether and when to fix
+  it. If it is fixed, then in its own commit and, where it makes sense, its
+  own PR.
+- One PR does one thing; that keeps reviews short and reverts safe.
+
+### Other
+
 - No protocol code here: requests and parsing belong in `aiogoecharger`.
 - Values that only the API v2 has: create the entity only with the API v2
   (and if the charger reports the value), remove it otherwise.
