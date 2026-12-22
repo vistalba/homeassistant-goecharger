@@ -1,6 +1,6 @@
 # Konzept: `aiogoecharger` und API v2
 
-Stand: 2026-12-22 · Status: Entwurf
+Stand: 2026-12-22 · Status: Library umgesetzt (Branch `feat/async-client` in `vistalba/aiogoecharger`), Integration offen
 
 ## Ziel
 
@@ -15,7 +15,7 @@ Stand: 2026-12-22 · Status: Entwurf
 |---|---|
 | Repo | Fork `vistalba/goecharger`, umbenannt in `vistalba/aiogoecharger` (GitHub leitet die alte URL weiter, die Historie bleibt) |
 | Paket / Modul | `aiogoecharger` / `aiogoecharger` (kein Konflikt mit dem Modul `goecharger`) |
-| Lizenz | Apache-2.0 wie bisher, cathiele bleibt als ursprünglicher Autor genannt |
+| Lizenz | MIT wie bisher, cathiele bleibt als ursprünglicher Autor genannt |
 | Release | GitHub Release → Workflow → PyPI per **Trusted Publishing** (kein Token-Secret) |
 | Versionen | SemVer: `0.1.0` = v1, `0.2.0` = v2, `1.0.0` sobald die Integration stabil darauf läuft |
 
@@ -128,3 +128,12 @@ Jeder Schritt ist ein eigener PR. Kein Schritt ändert Entity-IDs, Unique-IDs od
 5. Integration I2–I4
 
 Quelle der API v2: <https://github.com/goecharger/go-eCharger-API-v2> (`http-en.md`, `API_KEYS_FIRMWARE/apikeys-en.md`).
+
+## Umsetzung (Stand Library)
+
+- v1 und v2 in einem Schritt umgesetzt (L1–L3), Version `0.1.0`.
+- Geprüft gegen die Doku zu v1, v2, Controller und Netzwerk.
+- `tests/test_parity.py` vergleicht jeden Aufruf von `goecharger` 0.0.16 mit `aiogoecharger` gegen denselben simulierten Charger: Requests byte-genau, alle gelesenen Werte gleich. Gewollte Abweichungen sind getestet und in der README aufgeführt.
+- **Netzwerk:** `wss` betrifft nur die Verbindungen Charger ↔ Cloud ↔ App. Lokal ist keine WebSocket dokumentiert, deshalb ist nichts nötig.
+- **go-eController:** wird erkannt und mit `GoeChargerNotSupportedError` abgelehnt.
+- **Noch offen:** echte v2-Dumps (`scripts/record_status.py`), um `psm`, die Einheit des Leistungsfaktors in `nrg` und das Layout von `pha` zu verifizieren.
