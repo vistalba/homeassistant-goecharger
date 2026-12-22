@@ -4,9 +4,9 @@ Eigenes Repo: du eröffnest und mergst selbst. Danach Release auf PyPI, erst dan
 
 | Nr. | Branch | Baut auf | Commits |
 |---|---|---|---|
-| A1 | `feat/async-client` | `main` | `335297b` … `d96d880` (5) |
+| A1 | `feat/async-client` | `main` | `335297b` … `52f2d94` (6) |
 
-Tests: 394 grün auf Python 3.13 und 3.14, aiohttp 3.10 und 3.14, Coverage 100 %, ruff und mypy strict sauber. Die CI läuft erst mit dem PR (Workflow ist noch nicht auf `main`).
+Tests: 395 grün auf Python 3.13 und 3.14, aiohttp 3.10 und 3.14, Coverage 100 %, ruff und mypy strict sauber. Die CI läuft erst mit dem PR (Workflow ist noch nicht auf `main`).
 
 **Vorgehen:**
 1. PR A1 eröffnen, CI abwarten, mergen (Merge-Commit oder Squash, beides geht).
@@ -37,6 +37,8 @@ New package `aiogoecharger`, replacing the old code of this fork:
 - typed status (`ChargerStatus`) with SI units (V, A, W, kWh, °C) and enums
 - setters check their values and the answer of the charger (`GoeChargerSetError` if the charger keeps the old value)
 - clear errors: connection, response, setting, not supported (e.g. a go-eController)
+- API v2 has no stop mode: the charger stops by kWh as soon as a charge limit is set; `StopMode.MANUAL` removes the charge limit
+- a temperature sensor that sends `null` is `None`, the others keep their value
 - `scripts/record_status.py`: records anonymized answers of a charger for tests (Python 3.8+, no dependencies)
 - packaging with `pyproject.toml` (hatchling), CI (ruff, mypy strict, pytest on Python 3.13/3.14 and the lowest aiohttp), release to PyPI with Trusted Publishing, Dependabot
 
@@ -48,7 +50,7 @@ New package name and API; `goecharger` stays as it is. The README has a migratio
 
 - `tests/test_parity.py`: `goecharger` 0.0.16 and `aiogoecharger` against the same simulated charger. All requests are byte-identical, all values equal, for every recorded answer.
 - Answers of a real charger (hardware v4, firmware 60.6), recorded via API v1 and v2 at the same moment, connected and charging: `test_v1_and_v2_agree` checks that both APIs give the same values. This confirmed the units of API v2.
-- 394 tests, coverage 100 %, ruff and mypy strict.
+- 395 tests, coverage 100 %, ruff and mypy strict.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
