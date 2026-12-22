@@ -53,6 +53,7 @@
 | `chore/dependabot` | offener PR #164 |
 | `fix/charging-reasons-fw60.4`, `chore/aiogoecharger-0.2.0`, `feat/charging-mode`, `feat/eco-max-price`, `feat/pv-surplus`, `feat/charging-details`, `feat/energy-by-source`, `feat/cable-lock-status`, `feat/wifi-signal-grid-frequency` | offene PRs #165–#173 |
 | `test/aiogoecharger-v2` | Hardware-Test (bis alles gemergt ist) |
+| `docs/agents-md` | AGENTS.md (PR offen) |
 | `claude/amazing-brahmagupta-2x5xdc` | PR-Texte und Notizen (`docs/pr-drafts/`) |
 
 Ein Branch eines offenen PRs darf nicht gelöscht werden: GitHub schliesst den PR sonst.

@@ -457,3 +457,69 @@ Tests and development dependencies only; the published package does not change.
 
 https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
 ```
+
+---
+
+## AGENTS.md
+
+Je ein Branch pro Repo, unabhängig von allen anderen PRs. `CLAUDE.md` enthält nur `@AGENTS.md` (Claude Code liest sonst AGENTS.md nicht automatisch).
+
+| Repo | Branch | Baut auf | Commit |
+|---|---|---|---|
+| `cathiele/homeassistant-goecharger` | `docs/agents-md` | `main` `7b95331` | `40bdf44` |
+| `vistalba/aiogoecharger` | `docs/agents-md` | `main` | `728e6f7` |
+
+Integration: Direktlink https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:docs/agents-md
+Library: https://github.com/vistalba/aiogoecharger/compare/main...docs/agents-md
+
+**Titel (beide):** `docs: AGENTS.md with the principles of this repository`
+
+### Integration
+
+```markdown
+## Problem
+
+The repository has no written principles. AI coding agents and new contributors have to guess the conventions: which Home Assistant versions are supported, how breaking changes are handled, how to test, and where the references are.
+
+## Change
+
+- `AGENTS.md`: references (Quality Scale, Home Assistant integration skill, developer docs, go-e API v1 and v2), principles (no breaking changes without explicit approval, lowest supported Home Assistant about one year back, no drive-by fixes, no personal data), layout, testing (unit and end-to-end tests, check the Home Assistant log) and contributions.
+- `CLAUDE.md`: points to `AGENTS.md`.
+
+## Compatibility
+
+Documentation only; no code changes.
+
+## Testing
+
+Not applicable. The paths and commands in `AGENTS.md` match the current repository.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
+```
+
+### Library
+
+```markdown
+## Problem
+
+The repository has no written principles. AI coding agents and new contributors have to guess the conventions: typed results, supported versions, how breaking changes and releases are handled.
+
+## Change
+
+- `AGENTS.md`: references (go-e API v1 and v2, Quality Scale rules for libraries, Home Assistant integration skill), principles (typed results, no breaking changes without a major/minor bump, supported versions follow Home Assistant, no drive-by fixes, no personal data in fixtures), testing (ruff, mypy strict, 100 % coverage), release and contributions.
+- `CLAUDE.md`: points to `AGENTS.md`.
+
+## Compatibility
+
+Documentation only; the published package does not change.
+
+## Testing
+
+Not applicable. The commands in `AGENTS.md` match `pyproject.toml` and the CI.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
+```
