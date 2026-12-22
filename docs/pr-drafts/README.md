@@ -39,7 +39,7 @@ Regeln:
 | 13 ✅ #149 gemergt | 28 | `feat/yaml-import` | `feat: import chargers from configuration.yaml into the UI` | YAML → Config-Entries, Repair-Issues |
 | 13 ✅ #150 gemergt | 29 | `docs/readme-user-guide` | `docs: rewrite the README as a user guide` | README komplett neu |
 | 14 ✅ #151 gemergt | 30 | `feat/disabled-by-default` | `feat: disable rarely needed diagnostic sensors by default` | Gold: entity-disabled-by-default |
-| 15 ⏳ nach PyPI-Release | 31 | `chore/goecharger-0.2.0` | `chore: update goecharger to 0.2.0` | Dezimalstellen, Temperatur «unbekannt» statt 0 °C |
+| 15 ⏳ Draft bis PyPI-Release | 31 | `chore/goecharger-0.2.1` | `chore: update goecharger to 0.2.1` | Dezimalstellen, Temperatur «unbekannt» statt 0 °C, Fixes #60 |
 
 Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11), [`round-5.md`](round-5.md) (PR 12–13), [`round-6.md`](round-6.md) (PR 14–16), [`round-7.md`](round-7.md) (PR 17–18), [`round-8.md`](round-8.md) (PR 19), [`round-9.md`](round-9.md) (PR 20–22), [`round-10.md`](round-10.md) (PR 23), [`round-11.md`](round-11.md) (PR 24–29, Kette), [`round-12.md`](round-12.md) (PR 30), [`round-13.md`](round-13.md) (PR 31). Triage offener PRs/Issues: [`triage.md`](triage.md).
 
