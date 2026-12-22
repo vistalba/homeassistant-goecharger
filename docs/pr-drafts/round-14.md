@@ -8,6 +8,8 @@ Basis: Upstream-`main` `80fa82f` (enthält #152–#155). Ein Commit.
 
 Tests: 241 grün auf HA 2025.11 und 2026.10, mit `aiogoecharger` 0.1.0 und `goecharger` 0.2.1 von PyPI. Beim Rebase angepasst: Diagnose eines nicht geladenen Eintrags (#155) fragt den Charger über `aiogoecharger` ab.
 
+**Status: ⏳ #156 als Draft eröffnet.**
+
 **Vorgehen:** Als **Draft** eröffnen. Die Frage an cathiele steht oben im Text. Auf «Ready for review» erst, wenn er sich für einen Weg entschieden hat. Alle Pakete sind auf PyPI, die CI sollte grün sein.
 
 Direktlink:
