@@ -2,7 +2,7 @@
 
 ## `vistalba/homeassistant-goecharger`
 
-### Löschen – alle in `cathiele/homeassistant-goecharger` gemergt (40)
+### Löschen – alle in `cathiele/homeassistant-goecharger` gemergt (37)
 
 | Branch | PR |
 |---|---|
