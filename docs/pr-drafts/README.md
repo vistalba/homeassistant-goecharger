@@ -44,15 +44,25 @@ Regeln:
 | 17 ✅ #153 gemergt | 33 | `fix/sensor-display-precision` | `fix: show voltages and currents with fitting decimals` | Volt und gemessene Ströme 2 Dezimalstellen, Strom-Einstellungen 0 |
 | 18 ✅ #154 gemergt | 34 | `fix/refresh-after-setting` | `fix: show a changed setting at once, also several in a row` | Zweite Änderung innert 10 s wurde erst nach 10 s angezeigt |
 | 19 ✅ #155 gemergt | 35 | `fix/diagnostics-not-loaded` | `fix: diagnostics of a charger that is not set up` | Diagnose eines nicht eingerichteten Chargers: HTTP 500 |
-| 20 ⏳ #157 Draft | 36 | `feat/api-v2` | `feat: API v2 of the charger, chosen per charger` | API v2, Einstellung pro Charger, Reparaturen |
-| 20 ⏳ #158 Draft | 37 | `feat/detect-max-current` | `feat: highest current from the charger with the API v2` | 11/22 kW automatisch |
-| 21 ⏳ #159 Draft | 38 | `test/end-to-end` | `test: end-to-end test with Home Assistant and simulated chargers` | E2E in GitHub Actions |
-| 21 ⏳ #160 Draft | 39 | `feat/device-model-restart` | `feat: device model and restart button with the API v2` | Modell, Neustart (#40) |
-| 22 ⏳ #161 Draft | 40 | `feat/phase-switching` | `feat: phase switching with the API v2` | 1/3 Phasen (Fixes #49) |
-| 22 ⏳ #162 Draft | 41 | `feat/force-charging` | `feat: force charging with the API v2` | Laden erzwingen |
-| 23 ⏳ #163 Draft | 42 | `feat/charging-reason` | `feat: charging reason with the API v2` | Ladegrund |
+| 20 ✅ #157 gemergt | 36 | `feat/api-v2` | `feat: API v2 of the charger, chosen per charger` | API v2, Einstellung pro Charger, Reparaturen |
+| 20 ✅ #158 gemergt | 37 | `feat/detect-max-current` | `feat: highest current from the charger with the API v2` | 11/22 kW automatisch |
+| 21 ✅ #159 gemergt | 38 | `test/end-to-end` | `test: end-to-end test with Home Assistant and simulated chargers` | E2E in GitHub Actions |
+| 21 ⏳ #160 offen | 39 | `feat/device-model-restart` | `feat: device model and restart button with the API v2` | Modell, Neustart (#40) |
+| 22 ⏳ #161 offen | 40 | `feat/phase-switching` | `feat: phase switching with the API v2` | 1/3 Phasen (Fixes #49) |
+| 22 ⏳ #162 offen | 41 | `feat/force-charging` | `feat: force charging with the API v2` | Laden erzwingen |
+| 23 ⏳ #163 offen | 42 | `feat/charging-reason` | `feat: charging reason with the API v2` | Ladegrund |
+| 24 | 43 | `chore/dependabot` | `chore: Dependabot for the GitHub Actions` | Actions-Updates monatlich, unabhängig |
+| 24 ⏸ Kette | 44 | `fix/charging-reasons-fw60.4` | `fix: charging reasons of firmware 60.4` | 6 neue Ladegründe |
+| 25 ⏸ wartet auf Library 0.2.0 | 45 | `chore/aiogoecharger-0.2.0` | `chore: update aiogoecharger to 0.2.0` | Library-Update |
+| 25 ⏸ Kette | 46 | `feat/charging-mode` | `feat: charging mode with the API v2` | Lademodus |
+| 26 ⏸ Kette | 47 | `feat/eco-max-price` | `feat: highest price of the eco mode with the API v2` | Eco-Höchstpreis |
+| 26 ⏸ Kette | 48 | `feat/pv-surplus` | `feat: PV surplus settings of the eco mode with the API v2` | PV-Überschuss |
+| 27 ⏸ Kette | 49 | `feat/charging-details` | `feat: allowed current, charging duration and average power with the API v2` | Ladedetails |
+| 27 ⏸ Kette | 50 | `feat/energy-by-source` | `feat: energy of the session by source with the API v2` | Energie nach Quelle |
+| 28 ⏸ Kette | 51 | `feat/cable-lock-status` | `feat: state of the cable lock with the API v2` | Kabelverriegelung |
+| 28 ⏸ Kette | 52 | `feat/wifi-signal-grid-frequency` | `feat: Wi-Fi signal and grid frequency with the API v2` | WLAN, Netzfrequenz |
 
-Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11), [`round-5.md`](round-5.md) (PR 12–13), [`round-6.md`](round-6.md) (PR 14–16), [`round-7.md`](round-7.md) (PR 17–18), [`round-8.md`](round-8.md) (PR 19), [`round-9.md`](round-9.md) (PR 20–22), [`round-10.md`](round-10.md) (PR 23), [`round-11.md`](round-11.md) (PR 24–29, Kette), [`round-12.md`](round-12.md) (PR 30), [`round-13.md`](round-13.md) (PR 31), [`round-14.md`](round-14.md) (PR 32), [`round-15.md`](round-15.md) (PR 33), [`round-16.md`](round-16.md) (PR 34–35), [`round-17.md`](round-17.md) (PR 36–42, Kette). Library `vistalba/aiogoecharger`: [`aiogoecharger.md`](aiogoecharger.md). Triage offener PRs/Issues: [`triage.md`](triage.md).
+Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11), [`round-5.md`](round-5.md) (PR 12–13), [`round-6.md`](round-6.md) (PR 14–16), [`round-7.md`](round-7.md) (PR 17–18), [`round-8.md`](round-8.md) (PR 19), [`round-9.md`](round-9.md) (PR 20–22), [`round-10.md`](round-10.md) (PR 23), [`round-11.md`](round-11.md) (PR 24–29, Kette), [`round-12.md`](round-12.md) (PR 30), [`round-13.md`](round-13.md) (PR 31), [`round-14.md`](round-14.md) (PR 32), [`round-15.md`](round-15.md) (PR 33), [`round-16.md`](round-16.md) (PR 34–35), [`round-17.md`](round-17.md) (PR 36–42, Kette), [`round-18.md`](round-18.md) (PR 43–52, Library 0.2.0). Library `vistalba/aiogoecharger`: [`aiogoecharger.md`](aiogoecharger.md). Triage offener PRs/Issues: [`triage.md`](triage.md).
 
 **#122–#144 gemergt** (Upstream-`main` `bfa115d`, Release 0.29.0). Runde 13 ist eine Kette (ein Commit pro Branch): in Reihenfolge mergen; nach jedem Squash-Merge rebase ich den Rest. #145–#150 gemergt, Release 0.30.0.
 
