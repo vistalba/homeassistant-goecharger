@@ -26,6 +26,12 @@ Direktlink:
 ```markdown
 > Draft: depends on #<PR 31> – only the last commit is new. Needs `aiogoecharger` 0.1.0 on PyPI; until then the CI fails.
 
+> **Question before review:** do you want this change at all? It replaces `goecharger` with a new library, `aiogoecharger` (my repository, published on PyPI with Trusted Publishing, MIT, 100 % test coverage). It is the base for the API v2 (temperatures with firmware 60.x, 11/22 kW detection, phase switching later). If you prefer, I can:
+> - move the library to a neutral place or add you as a maintainer of the repository and on PyPI, or
+> - keep `goecharger` and only fix it further.
+>
+> Just tell me which way you prefer before you spend time on the review.
+
 ## Problem
 
 `goecharger` is synchronous: every request to the charger runs in an executor thread (quality scale rule *async-dependency*, Platinum). The library is not developed further, and it only knows the API v1 (#60, #49, #40 need more).
