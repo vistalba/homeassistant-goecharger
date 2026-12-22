@@ -38,8 +38,10 @@ Regeln:
 | 13 ✅ #148 gemergt | 27 | `feat/has-entity-name` | `feat: translate entity names and add icons` | Namen en/de, Icons, IDs unverändert |
 | 13 ✅ #149 gemergt | 28 | `feat/yaml-import` | `feat: import chargers from configuration.yaml into the UI` | YAML → Config-Entries, Repair-Issues |
 | 13 ✅ #150 gemergt | 29 | `docs/readme-user-guide` | `docs: rewrite the README as a user guide` | README komplett neu |
+| 14 ✅ #151 gemergt | 30 | `feat/disabled-by-default` | `feat: disable rarely needed diagnostic sensors by default` | Gold: entity-disabled-by-default |
+| 15 ⏳ nach PyPI-Release | 31 | `chore/goecharger-0.2.0` | `chore: update goecharger to 0.2.0` | Dezimalstellen, Temperatur «unbekannt» statt 0 °C |
 
-Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11), [`round-5.md`](round-5.md) (PR 12–13), [`round-6.md`](round-6.md) (PR 14–16), [`round-7.md`](round-7.md) (PR 17–18), [`round-8.md`](round-8.md) (PR 19), [`round-9.md`](round-9.md) (PR 20–22), [`round-10.md`](round-10.md) (PR 23), [`round-11.md`](round-11.md) (PR 24–29, Kette). Triage offener PRs/Issues: [`triage.md`](triage.md).
+Texte: [`round-1.md`](round-1.md), [`round-2.md`](round-2.md), [`round-3.md`](round-3.md), [`round-4.md`](round-4.md) (PR 6–11), [`round-5.md`](round-5.md) (PR 12–13), [`round-6.md`](round-6.md) (PR 14–16), [`round-7.md`](round-7.md) (PR 17–18), [`round-8.md`](round-8.md) (PR 19), [`round-9.md`](round-9.md) (PR 20–22), [`round-10.md`](round-10.md) (PR 23), [`round-11.md`](round-11.md) (PR 24–29, Kette), [`round-12.md`](round-12.md) (PR 30), [`round-13.md`](round-13.md) (PR 31). Triage offener PRs/Issues: [`triage.md`](triage.md).
 
 **#122–#144 gemergt** (Upstream-`main` `bfa115d`, Release 0.29.0). Runde 13 ist eine Kette (ein Commit pro Branch): in Reihenfolge mergen; nach jedem Squash-Merge rebase ich den Rest. #145–#150 gemergt, Release 0.30.0.
 
@@ -54,7 +56,8 @@ Unabhängig von der Integration, kann jederzeit eröffnet werden.
 |---|---|---|---|
 | L1 | `ci/modernize-workflow` | `ci: run the test workflow again and test current Python versions` | CI lief nie (Branch `master` statt `main`); Python 3.10–3.13 |
 | L2 | `fix/nrg-float-values` | `fix: keep decimals of voltage, current, power and power factor values` | Spannung 234.67 V statt 234 V (neuere Firmware) |
-| L3 | `fix/missing-temperature-values` | `fix: report temperatures as unknown when the charger does not send them` | «unbekannt» statt falscher 0 °C (FW 060.x) |
+| L3 ✅ #21 gemergt | `fix/missing-temperature-values` | `fix: report temperatures as unknown when the charger does not send them` | «unbekannt» statt falscher 0 °C (FW 060.x) |
+| L4 | `fix/null-temperature-values` | `fix: do not fail when a temperature sensor sends null` | Absturz bei `null` in `tma` (#60); bittet um PyPI-Release |
 
 Texte: [`library.md`](library.md). Issue-Kommentare + Roadmap: [`issues.md`](issues.md). Zuerst L1+L2, L3 nach deren Merge (max. 2 offen).
 

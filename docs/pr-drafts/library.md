@@ -120,3 +120,40 @@ New tests in `tests/test_goecharger_mapper.py` for all four cases. All existing 
 
 https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
 ```
+
+---
+
+## L4 – `fix/null-temperature-values`
+
+Basis: `cathiele/goecharger` `main` `76723c9` (Version 0.2.0). Ein Commit `fd1461e`.
+
+Direktlink:
+`https://github.com/cathiele/goecharger/compare/main...vistalba:goecharger:fix/null-temperature-values?expand=1`
+
+**Title:** `fix: do not fail when a temperature sensor sends null`
+
+```markdown
+## Problem
+
+Some chargers send `null` for a single sensor in `tma`, e.g. `[30.5, null, 31.0, null]`. `float(None)` raises a `TypeError`, so the whole status cannot be read, and Home Assistant logs "Unexpected error fetching goecharger data" (cathiele/homeassistant-goecharger#60).
+
+## Change
+
+- A sensor that sends `null` is `None` (`charger_temp0`–`charger_temp3`).
+- `charger_temp` is the mean of the sensors with a value; `None` if all are `null`.
+- Status without `null` in `tma`: unchanged.
+
+In Home Assistant a `None` value is shown as "unknown".
+
+## Testing
+
+New tests in `tests/test_goecharger_mapper.py` for a single `null`, all `null`, and two sensors without `null` (same values as before). All existing tests pass unchanged, flake8 as in the CI workflow.
+
+## Release
+
+Version 0.2.0 is tagged but not on PyPI yet (https://pypi.org/project/goecharger/ shows 0.1.0). Could you publish a release with this fix, e.g. 0.2.1? The Home Assistant integration installs the library from PyPI.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
+```
