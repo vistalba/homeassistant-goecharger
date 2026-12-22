@@ -10,7 +10,7 @@ Basis: PR 32 `feat/aiogoecharger` (#156, `49b6a40`). Kette mit einem Commit pro 
 | 39 | `feat/device-model-restart` | 38 | `70f636f` |
 | 40 | `feat/phase-switching` | 39 | `255f2a2` |
 | 41 | `feat/force-charging` | 40 | `b89b95c` |
-| 42 | `feat/charging-reason` | 41 | `c1d3e0f` |
+| 42 | `feat/charging-reason` | 41 | `b5d2e1f` |
 
 Tests: Unit-Tests auf jedem Branch grün auf HA 2025.11 und 2026.10 (253 / 257 / 257 / 260 / 269 / 278 / 282). End-to-end-Test ab PR 38 in GitHub Actions auf beiden HA-Versionen. Ruff: keine neuen Meldungen gegenüber der Basis. Der Test-Branch `test/aiogoecharger-v2` hat denselben Code wie PR 42 (nur die Test-Version im Manifest).
 

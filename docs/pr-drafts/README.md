@@ -49,7 +49,7 @@ Regeln:
 | 21 ✅ #159 gemergt | 38 | `test/end-to-end` | `test: end-to-end test with Home Assistant and simulated chargers` | E2E in GitHub Actions |
 | 21 ✅ #160 gemergt | 39 | `feat/device-model-restart` | `feat: device model and restart button with the API v2` | Modell, Neustart (#40) |
 | 22 ✅ #161 gemergt | 40 | `feat/phase-switching` | `feat: phase switching with the API v2` | 1/3 Phasen (Fixes #49) |
-| 22 ⏳ #162 offen | 41 | `feat/force-charging` | `feat: force charging with the API v2` | Laden erzwingen |
+| 22 ✅ #162 gemergt | 41 | `feat/force-charging` | `feat: force charging with the API v2` | Laden erzwingen |
 | 23 ⏳ #163 offen | 42 | `feat/charging-reason` | `feat: charging reason with the API v2` | Ladegrund |
 | 24 ✅ #164 gemergt | 43 | `chore/dependabot` | `chore: Dependabot for the GitHub Actions` | Actions-Updates monatlich, unabhängig |
 | 24 ⏸ Kette | 44 | `fix/charging-reasons-fw60.4` | `fix: charging reasons of firmware 60.4` | 6 neue Ladegründe |
