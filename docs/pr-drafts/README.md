@@ -40,7 +40,7 @@ Regeln:
 | 13 ✅ #150 gemergt | 29 | `docs/readme-user-guide` | `docs: rewrite the README as a user guide` | README komplett neu |
 | 14 ✅ #151 gemergt | 30 | `feat/disabled-by-default` | `feat: disable rarely needed diagnostic sensors by default` | Gold: entity-disabled-by-default |
 | 15 ✅ #152 gemergt | 31 | `chore/goecharger-0.2.1` | `chore: update goecharger to 0.2.1` | Dezimalstellen, Temperatur «unbekannt» statt 0 °C, Fixes #60 |
-| 16 ⏳ #156 Draft, Frage an Maintainer | 32 | `feat/aiogoecharger` | `feat: use the asynchronous library aiogoecharger` | Platinum: async-dependency; Werte unverändert |
+| 16 ✅ #156 gemergt (Option 2) | 32 | `feat/aiogoecharger` | `feat: use the asynchronous library aiogoecharger` | Platinum: async-dependency; Werte unverändert |
 | 17 ✅ #153 gemergt | 33 | `fix/sensor-display-precision` | `fix: show voltages and currents with fitting decimals` | Volt und gemessene Ströme 2 Dezimalstellen, Strom-Einstellungen 0 |
 | 18 ✅ #154 gemergt | 34 | `fix/refresh-after-setting` | `fix: show a changed setting at once, also several in a row` | Zweite Änderung innert 10 s wurde erst nach 10 s angezeigt |
 | 19 ✅ #155 gemergt | 35 | `fix/diagnostics-not-loaded` | `fix: diagnostics of a charger that is not set up` | Diagnose eines nicht eingerichteten Chargers: HTTP 500 |

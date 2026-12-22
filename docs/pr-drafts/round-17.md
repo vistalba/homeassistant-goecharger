@@ -4,17 +4,17 @@ Basis: PR 32 `feat/aiogoecharger` (#156, `49b6a40`). Kette mit einem Commit pro 
 
 | Nr. | Branch | Baut auf | Commit |
 |---|---|---|---|
-| 36 | `feat/api-v2` | 32 | `fce5d2c` |
-| 37 | `feat/detect-max-current` | 36 | `0a45177` |
-| 38 | `test/end-to-end` | 37 | `1dca806` |
-| 39 | `feat/device-model-restart` | 38 | `25e6ad9` |
-| 40 | `feat/phase-switching` | 39 | `245beee` |
-| 41 | `feat/force-charging` | 40 | `2f7cbcf` |
-| 42 | `feat/charging-reason` | 41 | `c824e89` |
+| 36 | `feat/api-v2` | 32 | `2eefb4d` |
+| 37 | `feat/detect-max-current` | 36 | `8083304` |
+| 38 | `test/end-to-end` | 37 | `55311ce` |
+| 39 | `feat/device-model-restart` | 38 | `9e4926d` |
+| 40 | `feat/phase-switching` | 39 | `ca9f377` |
+| 41 | `feat/force-charging` | 40 | `4a3b902` |
+| 42 | `feat/charging-reason` | 41 | `b43d304` |
 
 Tests: Unit-Tests auf jedem Branch grün auf HA 2025.11 und 2026.10 (253 / 257 / 257 / 260 / 269 / 278 / 282). End-to-end-Test ab PR 38 in GitHub Actions auf beiden HA-Versionen. Ruff: keine neuen Meldungen gegenüber der Basis. Der Test-Branch `test/aiogoecharger-v2` hat denselben Code wie PR 42 (nur die Test-Version im Manifest).
 
-**Status: ⏳ alle als Draft eröffnet: #157 (36) … #163 (42), warten auf cathieles Antwort in #156.**
+**Status: #156 gemergt (`ed3618d`), cathiele wählt Option 2 (Co-Maintainer der Library). Kette auf neues main gesetzt. #157 bereit für Review, Rest Draft.**
 
 **Vorgehen:**
 1. Erst eröffnen, wenn cathiele in #156 geantwortet hat und den Weg mit `aiogoecharger` will. Sagt er nein, bleibt das alles in deinem Fork.
