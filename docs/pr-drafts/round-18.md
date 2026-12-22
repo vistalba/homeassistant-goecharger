@@ -17,6 +17,8 @@ Basis: upstream `main` `7b95331` (#159 gemergt). PR 44–52 sind eine Kette auf 
 
 Library `vistalba/aiogoecharger`: Branch `feat/v2-modes-and-sensors` (`88e6978`), Version 0.2.0.
 
+**Hardware-Test:** Test-Branch auf echtem Charger (V4, 11 kW, FW 60.6) erfolgreich; Diagnose zeigt alle neuen Werte plausibel, keine persönlichen Daten.
+
 **Tests:**
 - Unit-Tests auf jedem Branch grün mit HA 2025.11 und 2026.10: 283 / 283 / 292 / 299 / 305 / 308 / 312 / 320 / 324.
 - E2E lokal auf beiden HA-Versionen: 83 + 371 + 4 + 0 + 9 + 12 Prüfungen, alle grün. Im HA-Log keine Fehler oder Warnungen der Integration.
@@ -420,6 +422,8 @@ New enums: `LogicMode`, `CableUnlockStatus`.
 ---
 
 ## Library – `vistalba/aiogoecharger`: `chore/remove-parity-test`
+
+**Status: ✅ erledigt, #6 geschlossen.**
 
 Ersetzt den Dependabot-PR #6 (goecharger 0.0.16 → 0.1.0): #6 **ohne Merge schliessen**, mit Kommentar «Replaced by #<PR>: the parity test and goecharger are removed.» Unabhängig von `feat/v2-modes-and-sensors` (kein Konflikt), Commit `aacd4e2`, Basis `main`.
 
