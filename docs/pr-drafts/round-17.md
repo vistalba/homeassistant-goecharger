@@ -6,11 +6,11 @@ Basis: PR 32 `feat/aiogoecharger` (#156, `49b6a40`). Kette mit einem Commit pro 
 |---|---|---|---|
 | 36 | `feat/api-v2` | 32 | `cbe461f` |
 | 37 | `feat/detect-max-current` | 36 | `7207e35` |
-| 38 | `test/end-to-end` | 37 | `bbc4904` |
-| 39 | `feat/device-model-restart` | 38 | `daef459` |
-| 40 | `feat/phase-switching` | 39 | `f3ab2f5` |
-| 41 | `feat/force-charging` | 40 | `eda9ad8` |
-| 42 | `feat/charging-reason` | 41 | `a4a2e51` |
+| 38 | `test/end-to-end` | 37 | `34049ec` |
+| 39 | `feat/device-model-restart` | 38 | `261dfed` |
+| 40 | `feat/phase-switching` | 39 | `a6a0567` |
+| 41 | `feat/force-charging` | 40 | `863a5ca` |
+| 42 | `feat/charging-reason` | 41 | `9f5e2ad` |
 
 Tests: Unit-Tests auf jedem Branch grün auf HA 2025.11 und 2026.10 (252 / 256 / 256 / 259 / 268 / 277 / 281). End-to-end-Test ab PR 38 in GitHub Actions auf beiden HA-Versionen. Ruff: keine neuen Meldungen gegenüber der Basis. Der Test-Branch `test/aiogoecharger-v2` hat denselben Code wie PR 42 (nur die Test-Version im Manifest).
 
@@ -112,7 +112,8 @@ The unit tests replace Home Assistant's HTTP session. Bugs between the config fl
 
 - `e2e/run.sh` starts a real Home Assistant with this integration and two simulated chargers: `go-e-apiv1` (API v1 only) and `go-e-apiv2` (API v1 and v2). `e2e/sim.py` behaves like a charger: current, phases, power, charge limit, cable lock, settings it refuses, offline.
 - `e2e/scenarios.py` (about 400 checks): add and remove with every API setting, reconfigure, repairs, charging on 1 and 3 phases, 6 → 10 → 16 A and the limits, allow charging, cable lock, charge limit, unplugging, actions, a refused setting, the same values with both APIs, 11/22 kW, offline while running and at the start, a restart of Home Assistant, no requests after removal.
-- Workflow `e2e.yaml`: HA 2025.11 (minimum) and latest; uploads the log of Home Assistant on failure.
+- A test helper (`e2e/custom_components/e2e_helper`, not part of the integration) reads the status at once instead of waiting for the next poll. It calls the same refresh as the poll timer; some checks wait for the poll on purpose (charger back after being offline, after a restart of Home Assistant).
+- Workflow `e2e.yaml`: HA 2025.11 (minimum) and latest, installed with uv (cached); uploads the log of Home Assistant on failure.
 
 ## Compatibility
 
@@ -120,7 +121,7 @@ Tests only, no change to the integration.
 
 ## Testing
 
-Runs in about 7 minutes per Home Assistant version, green on 2025.11 and 2026.10.
+Runs in about 2 minutes per Home Assistant version (both in parallel), green on 2025.11 and 2026.10.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
