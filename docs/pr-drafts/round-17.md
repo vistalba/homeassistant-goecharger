@@ -14,6 +14,8 @@ Basis: PR 32 `feat/aiogoecharger` (#156, `49b6a40`). Kette mit einem Commit pro 
 
 Tests: Unit-Tests auf jedem Branch grün auf HA 2025.11 und 2026.10 (252 / 256 / 256 / 259 / 268 / 277 / 281). End-to-end-Test ab PR 38 in GitHub Actions auf beiden HA-Versionen. Ruff: keine neuen Meldungen gegenüber der Basis. Der Test-Branch `test/aiogoecharger-v2` hat denselben Code wie PR 42 (nur die Test-Version im Manifest).
 
+**Status: ⏳ alle als Draft eröffnet: #157 (36) … #163 (42), warten auf cathieles Antwort in #156.**
+
 **Vorgehen:**
 1. Erst eröffnen, wenn cathiele in #156 geantwortet hat und den Weg mit `aiogoecharger` will. Sagt er nein, bleibt das alles in deinem Fork.
 2. Dann der Reihe nach, höchstens 2 gleichzeitig offen. Solange der vorherige PR nicht gemergt ist, zeigt der Diff auch dessen Commits: oben im Text steht «only the last commit is new». Nach jedem Merge rebase ich den Rest.
