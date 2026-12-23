@@ -8,9 +8,9 @@ Regeln: https://contributors.home-assistant.io/core/quality-scale/rules/ (54 Reg
 
 | Stufe | ✅ | ⚠️ | ❌ | ➖ |
 |---|---|---|---|---|
-| Bronze (20) | 15 | 2 | 0 | 3 |
+| Bronze (20) | 15 | 1 | 0 | 4 |
 | Silver (10) | 8 | 1 | 0 | 1 |
-| Gold (21) | 17 | 0 | 2 | 2 |
+| Gold (21) | 19 | 0 | 0 | 2 |
 | Platinum (3) | 2 | 0 | 1 | 0 |
 
 Für **Silver** fehlt nur Testabdeckung (3 Module unter 95 %) und eine Abweichung bei der Abfrage (Bronze, siehe unten).
@@ -21,7 +21,7 @@ Für **Gold** zusätzlich Discovery (2 Regeln).
 | Regel | Status | Bemerkung |
 |---|---|---|
 | action-setup | ✅ | Aktionen in `async_setup` registriert (nicht pro Eintrag). HA empfiehlt eine eigene `services.py`; liegt in `__init__.py` (nur Struktur). |
-| appropriate-polling | ⚠️ | Standard 20 s, Minimum 10 s: passt. Aber das Intervall ist einstellbar; die Regel sieht das nicht vor. **Bewusste Abweichung:** Entfernen wäre ein Breaking Change. |
+| appropriate-polling | ➖ | Standard 20 s, Minimum 10 s: passt. Aber das Intervall ist einstellbar; die Regel sieht das nicht vor. **Ausnahme (entschieden 2026-12-23):** Entfernen wäre ein Breaking Change. |
 | brands | ✅ | Icon und Logo in `home-assistant/brands` unter `custom_integrations/goecharger`. |
 | common-modules | ✅ | `coordinator.py`, `entity.py`. |
 | config-flow | ✅ | |
@@ -62,8 +62,8 @@ Für **Gold** zusätzlich Discovery (2 Regeln).
 |---|---|---|
 | devices | ✅ | Modell, Firmware, Seriennummer, Link. |
 | diagnostics | ✅ | Persönliche Daten geschwärzt. |
-| discovery | ❌ | Siehe Analyse unten. |
-| discovery-update-info | ❌ | Kommt mit Discovery: neue IP aus mDNS übernehmen. |
+| discovery | ✅ | `feat/discovery` (PR 54). |
+| discovery-update-info | ✅ | `feat/discovery`: neue IP wird übernommen. |
 | docs-data-update | ✅ | |
 | docs-examples | ✅ | |
 | docs-known-limitations | ✅ | |
@@ -140,4 +140,6 @@ Kein Breaking Change: Discovery bietet nur an, ändert bestehende Einträge nur 
 
 ## Was ich von dir brauche
 
-Ein kurzer Nachweis am echten Charger (FW 60.6), z. B. auf einem Mac `dns-sd -B _http._tcp` bzw. Linux `avahi-browse -rt _http._tcp`. Oder ich baue einen Test-Branch, der gefundene Charger nur ins Log schreibt. Die TXT-Werte bitte ohne Seriennummer/Namen schicken.
+✅ Erledigt: Ankündigung am echten Charger (HW v4, FW 60.6) bestätigt: `_http._tcp`, TXT `serial`, `friendly_name`, `manufacturer=go-e`, `devicefamily=goecharger`, `devicetype=go-eCharger_V4`, `version=60.6`, `protocol=2`, `proto=4`; eigener Dienst `_go-e_go-eCharger._tcp` (Name länger als 15 Zeichen, daher nicht verwendet).
+
+Ursprüngliche Bitte: Ein kurzer Nachweis am echten Charger (FW 60.6), z. B. auf einem Mac `dns-sd -B _http._tcp` bzw. Linux `avahi-browse -rt _http._tcp`. Oder ich baue einen Test-Branch, der gefundene Charger nur ins Log schreibt. Die TXT-Werte bitte ohne Seriennummer/Namen schicken.
