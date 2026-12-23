@@ -129,3 +129,37 @@ Tests and docs only; no change to the integration.
 
 https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
 ```
+
+---
+
+## PR 75 – Integration `fix/card-sensor-no-unit`
+
+Basis: upstream `main` `2cdff67`, Commit `1206c37`. Tests: 395 auf 2026.6.0 und 2026.10.4, mypy grün. Der neue Testfall schlägt ohne den Fix fehl.
+
+Direktlink: https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:fix/card-sensor-no-unit
+
+**Titel:** `fix: card sensor without a unit, shown as a timeline`
+
+```markdown
+## Problem
+
+`sensor.goecharger_<name>_unlocked_by_card` has the unit "Card ID". With a unit, Home Assistant treats the card number as a measurement and draws a line graph in the history (e.g. a ramp from 0 to 1 with an axis "Card ID", values like 0.4). The number is an index, not a quantity.
+
+## Change
+
+The sensor has no unit any more. The history shows it as a timeline: which card was used when.
+
+## Compatibility
+
+- The state is unchanged (`0`, `1`, …); automations and templates on the state keep working.
+- Only the attribute `unit_of_measurement` is gone. The sensor has no state class, so there are no long-term statistics to migrate and no repair is shown.
+
+## Testing
+
+- New test case: no device class and no unit, state unchanged; it fails without the fix.
+- 395 tests on HA 2026.6.0 and 2026.10.4, mypy clean.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
+```
