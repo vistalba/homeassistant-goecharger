@@ -6,13 +6,16 @@ Basis: Library `main` `459d39c` (0.2.1), Integration upstream `main` `c2e5752`.
 |---|---|---|---|---|
 | 69 | Library | `feat/next-trip` | `main` | `00f9a35` |
 | 70 | Library | `chore/release-0.2.2` | PR 69 | `095fd02` (nur Version) |
-| 71 | Integration | `feat/next-trip` | `main` `c2e5752` | `f308d7c` |
+| 71 | Integration | `feat/next-trip` | `main` `c2e5752` | `07c153b` (2 Commits, Namen «Daily Trip») |
+| 72 | Integration | `fix/daily-trip-name` | `main` `c2e5752` | `d90e8e9` (unabhängig von 71) |
 
 Tests:
 - Library: 216 Tests, Abdeckung 100 %, mypy und ruff grün.
 - Integration: 369 Tests auf HA 2026.6.0 und 2026.10 (lokal mit der Library vom Branch), mypy grün.
 - E2E lokal auf 2026.6.0 und 2026.10 komplett grün (neu: «API v2: next trip», 11 Checks); HA-Log ohne Warnungen der Integration.
 - Hardware nicht getestet. `att`/`ate` sind beim Charger R/W laut API-Doku; Werte aus der Aufnahme (06:00, 18 kWh) stimmen.
+
+Stand: PR 69 und 70 als Library-PR #11 gemergt; Release 0.2.2 auf PyPI fehlt noch.
 
 Vorgehen:
 1. PR 69 eröffnen und mergen.
@@ -24,6 +27,7 @@ Direktlinks:
 - PR 69: https://github.com/vistalba/aiogoecharger/compare/main...feat/next-trip
 - PR 70: https://github.com/vistalba/aiogoecharger/compare/main...chore/release-0.2.2
 - PR 71: https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:feat/next-trip
+- PR 72: https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:fix/daily-trip-name
 
 ---
 
@@ -93,7 +97,7 @@ The charging mode "next trip" can be selected in Home Assistant, but the departu
 - New `time` platform: `time.goecharger_<name>_next_trip_time` (departure, `att`).
 - `number.goecharger_<name>_next_trip_energy` in kWh (0 to 100, 0.1 steps, `ate`).
 - Both only with the API v2 and if the charger reports the values; removed when the API changes to v1, like the other settings of the API v2.
-- Translations (en, de), icons, README.
+- Names as in the go-e app: "Daily Trip: departure" and "Daily Trip: energy" (de: "Daily Trip: Abfahrt", "Daily Trip: Energie"). Translations (en, de), icons, README.
 - aiogoecharger 0.2.2.
 - End-to-end test: the simulator has `att` and `ate`; new scenario "API v2: next trip".
 
@@ -107,6 +111,32 @@ New entities only. Chargers with API v1 and chargers from `configuration.yaml` g
 - 369 tests on Home Assistant 2026.6.0 and 2026.10; mypy clean.
 - End-to-end test on Home Assistant 2026.6.0 and 2026.10: green, no warnings of the integration in the log.
 - Not tested with a real charger.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
+```
+
+## PR 72 – Integration `fix/daily-trip-name`
+
+**Titel:** `fix: name the charging mode next trip like the go-e app (Daily Trip)`
+
+```markdown
+## Problem
+
+The go-e app calls the charging mode "Daily Trip". The select `charging_mode` showed "Next trip" ("Nächste Fahrt"), which is hard to find in the app.
+
+## Change
+
+The option `next_trip` of `select.goecharger_<name>_charging_mode` is shown as "Daily Trip" (en, de).
+
+## Compatibility
+
+Only the shown name changes. The option key `next_trip`, the entity ID and automations stay the same.
+
+## Testing
+
+360 tests pass.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
