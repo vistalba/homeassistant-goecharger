@@ -50,32 +50,5 @@ https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
 
 Release Notes (nächster Release): «Requires Home Assistant 2026.6 or newer.» als Hinweis oben aufführen.
 
----
 
-## Library – `docs/agents-six-months` (`vistalba/aiogoecharger`)
-
-Direktlink: https://github.com/vistalba/aiogoecharger/compare/main...docs/agents-six-months
-
-**Titel:** `docs: AGENTS.md: supported versions of about the last six months`
-
-```markdown
-## Problem
-
-The integration now supports the Home Assistant releases of about the last six months (2026.6 and newer). `AGENTS.md` of the library still says one year.
-
-## Change
-
-`AGENTS.md`: the supported Python versions and the lowest `aiohttp` follow the Home Assistant releases of about the last six months.
-
-## Compatibility
-
-Documentation only. `requires-python` and the CI matrix stay as they are; raising them is its own PR.
-
-## Testing
-
-Not applicable.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
-```
+Library: bleibt bei 12 Monaten (Entscheid), AGENTS.md der Library unverändert.
