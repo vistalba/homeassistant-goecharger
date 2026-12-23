@@ -5,7 +5,7 @@ Basis: upstream `main` `8607a86` (#182, #183 gemergt).
 | Nr. | Branch | Baut auf | Commit |
 |---|---|---|---|
 | #186 | `chore/typing-init` | `main` `8607a86` | `c3896cb` (neu aufgesetzt, Diff identisch) |
-| 68 | `chore/min-ha-2026.6` | `main` `78e9bb4` | `af7494a` (2 Commits, nach #186 neu aufgesetzt) |
+| 68 | `chore/min-ha-2026.6` | `main` `78e9bb4` | `c050b3b` (3 Commits, nach #186 neu aufgesetzt) |
 | – | `docs/agents-md` | `main` `78e9bb4` | `dc36c04` (6-Monats-Regel, mypy; 5 Commits) |
 
 #184 und #185 sind in #186 enthalten → ohne Merge schliessen.
@@ -31,6 +31,8 @@ The integration supports Home Assistant 2025.11 and newer (about one year). Keep
 - `repairs.py` imports `RepairsFlowResult` directly.
 - `pycares<5` removed: Home Assistant 2026.6 works with pycares 5.
 - `_form_schema` stays: Home Assistant types forms with `probatio` only since 2026.10.
+- Python 3.14 only: the quotes around return types that name a class defined later and `from __future__ import annotations` in `repairs.py` are gone; `ruff.toml` targets Python 3.14 so ruff knows these annotations.
+- `docker-compose.yaml` (development): Home Assistant 2026.6.0 instead of 2025.6.0b4.
 - Separate commit: `test_chargers_are_updated_independently` shuts down the coordinator from `configuration.yaml` at its end. The test packages of 2026.6 and newer reported its refresh timer as lingering (also with the old code).
 
 ## Compatibility
