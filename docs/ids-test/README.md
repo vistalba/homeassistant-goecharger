@@ -10,6 +10,16 @@ Ziel: klären, ob der Charger `ids` von aussen annimmt, wie er es zurückmeldet 
 - **EVCC pausieren** (Ladepunkt auf «Aus»), damit EVCC während des Tests nichts schreibt.
 - Browser oder Terminal im selben Netz wie der Charger.
 
+## Schritt 0: Einstellungen sichern
+
+`goe_settings.py` (in diesem Ordner, nur Python 3, keine Pakete) in einen Ordner kopieren und dort:
+
+```bash
+python3 goe_settings.py backup <IP>
+```
+
+Speichert Lademodus, Eco-/PV-Einstellungen, Daily Trip, Force-State, Strom und Phasenmodus in `goe-backup.json` (ohne Seriennummer, IP, WLAN). `ids` selbst ist keine Einstellung: Der Charger speichert es nicht dauerhaft.
+
 ## Schritt 1: Ausgangslage lesen
 
 ```
@@ -76,5 +86,11 @@ Beobachten: Beginnt der Charger zu laden? Was zeigt die go-e-App? Danach Schleif
 
 ## Am Ende
 
-- Eco/PV-Einstellungen in der App zurückstellen, EVCC wieder einschalten.
+```bash
+python3 goe_settings.py compare <IP>   # zeigt, was sich geändert hat
+python3 goe_settings.py restore <IP>   # schreibt nur Geändertes zurück und prüft
+```
+
+Erwartet: «Restored: same as the backup.» Danach EVCC wieder einschalten.
+
 - Mir die Antworten aus Schritt 1, 3, 4 und 5 schicken (und die Beobachtungen aus Schritt 6). Seriennummer, IP oder WLAN-Namen bitte nicht mitschicken; die Filter oben enthalten sie nicht.
