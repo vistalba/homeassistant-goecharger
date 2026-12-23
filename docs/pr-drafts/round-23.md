@@ -6,7 +6,7 @@ Basis: upstream `main` `8607a86` (#182, #183 gemergt).
 |---|---|---|---|
 | #186 | `chore/typing-init` | `main` `8607a86` | `c3896cb` (neu aufgesetzt, Diff identisch) |
 | 68 | `chore/min-ha-2026.6` | `main` `78e9bb4` | `af7494a` (2 Commits, nach #186 neu aufgesetzt) |
-| – | `docs/agents-md` | `main` | `721f683` (6-Monats-Regel, mypy) |
+| – | `docs/agents-md` | `main` `78e9bb4` | `dc36c04` (6-Monats-Regel, mypy; 5 Commits) |
 
 #184 und #185 sind in #186 enthalten → ohne Merge schliessen.
 
