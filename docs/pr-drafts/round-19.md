@@ -5,10 +5,10 @@ Basis: upstream `main` `d8afd67` (Release 0.32.0).
 | Nr. | Branch | Baut auf | Commit |
 |---|---|---|---|
 | 53 | `feat/options-flow` | `main` `d8afd67` | `4029850` |
-| 54 | `feat/discovery` | PR 53 | `77552f1` |
+| 54 | `feat/discovery` | `main` `709e214` | `92dc9e1` |
 | 55 | `test/coverage-per-module` | `main` `d8afd67` | `a7cb775` |
 | 56 | `fix/yaml-correction-factor` | `main` `d8afd67` | `5b564a3` |
-| 57 | `docs/quality-scale` | PR 54 | `7f4e866` |
+| 57 | `docs/quality-scale` | PR 54 | `40c6c70` |
 
 Test-Branch für den echten Charger: `test/discovery` (`43fba2e`) = PR 54 mit Version `0.32.0-test.discovery`.
 
