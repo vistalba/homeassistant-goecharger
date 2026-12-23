@@ -8,8 +8,8 @@ Regeln: https://contributors.home-assistant.io/core/quality-scale/rules/ (54 Reg
 
 | Stufe | ✅ | ⚠️ | ❌ | ➖ |
 |---|---|---|---|---|
-| Bronze (20) | 15 | 1 | 0 | 4 |
-| Silver (10) | 8 | 1 | 0 | 1 |
+| Bronze (20) | 16 | 0 | 0 | 4 |
+| Silver (10) | 9 | 0 | 0 | 1 |
 | Gold (21) | 19 | 0 | 0 | 2 |
 | Platinum (3) | 2 | 0 | 1 | 0 |
 
@@ -25,7 +25,7 @@ Für **Gold** zusätzlich Discovery (2 Regeln).
 | brands | ✅ | Icon und Logo in `home-assistant/brands` unter `custom_integrations/goecharger`. |
 | common-modules | ✅ | `coordinator.py`, `entity.py`. |
 | config-flow | ✅ | |
-| config-flow-test-coverage | ⚠️ | `config_flow.py` 98 %: 2 Zeilen ungetestet (Abbruch beim Import mit bereits eingerichtetem Charger, Debug-Zeile). |
+| config-flow-test-coverage | ✅ | 100 % mit `test/coverage-per-module` (PR 55). |
 | dependency-transparency | ✅ | `aiogoecharger` Open Source, auf PyPI, in GitHub Actions gebaut und veröffentlicht. |
 | docs-actions | ✅ | README «Actions». |
 | docs-conditions | ➖ | Keine Conditions. |
@@ -54,7 +54,7 @@ Für **Gold** zusätzlich Discovery (2 Regeln).
 | log-when-unavailable | ✅ | Über den DataUpdateCoordinator: einmal beim Verlust, einmal bei Rückkehr. |
 | parallel-updates | ✅ | Alle Plattformen. |
 | reauthentication-flow | ➖ | Lokale API ohne Anmeldung. |
-| test-coverage | ⚠️ | Gesamt 97 %, aber pro Modul: `diagnostics.py` 86 %, `sensor.py` 92 %, `repairs.py` 94 % (Regel: > 95 % je Modul). |
+| test-coverage | ✅ | PR 55: alle Module > 95 % (gesamt 99 %). |
 
 ## Gold
 

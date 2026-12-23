@@ -6,6 +6,7 @@ Basis: upstream `main` `d8afd67` (Release 0.32.0).
 |---|---|---|---|
 | 53 | `feat/options-flow` | `main` `d8afd67` | `4029850` |
 | 54 | `feat/discovery` | PR 53 | `77552f1` |
+| 55 | `test/coverage-per-module` | `main` `d8afd67` | `a7cb775` |
 
 Test-Branch für den echten Charger: `test/discovery` (`43fba2e`) = PR 54 mit Version `0.32.0-test.discovery`.
 
@@ -81,6 +82,54 @@ No breaking change. Existing entries are only changed in one case: set up with a
 - End-to-end test: a helper announces the simulated charger as the zeroconf integration does (properties of firmware 60.6). Checks: offered once, name from the go-e app, added with the name, API automatic → v2, not offered again, new IP address taken over and used.
 - Announcement checked on a real charger (hardware v4, firmware 60.6) with `avahi-browse`.
 - 344 tests on Home Assistant 2025.11 and 2026.10, end-to-end test on both; no errors in the Home Assistant log.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
+```
+
+---
+
+## PR 55 – `test/coverage-per-module`
+
+Unabhängig (nur `tests/`), jederzeit eröffnen. Auch zusammen mit PR 53/54 geprüft: 355 Tests grün, alle Module > 95 %.
+
+Direktlink: https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:test/coverage-per-module
+
+**Titel:** `test: every module covered by more than 95 %`
+
+```markdown
+## Problem
+
+The Home Assistant quality scale asks for a test coverage above 95 % for every module (silver), and a full coverage of the config flow including error recovery (bronze). Overall the coverage is 97 %, but `diagnostics.py` (86 %), `sensor.py` (92 %) and `repairs.py` (94 %) are below, and the config flow misses two error paths.
+
+## Change
+
+Tests only, no change of the integration. New `tests/test_edge_cases.py` and one test in `tests/test_api_version.py`:
+
+- Diagnostics: the serial number is replaced in texts, lists and objects; secrets and addresses are hidden.
+- Repairs: a charger removed before or while the repair is open aborts the repair.
+- Platforms from `configuration.yaml`: nothing added without a charger; the correction factor of a charger is used.
+- An invalid correction factor of an entry is treated as 1.0.
+- Config flow: a device that answers without the state of a car is not added; reconfigure to an API the charger does not have shows the reason.
+
+| Module | Before | After |
+|---|---|---|
+| `diagnostics.py` | 86 % | 100 % |
+| `sensor.py` | 92 % | 97 % |
+| `repairs.py` | 94 % | 100 % |
+| `config_flow.py` | 98 % | 100 % |
+| Total | 97 % | 99 % |
+
+Not covered: an `except` block in `sensor.py` that cannot be reached, the reload of an entry with "automatic" when the API changes (`coordinator.py`) and an invalid correction factor in `configuration.yaml` (`__init__.py`); all three modules stay above 95 %.
+
+## Compatibility
+
+Tests only.
+
+## Testing
+
+335 tests on Home Assistant 2025.11 and 2026.10.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
