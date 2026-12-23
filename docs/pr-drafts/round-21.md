@@ -6,6 +6,8 @@ Basis: upstream `main` `e871959` (#179, #181 gemergt).
 |---|---|---|---|
 | #182 | `chore/aiogoecharger-0.2.1` | `main` `709e214` | `6ca2109` (+ E2E-Test FW 042) |
 | 60 | `chore/mypy-ci` | `main` `e871959` | `936e8a3` |
+| 61 | `chore/typing-coordinator` | PR 60 | `1b902f0` |
+| 62 | `chore/typing-repairs` | PR 61 | `3474048` |
 
 Tests: 359 auf HA 2025.11 und 2026.10, mypy grün, CI grün (HACS nur Fork). Kein Konflikt zwischen #182 und PR 60.
 
@@ -52,6 +54,70 @@ https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
 
 ---
 
+## PR 61 – `chore/typing-coordinator`
+
+Nach dem Merge von PR 60 eröffnen. Direktlink: https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:chore/typing-coordinator
+
+**Titel:** `chore: strict types in coordinator.py`
+
+```markdown
+## Problem
+
+`coordinator.py` is not yet checked strictly by mypy (quality scale rule `strict-typing`).
+
+## Change
+
+- Type annotations in `coordinator.py`; added to `files` in `mypy.ini`.
+- The recording client passes the attributes of the library through (`__getattr__`), so they stay `Any`.
+
+## Compatibility
+
+No change of behaviour; type annotations only.
+
+## Testing
+
+- `python -m mypy`: no issues.
+- 359 tests on Home Assistant 2025.11 and 2026.10; end-to-end test green.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
+```
+
+---
+
+## PR 62 – `chore/typing-repairs`
+
+Nach dem Merge von PR 61 eröffnen. Direktlink: https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:chore/typing-repairs
+
+**Titel:** `chore: strict types in repairs.py`
+
+```markdown
+## Problem
+
+`repairs.py` is not yet checked strictly by mypy (quality scale rule `strict-typing`). Its steps were annotated with `FlowResult`; Home Assistant uses `RepairsFlowResult` for repair flows.
+
+## Change
+
+- Type annotations in `repairs.py`; added to `files` in `mypy.ini`.
+- `RepairsFlowResult` is imported for the type check only (`TYPE_CHECKING`): Home Assistant 2025.11 does not have it.
+
+## Compatibility
+
+No change of behaviour; type annotations only. Works on Home Assistant 2025.11 (annotations are not evaluated at runtime).
+
+## Testing
+
+- `python -m mypy`: no issues.
+- 359 tests on Home Assistant 2025.11 and 2026.10; end-to-end test green.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
+```
+
+---
+
 ## Antwort auf Issue #40
 
 ```markdown
@@ -71,3 +137,21 @@ Since the API v2 itself is supported, I'm closing this issue. The open points ge
 ```
 
 Vor dem Schliessen: die beiden neuen Issues (Next Trip, PV-Daten) eröffnen und im Kommentar verlinken.
+
+---
+
+## Antwort auf Issue #40 – Variante «offen lassen» (bevorzugt)
+
+```markdown
+Status update: the integration supports the API v2 since 0.32.0, alongside the API v1 for older chargers. The API is chosen automatically or set in the settings ("Reconfigure"). With the API v2:
+
+- Model and variant (11/22 kW), restart button
+- Phase switching (automatic, 1 phase, 3 phases) and the active phases
+- Force charging (neutral/off/on) and the reason why the charger charges or not
+- Charging mode (default, eco, next trip), eco max price, PV surplus (on/off, starting power)
+- Allowed current, average power, charging duration, energy of the session by source, cable lock status, Wi-Fi signal, grid frequency
+
+Still open, so I keep this issue open:
+- Next trip: departure time and energy (`att`, `ate`), and the plan of the charger (`atp`) – requested by @NatroNx
+- Sending the power of the grid, PV and home battery to the charger for PV surplus charging (`ids`)
+```
