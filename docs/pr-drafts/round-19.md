@@ -7,6 +7,7 @@ Basis: upstream `main` `d8afd67` (Release 0.32.0).
 | 53 | `feat/options-flow` | `main` `d8afd67` | `4029850` |
 | 54 | `feat/discovery` | PR 53 | `77552f1` |
 | 55 | `test/coverage-per-module` | `main` `d8afd67` | `a7cb775` |
+| 56 | `fix/yaml-correction-factor` | `main` `d8afd67` | `5b564a3` |
 
 Test-Branch für den echten Charger: `test/discovery` (`43fba2e`) = PR 54 mit Version `0.32.0-test.discovery`.
 
@@ -130,6 +131,43 @@ Tests only.
 ## Testing
 
 335 tests on Home Assistant 2025.11 and 2026.10.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
+```
+
+---
+
+## PR 56 – `fix/yaml-correction-factor`
+
+Unabhängig, jederzeit eröffnen; kein Konflikt mit PR 53–55. Gefunden beim Erhöhen der Testabdeckung (nicht erreichbarer `except`-Block).
+
+Direktlink: https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:fix/yaml-correction-factor
+
+**Titel:** `fix: corrected energy of chargers from configuration.yaml`
+
+```markdown
+## Problem
+
+`configuration.yaml` has the correction factor of a charger in the list `chargers` as text (`"1.0"` by default). A charger that cannot be imported into the UI (e.g. offline at the start) is set up from `configuration.yaml` as before. Its sensors multiplied the energy with this text: `energy_total_corrected` and `current_session_charged_energy_corrected` failed with `TypeError: can't multiply sequence by non-int of type 'float'` and showed no value.
+
+The code had a `try`/`except` with the warning "can't parse correctionFactor. Using 1.0", but the conversion to a number was missing, so the `except` could never be reached.
+
+Chargers set up in the UI and the legacy `host:` option are not affected: there the factor is converted.
+
+## Change
+
+Convert the correction factor to a number, as the warning intended. An invalid factor is 1.0 (with the existing warning).
+
+## Compatibility
+
+No breaking change. Only the two corrected sensors of chargers set up from `configuration.yaml` change: they show a value instead of an error.
+
+## Testing
+
+- New test: a charger from `configuration.yaml` that is offline at the start and answers later; the corrected sensors are the energy × 1.5, and × 1.0 with an invalid factor (warning logged). It fails without the fix with the `TypeError` above.
+- 326 tests on Home Assistant 2025.11 and 2026.10; end-to-end test green.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
