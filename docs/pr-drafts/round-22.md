@@ -176,3 +176,52 @@ No change of behaviour; type annotations only. Runs on Home Assistant 2025.11 an
 https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
 ```
 
+---
+
+## Sammel-PR – `chore/typing-init` (ersetzt PR 60–67)
+
+Basis `main` `e871959`, 8 Commits (`936e8a3` … `1e13b01`), je ein Schritt. Unabhängig von #182 (kein Konflikt).
+
+Direktlink: https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:chore/typing-init
+
+**Titel:** `chore: strict typing with mypy (quality scale strict-typing)`
+
+```markdown
+## Problem
+
+The quality scale rule `strict-typing` (Platinum) is the last open rule in `quality_scale.yaml`. Nothing checks the type annotations, so wrong or missing types go unnoticed.
+
+## Change
+
+One commit per step, so it can be reviewed commit by commit:
+
+1. `mypy.ini` (strict) and a CI job "Type check (mypy)" with the latest Home Assistant, as Home Assistant core checks its integrations; `requirements_mypy.txt` pins mypy. First modules: `button`, `const`, `diagnostics`, `entity`, `select`, `status`, `v2`.
+2. `coordinator.py`
+3. `repairs.py`
+4. `number.py`
+5. `switch.py`
+6. `sensor.py`
+7. `config_flow.py`
+8. `__init__.py`; `mypy.ini` checks the whole package; `quality_scale.yaml`: `strict-typing: done`.
+
+Type annotations only. Where the type check needed help, the code keeps its behaviour:
+
+- `RepairsFlowResult` (Home Assistant 2026.6 and newer) is imported under `TYPE_CHECKING` only.
+- Home Assistant 2026.9 replaced `voluptuous` with `probatio`; forms are built with `_form_schema`, which returns the voluptuous schema as before (2025.11 has no `probatio`).
+- `TYPE_CHECKING`-only asserts where a value cannot be `None` (upper limit of a number, IPv4 address of a discovered charger).
+- The unit of a sensor is read with a default `{}`; same result.
+
+## Compatibility
+
+No change of behaviour. Runs on Home Assistant 2025.11 (lowest supported) and the latest.
+
+## Testing
+
+- `python -m mypy`: no issues.
+- Every commit: 359 tests on Home Assistant 2025.11 and 2026.10, end-to-end test green.
+- End-to-end test on the last commit: no warnings of the integration in the Home Assistant log.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
+```
