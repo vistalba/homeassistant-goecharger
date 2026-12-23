@@ -5,7 +5,8 @@ Basis: Library `main` `ad8aedb` (v0.2.2), Integration upstream `main` `6677646`.
 | Nr. | Repo | Branch | Baut auf | Commits |
 |---|---|---|---|---|
 | 72 | Library | `feat/pv-data` | `main` `ad8aedb` | `6a92c54` Feature, `25a07e0` Version 0.3.0 |
-| 73 | Integration | `feat/pv-surplus-data` | `main` `6677646` | `d4e989d` Feature, `05d8f20` E2E |
+| 73 | Integration | `feat/pv-surplus-data` | `main` `6677646` | `d4e989d` Feature, `05d8f20` E2E, `9e3fc06` Warnbox |
+| 74 | Integration | `fix/fixtures-hardware-v4` | `main` `6677646` | `27751e8` (1 Commit) |
 
 Tests:
 - Library: 224 Tests, Abdeckung 100 %, mypy und ruff grün.
@@ -23,6 +24,9 @@ Vorgehen:
 Direktlinks:
 - PR 72: https://github.com/vistalba/aiogoecharger/compare/main...feat/pv-data
 - PR 73: https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:feat/pv-surplus-data
+- PR 74: https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:fix/fixtures-hardware-v4
+
+PR 74 ist unabhängig und kann jederzeit eröffnet werden (369 Tests grün).
 
 ---
 
@@ -77,7 +81,7 @@ New option (API v2 only, marked beta): **Send PV data from Home Assistant**.
 - Home Assistant sends the values every 5 s (`ids`, aiogoecharger 0.3.0). Without a grid value nothing is sent, so the charger stops PV charging after about 10 s; this is logged once, and again when it works. A missing PV or battery value is left out.
 - Diagnostic sensors with what the charger received: `pv_data_grid`, `pv_data_pv`, `pv_data_battery` (W), `pv_data_age` (s). They exist only while the option is on.
 - Diagnostics: the chosen settings, the last values sent and the last problem. The sends are not added to `last_writes`.
-- README: new section with setup, sensor group helper for several PV systems or batteries, how it works, feedback request; warns not to combine it with a go-e Controller or evcc.
+- README: new section with a caution box (beta, not together with a go-e Controller or evcc, feedback with diagnostics), setup, sensor group helper for several PV systems or batteries, and how it works.
 - E2E: the simulator keeps `ids` for 10 s; new step for the whole flow in a real Home Assistant.
 
 ## Compatibility
@@ -91,6 +95,35 @@ New option (API v2 only, marked beta): **Send PV data from Home Assistant**.
 - 394 tests on HA 2026.6.0 and 2026.10.4, mypy clean; `pv_data.py` 100 % covered.
 - E2E on HA 2026.6.0 and 2026.10.4: all steps passed, including the new "PV data" step (34 checks). Home Assistant log: only the expected warning while the grid sensor was unavailable.
 - Charger behaviour with `ids` checked on hardware v4, firmware 60.6 with curl: charged with 6 A from PV surplus and stopped about 10 s after the last send.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
+```
+
+---
+
+## PR 74 – Integration `fix/fixtures-hardware-v4`
+
+**Titel:** `fix: the recorded charger data is from hardware v4`
+
+```markdown
+## Problem
+
+The API v1 fixtures in `tests/fixtures/` were recorded on a hardware v4 charger, but their names, `_meta.hardware` and the README say hardware v3. The README therefore claims tests with hardware v3 that never happened.
+
+## Change
+
+- Renamed `status_v3_fw60.6_*.json` to `status_v4_fw60.6_*.json` and set `_meta.hardware` to `v4`; `tests/const.py` and `tests/fixtures/README.md` follow.
+- README: "Tested with real data of hardware v4 / firmware 60.6"; the missing temperatures with firmware 60.x via the API v1 are marked as checked with hardware v4.
+
+## Compatibility
+
+Tests and docs only; no change to the integration.
+
+## Testing
+
+369 tests pass.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
