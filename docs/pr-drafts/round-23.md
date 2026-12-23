@@ -5,14 +5,14 @@ Basis: upstream `main` `8607a86` (#182, #183 gemergt).
 | Nr. | Branch | Baut auf | Commit |
 |---|---|---|---|
 | #186 | `chore/typing-init` | `main` `8607a86` | `c3896cb` (neu aufgesetzt, Diff identisch) |
-| 68 | `chore/min-ha-2026.6` | #186 | `a0a26e5` (2 Commits) |
+| 68 | `chore/min-ha-2026.6` | `main` `78e9bb4` | `af7494a` (2 Commits, nach #186 neu aufgesetzt) |
 | – | `docs/agents-md` | `main` | `721f683` (6-Monats-Regel, mypy) |
 
 #184 und #185 sind in #186 enthalten → ohne Merge schliessen.
 
 Tests: 360 auf HA 2026.6.0 und 2026.10; zusätzlich lokal 2025.11 und 2026.9 (Test-Fix). E2E lokal auf 2026.6.0 und 2026.10 grün, HA-Log ohne Warnungen der Integration. CI grün (HACS nur Fork).
 
-Direktlink PR 68 (nach dem Merge von #186): https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:chore/min-ha-2026.6
+Direktlink PR 68: https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:chore/min-ha-2026.6
 
 ---
 
@@ -49,3 +49,33 @@ https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
 ```
 
 Release Notes (nächster Release): «Requires Home Assistant 2026.6 or newer.» als Hinweis oben aufführen.
+
+---
+
+## Library – `docs/agents-six-months` (`vistalba/aiogoecharger`)
+
+Direktlink: https://github.com/vistalba/aiogoecharger/compare/main...docs/agents-six-months
+
+**Titel:** `docs: AGENTS.md: supported versions of about the last six months`
+
+```markdown
+## Problem
+
+The integration now supports the Home Assistant releases of about the last six months (2026.6 and newer). `AGENTS.md` of the library still says one year.
+
+## Change
+
+`AGENTS.md`: the supported Python versions and the lowest `aiohttp` follow the Home Assistant releases of about the last six months.
+
+## Compatibility
+
+Documentation only. `requires-python` and the CI matrix stay as they are; raising them is its own PR.
+
+## Testing
+
+Not applicable.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
+```
