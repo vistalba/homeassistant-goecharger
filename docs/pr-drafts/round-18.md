@@ -466,8 +466,8 @@ Je ein Branch pro Repo, unabhängig von allen anderen PRs. `CLAUDE.md` enthält 
 
 | Repo | Branch | Baut auf | Commit |
 |---|---|---|---|
-| `cathiele/homeassistant-goecharger` | `docs/agents-md` | `main` `7b95331` | `40bdf44` |
-| `vistalba/aiogoecharger` | `docs/agents-md` | `main` | `728e6f7` |
+| `cathiele/homeassistant-goecharger` | `docs/agents-md` | `main` `d8afd67` | `eaad519` (3 Commits) |
+| `vistalba/aiogoecharger` | `docs/agents-md` | `main` `e852c0e` | `8f5915c` (3 Commits) |
 
 Integration: Direktlink https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:docs/agents-md
 Library: https://github.com/vistalba/aiogoecharger/compare/main...docs/agents-md
@@ -483,8 +483,15 @@ The repository has no written principles. AI coding agents and new contributors 
 
 ## Change
 
-- `AGENTS.md`: references (Quality Scale, Home Assistant integration skill, developer docs, go-e API v1 and v2), principles (no breaking changes without explicit approval, lowest supported Home Assistant about one year back, no drive-by fixes, no personal data), layout, testing (unit and end-to-end tests, check the Home Assistant log) and contributions.
-- `CLAUDE.md`: points to `AGENTS.md`.
+- `AGENTS.md` (format of [agents.md](https://agents.md/)):
+  - references: Quality Scale, Home Assistant integration skill, developer docs, go-e API v1 and v2
+  - commands: set up, unit tests, lint, end-to-end test
+  - principles: no breaking changes without explicit approval, supported Home Assistant versions (from `hacs.json` to the latest), no drive-by fixes, settings in options vs. reconfigure, docs follow the code
+  - code: short comments, small `try` blocks, no `# pragma: no cover`
+  - security and privacy: no personal data, recorded test data, redacted diagnostics, checked input
+  - testing: test in Home Assistant and read the log, a test that fails without the change, never weaken tests, edge cases, coverage, `quality_scale.yaml`
+  - contributions: AI agents prepare, a human sends; branches, PR format, chains
+- `CLAUDE.md`: points to `AGENTS.md` (Claude Code does not read `AGENTS.md` by itself).
 
 ## Compatibility
 
@@ -492,7 +499,7 @@ Documentation only; no code changes.
 
 ## Testing
 
-Not applicable. The paths and commands in `AGENTS.md` match the current repository.
+Not applicable. The commands and paths in `AGENTS.md` match the current repository and the CI.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
@@ -508,7 +515,14 @@ The repository has no written principles. AI coding agents and new contributors 
 
 ## Change
 
-- `AGENTS.md`: references (go-e API v1 and v2, Quality Scale rules for libraries, Home Assistant integration skill), principles (typed results, no breaking changes without a major/minor bump, supported versions follow Home Assistant, no drive-by fixes, no personal data in fixtures), testing (ruff, mypy strict, 100 % coverage), release and contributions.
+- `AGENTS.md` (format of [agents.md](https://agents.md/)):
+  - references: go-e API v1 and v2, Quality Scale rules for libraries, Home Assistant integration skill
+  - commands as in CI: set up, format, lint, mypy, tests, build
+  - principles: typed results, no breaking changes without a major/minor bump, supported versions follow Home Assistant, no drive-by fixes, docs follow the code
+  - code: short comments, small `try` blocks, no `# pragma: no cover`
+  - security and privacy: no personal data, recorded fixtures, values checked before they are sent
+  - testing: 100 % coverage, a test that fails without the change, never weaken tests, edge cases
+  - release and contributions: AI agents prepare, a human sends
 - `CLAUDE.md`: points to `AGENTS.md`.
 
 ## Compatibility

@@ -8,6 +8,7 @@ Basis: upstream `main` `d8afd67` (Release 0.32.0).
 | 54 | `feat/discovery` | PR 53 | `77552f1` |
 | 55 | `test/coverage-per-module` | `main` `d8afd67` | `a7cb775` |
 | 56 | `fix/yaml-correction-factor` | `main` `d8afd67` | `5b564a3` |
+| 57 | `docs/quality-scale` | PR 54 | `7f4e866` |
 
 Test-Branch für den echten Charger: `test/discovery` (`43fba2e`) = PR 54 mit Version `0.32.0-test.discovery`.
 
@@ -168,6 +169,44 @@ No breaking change. Only the two corrected sensors of chargers set up from `conf
 
 - New test: a charger from `configuration.yaml` that is offline at the start and answers later; the corrected sensors are the energy × 1.5, and × 1.0 with an invalid factor (warning logged). It fails without the fix with the `TypeError` above.
 - 326 tests on Home Assistant 2025.11 and 2026.10; end-to-end test green.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
+```
+
+---
+
+## PR 57 – `docs/quality-scale`
+
+Baut auf PR 54 (#179) auf; eröffnen nach dem Merge von #176, #178 und #179 (die Datei nennt Optionen, Discovery und Testabdeckung als erfüllt). Nach dem Merge von #179 auf `main` umhängen.
+
+Direktlink: https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:docs/quality-scale
+
+**Titel:** `docs: status of the quality scale rules in quality_scale.yaml`
+
+```markdown
+## Problem
+
+The integration follows the Home Assistant Integration Quality Scale, but the status of the rules is nowhere written down. Contributors cannot see which rules are met, which do not apply and what is missing, and a change can break a rule unnoticed.
+
+## Change
+
+- `custom_components/goecharger/quality_scale.yaml` with all 54 rules, as in Home Assistant core:
+  - 47 `done`
+  - 6 `exempt` with the reason: poll interval can be set (removing it would be a breaking change), no conditions, no triggers, no event subscriptions, no credentials, one charger per entry (dynamic and stale devices)
+  - 1 `todo`: `strict-typing`
+- `tests/test_quality_scale.py`: every rule is listed once, the status is valid, `exempt` has a reason.
+
+With #176 (options), #178 (test coverage) and #179 (discovery), Bronze, Silver and Gold are met.
+
+## Compatibility
+
+Documentation and a test only. hassfest accepts the file; it checks it only for integrations in Home Assistant core.
+
+## Testing
+
+346 tests on Home Assistant 2025.11 and 2026.10; hassfest green.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
