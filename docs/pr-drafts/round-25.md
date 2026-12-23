@@ -163,3 +163,39 @@ The sensor has no unit any more. The history shows it as a timeline: which card 
 
 https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
 ```
+
+---
+
+## PR 76 – Integration `docs/readme-pv-data-details`
+
+Basis: upstream `main` `b16dbd6` (0.33.4), Commit `45512e1`. Nur README.
+
+Direktlink: https://github.com/cathiele/homeassistant-goecharger/compare/main...vistalba:homeassistant-goecharger:docs/readme-pv-data-details
+
+**Titel:** `docs: README: PV data from Home Assistant in the related entities and the diagnostics`
+
+```markdown
+## Problem
+
+After #190 some parts of the README did not mention PV data from Home Assistant, and a hardware test showed a missing step:
+- `use_pv_surplus` and the energy by source named only a go-e Controller or an inverter as the source of the PV data.
+- The PV data setup did not say that force charging must be `neutral`; with `off` the charger does not charge.
+- The diagnostics section did not list `entry`, `options` and `pv_data`, and named only `/status` for the raw response (API v2: `/api/status`).
+- `unlocked_by_card` did not say that `0` means no card.
+
+## Change
+
+README only: the points above.
+
+## Compatibility
+
+Docs only.
+
+## Testing
+
+Checked against the code (diagnostics keys, `unlocked_by_card` is `0` without a card) and the diagnostics of a hardware v4 charger.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01KrowvonFJ3gcfP3VRN2Scc
+```
