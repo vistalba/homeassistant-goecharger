@@ -16,6 +16,8 @@ with HACS.
   and its [rules](https://contributors.home-assistant.io/core/quality-scale/rules/);
   the status of each rule is in `custom_components/goecharger/quality_scale.yaml`
 - Home Assistant skill [`ha-integration-knowledge`](https://github.com/home-assistant/core/blob/dev/.claude/skills/ha-integration-knowledge/SKILL.md)
+- Skill [`ha-integration-dev`](https://github.com/vistalba/aurora-smart-home/tree/main/ha-integration-dev)
+  (fork of aurora-smart-home, aligned with the Quality Scale)
 - [Home Assistant developer docs](https://developers.home-assistant.io/)
 - go-e API v1: [goecharger/go-eCharger-API-v1](https://github.com/goecharger/go-eCharger-API-v1)
 - go-e API v2: [goecharger/go-eCharger-API-v2](https://github.com/goecharger/go-eCharger-API-v2),
