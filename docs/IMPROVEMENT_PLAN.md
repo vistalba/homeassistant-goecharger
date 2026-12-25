@@ -6,7 +6,7 @@ Basis:
 - Library `cathiele/goecharger@dfa1a6a` (v0.1.0 auf PyPI, letzter Commit 2022)
 - Forks: `vistalba/homeassistant-goecharger`, `vistalba/goecharger`
 
-Referenzen: [HA Integration Quality Scale](https://contributors.home-assistant.io/core/quality-scale/), Skill `ha-integration-dev` (aurora-smart-home)
+Referenzen: [HA Integration Quality Scale](https://contributors.home-assistant.io/core/quality-scale/), Skill [`ha-integration-dev`](https://github.com/vistalba/aurora-smart-home/tree/main/ha-integration-dev) (Fork von aurora-smart-home)
 
 ---
 
