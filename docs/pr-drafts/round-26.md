@@ -4,8 +4,8 @@ Basis: upstream `main` `2ff9fd4`.
 
 | Nr. | Repo | Branch | Baut auf | Commits |
 |---|---|---|---|---|
-| 77 | Integration | `chore/pytest-homeassistant` | `main` `2ff9fd4` | `2ef9ad0` DeviceInfo, `861315f` Testpaket, `177f307` E2E-Alter |
-| 78 | Integration | `fix/repair-menu-step-id` | PR 77 (`177f307`) | `5ec1b3f` |
+| 77 | Integration | `chore/pytest-homeassistant` | `main` `2ff9fd4` | `2ef9ad0` DeviceInfo, `861315f` Testpaket, `177f307` E2E-Alter, `2d0381c` E2E im venv |
+| 78 | Integration | `fix/repair-menu-step-id` | PR 77 (`2d0381c`) | `fcb0b62` |
 
 Tests:
 - 395 Tests (PR 78: 396) auf HA 2026.6.0 (altes Paket) und 2026.12.4 (pytest-homeassistant), mypy grün auf 2026.12.4.
@@ -37,6 +37,7 @@ With 2026.12, mypy finds one error: `DeviceInfo` is a dataclass now, and the ent
 - `requirements_test.txt`: `pytest-homeassistant`. `requirements_test_min.txt` keeps `pytest-homeassistant-custom-component` for Home Assistant 2026.6 (the new package starts with 2026.11; both must not be installed together).
 - `tests/ha_test.py` imports `MockConfigEntry`, `async_fire_time_changed` and `get_diagnostics_for_config_entry` from the installed package. The tests import them from there; no other change of the tests.
 - `pytest.ini`: `-p no:respx`, as required by `pytest-homeassistant` (Home Assistant installs its httpx alias before respx is imported).
+- E2E workflow: Home Assistant is installed in a virtual environment. Since 2026.12 it does not start outside one ("Home Assistant must be run in a Python virtual environment or a container."), so the end-to-end test never started on the latest version.
 - E2E: the simulator reports the real age of the PV data. Its `rbt` runs faster than real time, so the check "age at most 10 s" depended on the timing and failed on the CI.
 - `entity.py`: the device info is built with `DeviceInfo(...)`, which is a TypedDict before 2026.12 and a dataclass since. The device stays the same.
 
