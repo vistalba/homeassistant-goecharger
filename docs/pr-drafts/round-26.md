@@ -4,8 +4,8 @@ Basis: upstream `main` `2ff9fd4`.
 
 | Nr. | Repo | Branch | Baut auf | Commits |
 |---|---|---|---|---|
-| 77 | Integration | `chore/pytest-homeassistant` | `main` `2ff9fd4` | `2ef9ad0` DeviceInfo, `861315f` Testpaket, `177f307` E2E-Alter, `2d0381c` E2E im venv |
-| 78 | Integration | `fix/repair-menu-step-id` | PR 77 (`2d0381c`) | `fcb0b62` |
+| 77 | Integration | `chore/pytest-homeassistant` | `main` `2ff9fd4` | `e68883e` (1 Commit) |
+| 78 | Integration | `fix/repair-menu-step-id` | PR 77 (`e68883e`) | `01c5bc9` |
 
 Tests:
 - 395 Tests (PR 78: 396) auf HA 2026.6.0 (altes Paket) und 2026.12.4 (pytest-homeassistant), mypy grün auf 2026.12.4.
